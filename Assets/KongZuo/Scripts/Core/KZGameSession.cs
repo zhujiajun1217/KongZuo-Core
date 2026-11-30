@@ -11,7 +11,32 @@ namespace KongZuo
     {
         private const string SaveKey = "KongZuo.P0.Progress.v1";
         [Serializable]
-        private sealed class SaveData { public string[] flags; }
+        internal sealed class ReadFile
+        {
+            public string title;
+            public string body;
+        }
+
+        [Serializable]
+        private sealed class SaveData
+        {
+            public string[] flags;
+            public List<ReadFile> files;
+        }
+
+        private readonly List<ReadFile> files = new List<ReadFile>();
+        internal IReadOnlyList<ReadFile> ReadFiles => files;
+
+        internal void RecordReadFile(string title, string body)
+        {
+            ReadFile file = files.Find(item => item.title == title);
+            if (file != null && file.body == body) return;
+            if (file == null)
+                files.Add(new ReadFile { title = title, body = body });
+            else
+                file.body = body;
+            SaveProgress();
+        }
         public static KZGameSession Instance { get; private set; }
 
         private readonly HashSet<string> flags = new HashSet<string>(StringComparer.Ordinal);
@@ -92,6 +117,7 @@ namespace KongZuo
         public void ResetSession()
         {
             flags.Clear();
+            files.Clear();
             hasTransitionPose = false;
             PlayerPrefs.DeleteKey(SaveKey);
             PlayerPrefs.Save();
@@ -120,7 +146,11 @@ namespace KongZuo
             try
             {
                 SaveData data = JsonUtility.FromJson<SaveData>(json);
-                if (data == null || data.flags == null) return;
+                if (data == null) return;
+                if (data.files != null)
+                    foreach (ReadFile file in data.files)
+                        if (file != null && !string.IsNullOrWhiteSpace(file.title)) files.Add(file);
+                if (data.flags == null) return;
                 foreach (string flag in data.flags)
                     if (!string.IsNullOrWhiteSpace(flag)) flags.Add(flag);
             }
@@ -129,7 +159,7 @@ namespace KongZuo
 
         private void SaveProgress()
         {
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new SaveData { flags = GetFlagsSorted() }));
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new SaveData { flags = GetFlagsSorted(), files = files }));
             PlayerPrefs.Save();
         }
     }
