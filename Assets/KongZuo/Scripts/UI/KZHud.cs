@@ -1,284 +1,229 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace KongZuo
 {
-    // 旧版主程序 P0 HUD：无外部字体/贴图依赖，保留 KZHud 公共 API 与剧情状态规则。
+    // Public story APIs stay compatible with the existing directors.
     [DisallowMultipleComponent]
-    public sealed class KZHud : MonoBehaviour
+    public sealed partial class KZHud : MonoBehaviour
     {
-        public string chapterName = "《空座》";
+        public string chapterName = "调查记录";
         private static KZHud current;
         private static string hint = "";
-
-        private string toast = "";
-        private string pageTitle;
-        private string pageBody;
-        private Action pageClosed;
-        private bool journalOpen;
-        private bool relicOpen;
-        private int relicChoice;
-        private Action relicSolved;
+        private string toast = "", pageTitle;
+        private Action pageClosed, relicSolved, afterClose;
+        private bool journalOpen, relicOpen, closing;
+        private int relicChoice, pageOpenedFrame = -1, relicOpenedFrame = -1;
         private string relicFeedback = "";
-        private int relicOpenedFrame = -1;
-        private Vector2 scroll;
-        private float toastUntil;
-        private int pageOpenedFrame = -1;
+        private Vector2 scroll, listScroll;
+        private float toastUntil, toastStart, visibility, contentAge = 1f;
+        private float hintVisibility;
+        private int blockThroughFrame = -1, journalTab, selectedFile;
+        private bool cursorCaptured, oldCursorVisible;
+        private CursorLockMode oldCursorLock;
+        private bool showLocationHint, reducedMotion;
+        private int textSize = 19;
+        private string renderedTitle = "", renderedBody = "";
+        private bool renderDocument, renderRelic;
+        private static IReadOnlyList<KZGameSession.ReadFile> Files => KZGameSession.EnsureExists().ReadFiles;
 
-        private GUIStyle labelStyle;
-        private GUIStyle headStyle;
-        private GUIStyle centeredStyle;
-        private GUIStyle footerStyle;
+        public static bool IsModal => KZTitleTransition.IsPlaying || (current != null &&
+            (current.pageTitle != null || current.journalOpen || current.relicOpen ||
+             current.closing || current.visibility > 0f || Time.frameCount <= current.blockThroughFrame));
 
-        private static readonly Color Background = new Color(0.075f, 0.09f, 0.11f, 0.94f);
-        private static readonly Color Border = new Color(0.66f, 0.47f, 0.29f, 0.88f);
-        private static readonly Color Ivory = new Color(0.94f, 0.89f, 0.78f);
-        private static readonly Color Gold = new Color(0.89f, 0.74f, 0.48f);
-
-        public static bool IsModal
+        private void Awake()
         {
-            get { return KZTitleTransition.IsPlaying || (current != null &&
-                (current.pageTitle != null || current.journalOpen || current.relicOpen)); }
+            current = this;
+            reducedMotion = PlayerPrefs.GetInt("KongZuo.UI.ReducedMotion", 0) == 1;
+            textSize = Mathf.Clamp(PlayerPrefs.GetInt("KongZuo.UI.TextSize", 19), 17, 25);
         }
-
-        private void Awake() { current = this; }
+        private void OnDisable() { RestoreCursor(); }
         private void OnDestroy()
         {
+            RestoreCursor();
+            if (paperTexture != null) Destroy(paperTexture);
+            if (vignetteTexture != null) Destroy(vignetteTexture);
             if (current == this) { current = null; hint = ""; }
         }
-
-        public static void SetHint(string value)
+        private void CaptureCursor()
         {
-            string next = value ?? "";
-            if (hint != next) hint = next;
+            if (!cursorCaptured)
+            {
+                oldCursorLock = Cursor.lockState;
+                oldCursorVisible = Cursor.visible;
+                cursorCaptured = true;
+            }
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
-
+        private void RestoreCursor()
+        {
+            if (!cursorCaptured) return;
+            Cursor.lockState = Application.isFocused ? oldCursorLock : CursorLockMode.None;
+            Cursor.visible = Application.isFocused ? oldCursorVisible : true;
+            cursorCaptured = false;
+        }
+        public static void SetHint(string value) { hint = value ?? ""; }
         public static void ShowToast(string text, float seconds = 5f)
         {
             if (current == null) { Debug.Log("[空座] " + text); return; }
             current.toast = text ?? "";
-            current.toastUntil = Time.unscaledTime + Mathf.Max(0f, seconds);
+            current.toastStart = Time.unscaledTime;
+            current.toastUntil = Time.unscaledTime + Mathf.Max(.6f, seconds);
         }
-
         public static void ShowPage(string title, string body, Action onClose = null)
         {
             if (current == null)
             {
                 Debug.Log("[空座] " + title + ": " + body);
-                if (onClose != null) onClose();
+                onClose?.Invoke();
                 return;
             }
-            current.journalOpen = false;
-            current.relicOpen = false;
-            current.pageTitle = title ?? "资料检视";
-            current.pageBody = body ?? "";
-            current.scroll = Vector2.zero;
-            current.pageClosed = onClose;
+            string safeTitle = title ?? "资料检阅";
+            string safeBody = body ?? "";
+            current.journalOpen = current.relicOpen = false;
+            current.pageTitle = safeTitle;
+            current.pageClosed = () =>
+            {
+                KZGameSession.EnsureExists().RecordReadFile(safeTitle, safeBody);
+                onClose?.Invoke();
+            };
+            current.renderedTitle = safeTitle; current.renderedBody = safeBody;
+            current.renderDocument = true; current.renderRelic = false;
             current.pageOpenedFrame = Time.frameCount;
+            current.Open();
         }
-
         public static void ShowRelicChoice(Action onSolved)
         {
             if (current == null) { Debug.LogWarning("缺少 KZHud。"); return; }
-            current.pageTitle = null;
-            current.journalOpen = false;
-            current.relicOpen = true;
-            current.relicChoice = 0;
-            current.relicSolved = onSolved;
-            current.relicFeedback = "根据场务记录与旧照片，判断七号座留下的东西。";
+            current.pageTitle = null; current.pageClosed = null; current.journalOpen = false;
+            current.relicOpen = true; current.relicChoice = 0; current.relicSolved = onSolved;
+            current.relicFeedback = "根据场务物品记录与旧照片，判断七号座留下的东西。";
+            current.renderDocument = false; current.renderRelic = true;
             current.relicOpenedFrame = Time.frameCount;
+            current.Open();
         }
-
+        private void Open()
+        {
+            // If a close callback was queued, a newer modal must not discard it.
+            Action pending = afterClose;
+            afterClose = null; closing = false;
+            scroll = listScroll = Vector2.zero; contentAge = 0;
+            pending?.Invoke();
+        }
         private void ClosePage()
         {
-            Action callback = pageClosed;
-            pageTitle = null;
-            pageBody = null;
-            pageClosed = null;
-            if (callback != null) callback();
+            if (closing) return;
+            var callback = pageClosed;
+            pageClosed = null; pageTitle = null;
+            BeginClose(callback);
+        }
+        private void BeginClose(Action callback = null)
+        {
+            if (closing) return;
+            journalOpen = relicOpen = false; closing = true; afterClose = callback;
+            blockThroughFrame = Time.frameCount + 1;
+        }
+        private void CompleteClose()
+        {
+            var callback = afterClose; afterClose = null; closing = false;
+            blockThroughFrame = Time.frameCount + 1;
+            RestoreCursor();
+            callback?.Invoke();
+        }
+        private void OpenJournal()
+        {
+            journalOpen = true; renderDocument = renderRelic = false;
+            journalTab = 0; selectedFile = Mathf.Clamp(selectedFile, 0, Mathf.Max(0, Files.Count - 1));
+            showLocationHint = false; Open();
+            KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+        }
+        private void LateUpdate()
+        {
+            if (current == this && Application.isFocused &&
+                (pageTitle != null || journalOpen || relicOpen))
+                CaptureCursor();
         }
 
         private void Update()
         {
+            float dt = Mathf.Min(Time.unscaledDeltaTime, .1f);
+            contentAge += dt;
+            bool active = pageTitle != null || journalOpen || relicOpen;
+            float duration = reducedMotion ? .10f : (closing ? .22f : .38f);
+            visibility = Mathf.MoveTowards(visibility, active && !closing ? 1f : 0f, dt / duration);
+            hintVisibility = Mathf.MoveTowards(hintVisibility,
+                !IsModal && !string.IsNullOrWhiteSpace(hint) ? 1f : 0f, dt * 7f);
+            if (closing)
+            {
+                // Consume input for the whole exit, so it cannot interact with the world.
+                KZInput.ConsumeInteract(); KZInput.ConsumeEscape();
+                if (visibility <= 0f) CompleteClose();
+                return;
+            }
             if (KZTitleTransition.IsPlaying) return;
             if (pageTitle != null)
             {
-                if (Time.frameCount != pageOpenedFrame &&
-                    (KZInput.ConsumeInteract() || KZInput.ConsumeEscape()))
-                    ClosePage();
+                if (Time.frameCount != pageOpenedFrame && (KZInput.ConsumeInteract() || KZInput.ConsumeEscape())) ClosePage();
                 return;
             }
-
             if (relicOpen)
             {
                 if (Time.frameCount == relicOpenedFrame) return;
-                if (KZInput.ConsumeInteract() || KZInput.ConsumeEscape())
-                {
-                    relicOpen = false;
-                    return;
-                }
-                for (int choice = 0; choice < 3; choice++)
-                    if (KZInput.Number(choice)) relicChoice = choice + 1;
-                if (KZInput.Confirm())
-                {
-                    if (relicChoice == 0) relicFeedback = "先选择一件遗物。";
-                    else if (relicChoice != 1)
-                    {
-                        relicFeedback = "与场务物品记录不符。还可以重新选择。";
-                        KZAudioFeedback.PlayCue(KZSoundCue.PuzzleFailure);
-                    }
-                    else
-                    {
-                        relicOpen = false;
-                        KZAudioFeedback.PlayCue(KZSoundCue.PuzzleSuccess);
-                        Action callback = relicSolved;
-                        relicSolved = null;
-                        if (callback != null) callback();
-                    }
-                }
+                if (KZInput.ConsumeInteract() || KZInput.ConsumeEscape()) { relicSolved = null; BeginClose(); return; }
+                for (int i = 0; i < 3; i++) if (KZInput.Number(i)) relicChoice = i + 1;
+                if (KZInput.Confirm()) SubmitRelic();
                 return;
             }
-
             if (journalOpen)
             {
-                // Handle closing first; never let Escape also unlock player cursor.
-                if (KZInput.Journal() || KZInput.ConsumeInteract() || KZInput.ConsumeEscape())
-                    journalOpen = false;
+                if (KZInput.Journal() || KZInput.ConsumeInteract() || KZInput.ConsumeEscape()) BeginClose();
                 return;
             }
-
-            if (KZInput.Journal())
-            {
-                journalOpen = true;
-                KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-            }
+            if (Time.frameCount <= blockThroughFrame || KZPhotoAlignmentPuzzle.IsAnyActive ||
+                (KZStoryDirector.Current != null && KZStoryDirector.Current.IsBusy)) return;
+            if (KZInput.Journal()) OpenJournal();
         }
-
-        private void PrepareStyles()
+        private void SubmitRelic()
         {
-            if (labelStyle != null) return;
-            labelStyle = new GUIStyle(GUI.skin.label)
+            if (closing) return;
+            if (relicChoice == 0) relicFeedback = "先选择一件遗物，再提交核对。";
+            else if (relicChoice != 1)
             {
-                fontSize = 16,
-                wordWrap = true,
-                alignment = TextAnchor.UpperLeft,
-                richText = false
-            };
-            labelStyle.normal.textColor = Ivory;
-            headStyle = new GUIStyle(labelStyle)
-            {
-                fontSize = 23,
-                fontStyle = FontStyle.Bold
-            };
-            headStyle.normal.textColor = Gold;
-            centeredStyle = new GUIStyle(labelStyle)
-            {
-                alignment = TextAnchor.MiddleCenter
-            };
-            footerStyle = new GUIStyle(labelStyle)
-            {
-                fontSize = 13
-            };
-        }
-
-        private static void Panel(Rect rectangle)
-        {
-            Color previous = GUI.color;
-            GUI.color = Background;
-            GUI.DrawTexture(rectangle, Texture2D.whiteTexture);
-            GUI.color = Border;
-            GUI.DrawTexture(new Rect(rectangle.x, rectangle.y, rectangle.width, 1.5f), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(rectangle.x, rectangle.yMax - 1.5f, rectangle.width, 1.5f), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(rectangle.x, rectangle.y, 1.5f, rectangle.height), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(rectangle.xMax - 1.5f, rectangle.y, 1.5f, rectangle.height), Texture2D.whiteTexture);
-            GUI.color = previous;
-        }
-
-        private void OnGUI()
-        {
-            if (current != this || KZTitleTransition.IsPlaying) return;
-            PrepareStyles();
-
-            float topWidth = Mathf.Min(650f, Screen.width - 28f);
-            Panel(new Rect(14f, 14f, topWidth, 110f));
-            GUI.Label(new Rect(28f, 22f, topWidth - 28f, 34f), chapterName, headStyle);
-            string objective = KZStoryDirector.Current == null
-                ? "等待关卡逻辑" : KZStoryDirector.Current.Objective;
-            GUI.Label(new Rect(28f, 60f, topWidth - 28f, 60f), "当前目标：" + objective, labelStyle);
-
-            if (pageTitle != null)
-            {
-                float w = Mathf.Min(760f, Screen.width - 40f);
-                float h = Mathf.Max(160f, Mathf.Min(460f, Screen.height - 140f));
-                Rect area = new Rect((Screen.width - w) * .5f, (Screen.height - h) * .5f, w, h);
-                Panel(area);
-                GUILayout.BeginArea(new Rect(area.x + 24f, area.y + 20f, area.width - 48f, area.height - 40f));
-                GUILayout.Label(pageTitle, headStyle);
-                scroll = GUILayout.BeginScrollView(scroll);
-                GUILayout.Label(pageBody, labelStyle);
-                GUILayout.EndScrollView();
-                GUILayout.FlexibleSpace();
-                GUILayout.Label("按 E / Esc 收起文档 · 继续调查", footerStyle);
-                GUILayout.EndArea();
-            }
-            else if (relicOpen)
-            {
-                float w = Mathf.Min(700f, Screen.width - 40f);
-                float h = Mathf.Max(180f, Mathf.Min(380f, Screen.height - 140f));
-                Rect area = new Rect((Screen.width - w) * .5f, (Screen.height - h) * .5f, w, h);
-                Panel(area);
-                GUILayout.BeginArea(new Rect(area.x + 24f, area.y + 20f, w - 48f, h - 40f));
-                GUILayout.Label("七号座的遗物", headStyle);
-                GUILayout.Space(10f);
-                GUILayout.Label("1. 钥匙串" + (relicChoice == 1 ? "  [已选]" : ""), labelStyle);
-                GUILayout.Label("2. 旧工牌" + (relicChoice == 2 ? "  [已选]" : ""), labelStyle);
-                GUILayout.Label("3. 铜哨" + (relicChoice == 3 ? "  [已选]" : ""), labelStyle);
-                GUILayout.Space(12f);
-                GUILayout.Label(relicFeedback, labelStyle);
-                GUILayout.FlexibleSpace();
-                GUILayout.Label("数字 1 / 2 / 3 选择 · Enter 确认 · E / Esc 返回", footerStyle);
-                GUILayout.EndArea();
-            }
-            else if (journalOpen)
-            {
-                float w = Mathf.Min(620f, Screen.width - 36f);
-                float h = Mathf.Max(160f, Mathf.Min(440f, Screen.height - 140f));
-                Rect area = new Rect(Screen.width - w - 16f, 132f, w, h);
-                Panel(area);
-                GUILayout.BeginArea(new Rect(area.x + 20f, area.y + 18f, area.width - 40f, area.height - 36f));
-                GUILayout.Label("林砚的调查笔记", headStyle);
-                scroll = GUILayout.BeginScrollView(scroll);
-                GUILayout.Label(CollectedClues(), labelStyle);
-                GUILayout.EndScrollView();
-                GUILayout.FlexibleSpace();
-                GUILayout.Label("Tab / E / Esc 收起", footerStyle);
-                GUILayout.EndArea();
+                relicFeedback = "与场务记录不符。再核对物品的保管人。";
+                KZAudioFeedback.PlayCue(KZSoundCue.PuzzleFailure);
             }
             else
             {
-                if (!string.IsNullOrWhiteSpace(hint))
-                {
-                    float w = Mathf.Min(450f, Screen.width - 24f);
-                    Rect hintArea = new Rect((Screen.width - w) * .5f, Screen.height - 128f, w, 46f);
-                    Panel(hintArea);
-                    GUI.Label(new Rect(hintArea.x + 10f, hintArea.y + 2f,
-                        hintArea.width - 20f, hintArea.height - 4f), hint, centeredStyle);
-                }
-                GUI.Label(new Rect(Screen.width * .5f - 9f, Screen.height * .5f - 14f, 18f, 24f), "+", headStyle);
+                var callback = relicSolved; relicSolved = null;
+                KZAudioFeedback.PlayCue(KZSoundCue.PuzzleSuccess); BeginClose(callback);
             }
-
-            if (Time.unscaledTime < toastUntil && !string.IsNullOrEmpty(toast))
-            {
-                float w = Mathf.Min(950f, Screen.width - 30f);
-                Rect toastArea = new Rect((Screen.width - w) * .5f, Screen.height - 74f, w, 57f);
-                Panel(toastArea);
-                GUI.Label(new Rect(toastArea.x + 15f, toastArea.y + 6f,
-                    toastArea.width - 30f, toastArea.height - 12f), toast, centeredStyle);
-            }
-            GUI.Label(new Rect(18f, Screen.height - 25f, Screen.width - 30f, 23f),
-                "WASD 移动 · Shift 加速 · 鼠标观察 · E 调查 · F 照片对位 · Tab 笔记 · Esc 释放/捕获", footerStyle);
         }
-
+        private void SwitchContent() { scroll = Vector2.zero; contentAge = 0f; }
+        private string Objective => KZStoryDirector.Current == null ? "等待调查开始" : KZStoryDirector.Current.Objective;
+        private string LocationHint()
+        {
+            var s = KZGameSession.EnsureExists();
+            if (KZStoryDirector.Current == null) return "按当前目标查看场景内可调查的物件。";
+            if (KZStoryDirector.Current.isPrologue)
+            {
+                if (!s.HasFlag(KZFlags.Worksheet)) return "先阅读入场时的资产清点表。";
+                if (!s.HasFlag(KZFlags.Door)) return "回到戏楼正门，靠近旧木门按 E。";
+                if (!s.HasFlag(KZFlags.Phone)) return "办公室在前厅侧间。找到桌上的红色电话，靠近按 E。";
+                if (!s.HasFlag(KZFlags.Seat)) return "进入观众厅，走到第一排中央的七号座。";
+                if (!s.HasFlag(KZFlags.Register)) return "去前厅售票口，查看资料台上的1992年登记表。";
+                if (!s.HasFlag(KZFlags.AnomalyStarted)) return "先离开观众厅到前厅，再走回观众厅。";
+                return "回到第一排七号座，查看那里新出现的变化。";
+            }
+            if (!s.HasFlag(KZFlags.Ritual) || !s.HasFlag(KZFlags.Photo)) return "查看办公室门旁长桌上的旧宣传册和旧合照。";
+            if (!s.HasFlag(KZFlags.Ticket)) return "售票资料台前沿有一张残缺票根。";
+            if (!s.HasFlag(KZFlags.PhotoAligned)) return "带着照片回到观众厅后方，按 F 对照台口立柱、右侧梯和第一排。";
+            if (!s.HasFlag(KZFlags.WorkRecord)) return "售票资料台前沿的深色笔记本，就是周明生的场务物品记录。";
+            if (!s.HasFlag(KZFlags.RelicIdentified)) return "在售票资料台查看遗物推理记录，把照片与场务记录联系起来。";
+            if (!s.HasFlag(KZFlags.EchoFinished)) return "回第一排七号座调查，把钥匙与座位关联。";
+            return "本章已完成。可以在已读资料中回顾证据。";
+        }
         private static string CollectedClues()
         {
             KZGameSession s = KZGameSession.EnsureExists();
@@ -297,5 +242,6 @@ namespace KongZuo
             if (s.HasFlag(KZFlags.EchoFinished)) result += "• 残响：女子在空座坐下，拿走钥匙。\n\n";
             return result.Length == 0 ? "暂时没有记录。" : result;
         }
+
     }
 }
