@@ -25,7 +25,7 @@ namespace KongZuo
 
         private static void Polish(Scene scene)
         {
-            if (!scene.IsValid() || !scene.isLoaded) return;
+            if (!scene.IsValid() || !scene.isLoaded || scene.name == KZSceneNames.SharedTheatre) return;
             foreach (GameObject root in scene.GetRootGameObjects())
                 PolishRecursive(root.transform);
         }
@@ -40,7 +40,12 @@ namespace KongZuo
             {
                 // The integrated opera-house prefab already supplies its own desks. Decorating
                 // the old greybox desk creates a second, floating table over the authored one.
-                if (name.Contains("电话")) BuildPhone(item);
+                if (name.Contains("电话"))
+                {
+                    // The office phone uses the shared model and a chapter-local interaction collider.
+                    if (!item.TryGetComponent(out Renderer phonePlaceholder) || phonePlaceholder.enabled)
+                        BuildPhone(item);
+                }
                 else if (name.Contains("清点表") || name.Contains("登记表") ||
                          name.Contains("节目单") || name.Contains("宣传册") ||
                          name.Contains("旧合照")) BuildPaper(item, name.Contains("旧合照"));

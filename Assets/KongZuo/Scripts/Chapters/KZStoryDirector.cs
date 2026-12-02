@@ -82,8 +82,15 @@ namespace KongZuo
             }
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
+            if (KZSharedTheatre.Root == null)
+            {
+                busy = true;
+                yield return KZSharedTheatre.EnsureLoaded();
+                busy = false;
+            }
+
             if (isPrologue)
             {
                 SetFrontDoorState(Has(KZFlags.Door));

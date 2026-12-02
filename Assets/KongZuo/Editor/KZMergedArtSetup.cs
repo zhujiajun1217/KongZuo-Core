@@ -43,6 +43,12 @@ public static class KZMergedArtSetup
         if (!Application.isBatchMode && HasUnsavedLoadedScenes() &&
             !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         AssetDatabase.Refresh();
+        if (AssetDatabase.LoadAssetAtPath<SceneAsset>(KZSceneNames.SharedTheatrePath) != null)
+        {
+            ValidatePlayableScenes();
+            return;
+        }
+
         GameObject prefab = BuildLatestPrefab();
         if (prefab == null)
             throw new InvalidOperationException("Latest art prefab was not generated: " + PrefabPath);
@@ -78,6 +84,7 @@ public static class KZMergedArtSetup
             "Assets/KongZuo/Scenes/01_Prologue.unity",
             "Assets/KongZuo/Scenes/02_Chapter01.unity"
         };
+        bool sharedTheatre = AssetDatabase.LoadAssetAtPath<SceneAsset>(KZSceneNames.SharedTheatrePath) != null;
         foreach (string path in paths)
         {
             Scene scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
@@ -93,7 +100,12 @@ public static class KZMergedArtSetup
                 foreach (Transform part in root.GetComponentsInChildren<Transform>(true))
                     missingScripts += GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(part.gameObject);
             }
-            GameObject art = FindRoot(scene, ArtInstanceName);
+            if (sharedTheatre && FindRoot(scene, ArtInstanceName) != null)
+                throw new InvalidOperationException(path + ": a chapter-local theatre instance remains.");
+            Scene artScene = sharedTheatre
+                ? EditorSceneManager.OpenScene(KZSceneNames.SharedTheatrePath, OpenSceneMode.Additive)
+                : scene;
+            GameObject art = FindRoot(artScene, ArtInstanceName);
             if (art == null) throw new InvalidOperationException(path + ": latest art is missing.");
             KZStoryDirector director = FindDirector(scene);
             if (director == null) throw new InvalidOperationException(path + ": story director is missing.");
@@ -102,7 +114,7 @@ public static class KZMergedArtSetup
             if (FindChildRecursive(art.transform, "08_AudienceSeats_9x13__no_centre_aisle") == null)
                 throw new InvalidOperationException(path + ": final audience seating layout is missing.");
             ValidateInteriorModelLayout(art);
-            KZArt01TaskSetup.ValidateScene(scene);
+            KZArt01TaskSetup.ValidateScene(artScene);
             Transform firstFloor = FindChildRecursive(art.transform, FirstFloorCollisionName);
             Transform stage = FindChildRecursive(art.transform, "04_Stage");
             Transform stair = FindChildRecursive(art.transform, "H_StageStair_Right");
@@ -130,6 +142,13 @@ public static class KZMergedArtSetup
                 throw new InvalidOperationException(path + ": chapter-one clue/photo calibration is incomplete.");
             Debug.Log("[空座检查] " + path + ": latest art prefab, stage, stair and first-floor collision present; no Missing Scripts.");
         }
+    }
+
+    [MenuItem("Tools/KZ/Open Shared Theatre With Active Chapter")]
+    private static void OpenSharedTheatre()
+    {
+        if (!EditorSceneManager.GetSceneByPath(KZSceneNames.SharedTheatrePath).isLoaded)
+            EditorSceneManager.OpenScene(KZSceneNames.SharedTheatrePath, OpenSceneMode.Additive);
     }
 
     // Complete the import once, after Unity has finished bringing in the OBJ assets.
@@ -173,6 +192,7 @@ public static class KZMergedArtSetup
                 }
             }
             SessionState.SetBool(SessionKey, true);
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(KZSceneNames.SharedTheatrePath) != null) return;
 
             string scenePath = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Assets/KongZuo/Scenes/01_Prologue.unity");
             if (!File.Exists(scenePath)) return;
@@ -348,7 +368,7 @@ public static class KZMergedArtSetup
             {
                 if (validated[i] || sourceId != InteriorAdjustedTransformIds[i]) continue;
                 if (Mathf.Abs(instanceTransform.localPosition.y - InteriorAdjustedLocalY[i]) > 0.001f)
-                    throw new InvalidOperationException("Prologue art does not match the Interior layout at transform " +
+                    throw new InvalidOperationException("The theatre does not match the Interior layout at transform " +
                         InteriorAdjustedTransformIds[i] + ".");
                 validated[i] = true;
             }

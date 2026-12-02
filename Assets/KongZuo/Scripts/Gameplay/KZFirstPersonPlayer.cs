@@ -102,7 +102,7 @@ namespace KongZuo
         {
             // Modal windows consume E/Esc. The player must not also unlock the cursor
             // on the same frame a journal or page closes.
-            if (KZHud.IsModal) return;
+            if (KZHud.IsModal || KZSharedTheatre.IsLoading) return;
 
             if (!KZPhotoAlignmentPuzzle.IsAnyActive && KZInput.ConsumeEscape())
                 SetCursor(Cursor.lockState != CursorLockMode.Locked);

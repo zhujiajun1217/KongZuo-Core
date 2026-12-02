@@ -16,6 +16,8 @@ public static class KZReportedIssuesPlayCheck
  const string Pending="KZ_ScreenshotFix_PlayCheck";
  const string SaveKey="KongZuo.P0.Progress.v1";
  static double readyAt;
+ static double transitionDeadline;
+ static Transform prologueTheatre;
  static KZReportedIssuesPlayCheck()
  {
   EditorApplication.playModeStateChanged+=Changed;
@@ -45,45 +47,53 @@ public static class KZReportedIssuesPlayCheck
   if(state==PlayModeStateChange.EnteredEditMode)
    EditorApplication.delayCall+=()=>
    {
-    if(SessionState.GetInt("KZ_FixCheck_Stage",0)<2)BeginScene();
-    else Finish();
+    Finish();
    };
  }
  static void BeginScene()
  {
   PlayerPrefs.DeleteKey(SaveKey);PlayerPrefs.Save();
-  int stage=SessionState.GetInt("KZ_FixCheck_Stage",0);
-  EditorSceneManager.OpenScene(stage==0?"Assets/KongZuo/Scenes/01_Prologue.unity":"Assets/KongZuo/Scenes/02_Chapter01.unity",OpenSceneMode.Single);
+  EditorSceneManager.OpenScene(KZSceneNames.BootstrapPath,OpenSceneMode.Single);
   EditorApplication.isPlaying=true;
  }
  static void ClosePage()
  {
   var hud=UnityEngine.Object.FindFirstObjectByType<KZHud>();
   typeof(KZHud).GetMethod("ClosePage",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(hud,null);
+  typeof(KZHud).GetMethod("CompleteClose",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(hud,null);
  }
  static void Require(bool value,string message){if(!value)throw new Exception(message);}
  static void Tick()
  {
   if(EditorApplication.timeSinceStartup<readyAt)return;
-  EditorApplication.update-=Tick;
   int stage=SessionState.GetInt("KZ_FixCheck_Stage",0);
+  if(stage==1 && EditorApplication.timeSinceStartup<transitionDeadline &&
+     (KZTitleTransition.IsPlaying || SceneManager.GetActiveScene().name!=KZSceneNames.ChapterOne)) return;
+  EditorApplication.update-=Tick;
   try
   {
    var scene=SceneManager.GetActiveScene();
+   Require(scene.name==(stage==0 ? KZSceneNames.Prologue : KZSceneNames.ChapterOne),
+    "Unexpected active scene: "+scene.name);
    var roots=scene.GetRootGameObjects();
    var items=roots.SelectMany(r=>r.GetComponentsInChildren<KZInteractable>(true)).ToArray();
    var log=new StringBuilder();
    var session=KZGameSession.EnsureExists();
    ClosePage();
-   var generated=roots.First(r=>r.name=="KZ_ExternalProps_Mainline");
+   var theatre=KZSharedTheatre.Root;
+   Require(theatre!=null,"Shared theatre has not loaded.");
+   if(stage==0)prologueTheatre=theatre;
+   else Require(theatre==prologueTheatre,"The theatre was replaced during the chapter transition.");
+   var scenery=Enumerable.Range(0,theatre.childCount).Select(i=>theatre.GetChild(i).gameObject).ToArray();
+   var generated=scenery.First(r=>r.name=="KZ_ExternalProps_Mainline");
    Require(!generated.GetComponentsInChildren<Transform>(true).Any(t=>t.name.StartsWith("KZ_")&&t!=generated.transform&&t.name.Contains("替身")),"Runtime fallback visual appeared under external props.");
    foreach(var item in items.Where(i=>i.transform.Find("ExternalModel")!=null))
     Require(!item.GetComponentsInChildren<Transform>(true).Any(t=>t.name.Contains("替身")),"Runtime fallback visual added to "+item.name);
-   int chairs=roots.Where(r=>r.name.StartsWith("chinese_yoke-back_armchair")).Count();
-   var seating=roots.FirstOrDefault(r=>r.name=="KZ_ExternalSeating_9x13");
-   if(seating!=null)chairs+=seating.transform.childCount;
+   int chairs=scenery.Count(r=>r.name.StartsWith("chinese_yoke-back_armchair"));
    Require(chairs==117,"Expected 117 external chairs, found "+chairs);
-   foreach(var root in roots.Where(r=>r.name=="KZ_OperaHouse_P0_V03_From11_Integrated"))
+   var buildings=scenery.Where(r=>r.name=="KZ_OperaHouse_P0_V03_From11_Integrated").ToArray();
+   Require(buildings.Length==1,"Expected one shared building.");
+   foreach(var root in buildings)
    foreach(var filter in root.GetComponentsInChildren<MeshFilter>(false))
    {
     string path=AssetDatabase.GetAssetPath(filter.sharedMesh);
@@ -124,6 +134,13 @@ public static class KZReportedIssuesPlayCheck
    File.WriteAllText("Logs/ExternalProps/"+scene.name+"-playcheck.txt",log.ToString());
    Debug.Log("KZ_FIX_PLAYCHECK_OK "+scene.name);
    SessionState.SetInt("KZ_FixCheck_Stage",stage+1);
+   if(stage==0)
+   {
+    transitionDeadline=EditorApplication.timeSinceStartup+25;
+    KZStoryDirector.Current.StartCoroutine(KZTitleTransition.Play(KZSceneNames.ChapterOne,null));
+    EditorApplication.update+=Tick;
+    return;
+   }
   }
   catch(Exception error)
   {

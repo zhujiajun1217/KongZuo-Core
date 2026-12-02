@@ -73,7 +73,8 @@ namespace KongZuo
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            CurrentSceneName = scene.name;
+            if (scene.name != KZSceneNames.SharedTheatre)
+                CurrentSceneName = scene.name;
         }
 
         private void OnDestroy()

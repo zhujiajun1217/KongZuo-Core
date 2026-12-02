@@ -32,7 +32,10 @@ public static class KZArt01TaskSetup
         try
         {
             GenerateAssets();
-            foreach (string path in Scenes) ApplyScene(path);
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(KZSceneNames.SharedTheatrePath) != null)
+                ApplyScene(KZSceneNames.SharedTheatrePath);
+            else
+                foreach (string path in Scenes) ApplyScene(path);
             BuildReviewScene();
             Validate();
             AssetDatabase.SaveAssets();
@@ -328,15 +331,20 @@ public static class KZArt01TaskSetup
             foreach(string path in Scenes)
             {
                 Scene scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Single);
-                ValidateScene(scene);
+                Scene theatre = AssetDatabase.LoadAssetAtPath<SceneAsset>(KZSceneNames.SharedTheatrePath) != null
+                    ? EditorSceneManager.OpenScene(KZSceneNames.SharedTheatrePath, OpenSceneMode.Additive)
+                    : scene;
+                ValidateScene(theatre);
                 int players=0,directors=0,seatActions=0;
+                foreach (GameObject root in theatre.GetRootGameObjects())
+                    foreach (KZInteractable item in root.GetComponentsInChildren<KZInteractable>(true))
+                        if (item.action == KZActionKind.Seat07 && item.gameObject.activeInHierarchy &&
+                            item.GetComponentInChildren<Collider>() != null)
+                            seatActions++;
                 foreach(GameObject root in scene.GetRootGameObjects())
                 {
                     players+=root.GetComponentsInChildren<KZFirstPersonPlayer>(true).Length;
                     directors+=root.GetComponentsInChildren<KZStoryDirector>(true).Length;
-                    foreach(KZInteractable item in root.GetComponentsInChildren<KZInteractable>(true))
-                        if(item.action==KZActionKind.Seat07 && item.gameObject.activeInHierarchy && item.GetComponentInChildren<Collider>()!=null)
-                            seatActions++;
                 }
                 if(players!=1 || directors!=1 || seatActions<1)
                     throw new InvalidOperationException(path+": missing/duplicate player, director or missing seat interaction.");
