@@ -22,9 +22,19 @@ namespace KongZuo
         {
             public string[] flags;
             public List<ReadFile> files;
+            public List<KZInventoryRecord> inventory;
         }
 
         private readonly List<ReadFile> files = new List<ReadFile>();
+        private readonly List<KZInventoryRecord> inventory = new List<KZInventoryRecord>();
+        public System.Collections.Generic.IReadOnlyList<KZInventoryRecord> Inventory => inventory;
+        public event Action InventoryChanged;
+        public KZInventoryRecord FindItem(string id) => inventory.Find(x=>x.id==id);
+        public bool AddItem(KZInventoryRecord item)
+        {
+            if(item==null||string.IsNullOrWhiteSpace(item.id)||FindItem(item.id)!=null)return false;
+            inventory.Add(item);SaveProgress();InventoryChanged?.Invoke();return true;
+        }
         internal IReadOnlyList<ReadFile> ReadFiles => files;
 
         internal void RecordReadFile(string title, string body)
@@ -118,6 +128,7 @@ namespace KongZuo
         {
             flags.Clear();
             files.Clear();
+            inventory.Clear();
             hasTransitionPose = false;
             PlayerPrefs.DeleteKey(SaveKey);
             PlayerPrefs.Save();
@@ -147,6 +158,9 @@ namespace KongZuo
             {
                 SaveData data = JsonUtility.FromJson<SaveData>(json);
                 if (data == null) return;
+                if(data.inventory!=null)
+                    foreach(var item in data.inventory)
+                        if(item!=null&&!string.IsNullOrWhiteSpace(item.id)&&FindItem(item.id)==null)inventory.Add(item);
                 if (data.files != null)
                     foreach (ReadFile file in data.files)
                         if (file != null && !string.IsNullOrWhiteSpace(file.title)) files.Add(file);
@@ -159,7 +173,7 @@ namespace KongZuo
 
         private void SaveProgress()
         {
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new SaveData { flags = GetFlagsSorted(), files = files }));
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new SaveData { flags = GetFlagsSorted(), files = files, inventory = inventory }));
             PlayerPrefs.Save();
         }
     }

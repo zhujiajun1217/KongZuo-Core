@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff870e08ef8e8e74192516fcb730c90b, type: 3}
+  m_Name: MaintenanceKeyTemplate
+  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
+  id: tool.maintenance-key
+  title: "\u4E34\u65F6\u7EF4\u4FEE\u94A5\u5319\uFF08\u9002\u914D\u6A21\u677F\uFF09"
+  category: 2
+  grip: 1
+  disposition: 1
+  inspectionModel: {fileID: 4476802949289520632, guid: 536cc584a1da57f46b28175479c6d3f6, type: 3}
+  longestSide: 0.12
+  inspectPosition: {x: -0.08, y: -0.08, z: 0.44}
+  inspectEuler: {x: 15, y: 0, z: 0}
+  leftGrip: {x: -0.09, y: -0.045, z: 0}
+  rightGrip: {x: 0, y: 0.04, z: 0}
+  leftHandEuler: {x: 0, y: 0, z: 0}
+  rightHandEuler: {x: 0, y: 0, z: 0}
+  fingerCurl: 0.55
+  reachSeconds: 0.45
+  liftSeconds: 0.55
+  stowSeconds: 0.5
+  frontImage: {fileID: 0}
+  backImage: {fileID: 0}
+  frontText: "\u529F\u80FD\u94A5\u5319\u9002\u914D\u6A21\u677F\uFF1B\u9700\u8981\u5173\u5361\u660E\u786E\u653E\u7F6E\u548C\u7ED1\u5B9A\u7528\u9014\u3002\u4E0D\u5F97\u5C06\u5386\u53F2\u94DC\u94A5\u5319\u4F5C\u4E3A\u73B0\u5B9E\u62FE\u53D6\u7269\u3002"
+  backText: 
+  allowRotate: 1

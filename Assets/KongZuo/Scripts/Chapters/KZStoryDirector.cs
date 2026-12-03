@@ -64,7 +64,7 @@ namespace KongZuo
                 if (!Has(KZFlags.WorkRecord)) return "到售票资料台前沿，阅读周明生的场务物品记录";
                 if (!Has(KZFlags.RelicIdentified)) return "结合照片和记录判断七号座留下的遗物";
                 if (!Has(KZFlags.EchoFinished)) return "返回第一排七座，调查钥匙曾放置的位置";
-                return "第一章完成：调查笔记已记录残响";
+                return "从戏台左侧通路前往后台，开始第二章";
             }
         }
 
@@ -214,6 +214,12 @@ namespace KongZuo
                     });
                     break;
                 case KZActionKind.BackstageDoor:
+                    if(!isPrologue&&Has(KZFlags.ChapterOneDone))
+                    {
+                        KZHud.ShowPage("后台入口","普通工作区门就在戏台左侧通路内。继续进入第二章。",()=>StartCoroutine(EnterSecondChapter()));
+                    }
+                    else KZHud.ShowPage(item.DisplayName,item.body);
+                    break;
                 case KZActionKind.Poster:
                     KZHud.ShowPage(item.DisplayName, item.body);
                     break;
@@ -280,6 +286,14 @@ namespace KongZuo
             KZHud.ShowToast("人影消失了。座椅上多出一张节目单。", 6f);
         }
 
+        private IEnumerator EnterSecondChapter()
+        {
+            if(busy)yield break;
+            if(!Application.CanStreamedLevelBeLoaded(KZSceneNames.ChapterTwo)){KZHud.ShowToast("第二章场景未登记，请检查构建设置。");yield break;}
+            busy=true;if(player!=null)player.SetFreezeWalking(true);
+            try{yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(KZSceneNames.ChapterTwo);}
+            finally{busy=false;if(player!=null)player.SetFreezeWalking(false);}
+        }
         private IEnumerator EnterFirstChapter()
         {
             busy = true;

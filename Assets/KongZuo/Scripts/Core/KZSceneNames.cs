@@ -5,6 +5,8 @@ namespace KongZuo
     {
         public const string Bootstrap = "00_Bootstrap";
         public const string Prologue = "01_Prologue";
+        public const string ChapterTwo = "03_Chapter02";
+        public const string ChapterTwoPath = "Assets/KongZuo/Scenes/03_Chapter02.unity";
         public const string ChapterOne = "02_Chapter01";
 
         public const string BootstrapPath = "Assets/KongZuo/Scenes/00_Bootstrap.unity";

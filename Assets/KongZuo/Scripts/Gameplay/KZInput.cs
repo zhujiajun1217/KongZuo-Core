@@ -11,6 +11,36 @@ namespace KongZuo
     {
         private static int lastInteractFrame = -1;
         private static int lastEscapeFrame = -1;
+        public static bool BagHeld()
+        {
+#if ENABLE_INPUT_SYSTEM
+            return Keyboard.current!=null&&Keyboard.current.bKey.isPressed;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKey(KeyCode.B);
+#else
+            return false;
+#endif
+        }
+        public static bool ResetHeldItem()
+        {
+#if ENABLE_INPUT_SYSTEM
+            return Keyboard.current!=null&&Keyboard.current.rKey.wasPressedThisFrame;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKeyDown(KeyCode.R);
+#else
+            return false;
+#endif
+        }
+        public static bool InspectDrag()
+        {
+#if ENABLE_INPUT_SYSTEM
+            return Mouse.current!=null&&Mouse.current.rightButton.isPressed;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetMouseButton(1);
+#else
+            return false;
+#endif
+        }
 
         public static Vector2 Move()
         {

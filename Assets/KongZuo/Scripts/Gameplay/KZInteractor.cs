@@ -28,8 +28,10 @@ namespace KongZuo
 
         private void Update()
         {
-            if (KZHud.IsModal || Cursor.lockState != CursorLockMode.Locked ||
+            if (KZHud.IsModal || KZHandInteraction.BlocksWorld || KZInventoryUI.IsOpen ||
+                KZHandInteraction.InputBlockedThisFrame || Cursor.lockState != CursorLockMode.Locked ||
                 KZPhotoAlignmentPuzzle.IsAnyActive ||
+                (KZChapter02Director.Current != null && KZChapter02Director.Current.IsBusy) ||
                 (KZStoryDirector.Current != null && KZStoryDirector.Current.IsBusy))
             {
                 Focus(null);
@@ -42,6 +44,12 @@ namespace KongZuo
                     out RaycastHit hit, reach, raycastMask, QueryTriggerInteraction.Ignore))
             {
                 target = hit.collider.GetComponentInParent<KZInteractable>();
+                if(target!=null && hit.distance>target.interactionDistance)target=null;
+                if(target!=null)
+                {
+                    var pickup=target.GetComponent<KZPickupItem>();
+                    if(pickup!=null&&Vector3.Distance(viewCamera.transform.position,hit.point)>pickup.reachDistance)target=null;
+                }
             }
 
             Focus(target);

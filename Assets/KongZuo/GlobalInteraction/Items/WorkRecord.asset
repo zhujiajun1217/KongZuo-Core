@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff870e08ef8e8e74192516fcb730c90b, type: 3}
+  m_Name: WorkRecord
+  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
+  id: evidence.workrecord
+  title: "\u5468\u660E\u751F\u7684\u573A\u52A1\u7269\u54C1\u8BB0\u5F55"
+  category: 0
+  grip: 2
+  disposition: 1
+  inspectionModel: {fileID: 2181495695080953089, guid: 60ef9071209b61d4ab4133357bce2595, type: 3}
+  longestSide: 0.28
+  inspectPosition: {x: -0.14, y: -0.08, z: 0.48}
+  inspectEuler: {x: 65, y: 0, z: 0}
+  leftGrip: {x: -0.0952, y: -0.0784, z: -0.025}
+  rightGrip: {x: 0.0952, y: -0.0784, z: -0.025}
+  leftHandEuler: {x: 0, y: 0, z: -12}
+  rightHandEuler: {x: 0, y: 0, z: 12}
+  fingerCurl: 0.55
+  reachSeconds: 0.45
+  liftSeconds: 0.55
+  stowSeconds: 0.5
+  frontImage: {fileID: 0}
+  backImage: {fileID: 0}
+  frontText: "\u573A\u52A1\u7269\u54C1\u6838\u5BF9\uFF1A\u94A5\u5319\u4E32\u7531\u5468\u660E\u751F\u4FDD\u7BA1\u3002\u65E7\u5DE5\u724C\u5F52\u529E\u516C\u5BA4\uFF0C\u94DC\u54E8\u5F52\u5DE1\u573A\u4EBA\u5458\u3002\n\n\u90A3\u5929\u7559\u5EA7\u620F\u7ED3\u675F\u540E\uFF0C\u94A5\u5319\u6CA1\u6709\u6309\u60EF\u4F8B\u4EA4\u56DE\u3002"
+  backText: 
+  allowRotate: 1

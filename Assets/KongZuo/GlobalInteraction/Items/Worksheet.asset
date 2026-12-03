@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff870e08ef8e8e74192516fcb730c90b, type: 3}
+  m_Name: Worksheet
+  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
+  id: evidence.worksheet
+  title: "\u91CD\u770B\u8D44\u4EA7\u6E05\u70B9\u8868"
+  category: 0
+  grip: 2
+  disposition: 0
+  inspectionModel: {fileID: 3269235483202289898, guid: 4d3b7c0752c77e94d954d342c3b2964b, type: 3}
+  longestSide: 0.28
+  inspectPosition: {x: -0.14, y: -0.08, z: 0.48}
+  inspectEuler: {x: 65, y: 0, z: 0}
+  leftGrip: {x: -0.0952, y: -0.0784, z: -0.025}
+  rightGrip: {x: 0.0952, y: -0.0784, z: -0.025}
+  leftHandEuler: {x: 0, y: 0, z: -12}
+  rightHandEuler: {x: 0, y: 0, z: 12}
+  fingerCurl: 0.55
+  reachSeconds: 0.45
+  liftSeconds: 0.55
+  stowSeconds: 0.5
+  frontImage: {fileID: 0}
+  backImage: {fileID: 0}
+  frontText: "\u4E34\u69D0\u53BF\u6587\u5316\u9986 \xB7 \u957F\u660E\u620F\u697C\u62C6\u9664\u524D\u8D44\u4EA7\u6E05\u70B9\u8868\n\n\u620F\u670D\u3001\u7167\u7247\u3001\u78C1\u5E26\u3001\u4E50\u5668\u3001\u6F14\u51FA\u8D44\u6599\u3001\u5386\u53F2\u6863\u6848\u3002\n\u660E\u65E9\u65BD\u5DE5\uFF0C\u4ECA\u665A\u52A1\u5FC5\u5B8C\u6210\u3002"
+  backText: 
+  allowRotate: 1

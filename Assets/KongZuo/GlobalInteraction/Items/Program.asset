@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff870e08ef8e8e74192516fcb730c90b, type: 3}
+  m_Name: Program
+  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
+  id: evidence.program
+  title: "\u65B0\u51FA\u73B0\u7684\u65E7\u8282\u76EE\u5355"
+  category: 0
+  grip: 2
+  disposition: 1
+  inspectionModel: {fileID: 2469837594024049185, guid: 7f2cf893cb415a84bb9206e5eca3820b, type: 3}
+  longestSide: 0.28
+  inspectPosition: {x: -0.14, y: -0.08, z: 0.48}
+  inspectEuler: {x: 65, y: 0, z: 0}
+  leftGrip: {x: -0.0952, y: -0.0784, z: -0.025}
+  rightGrip: {x: 0.0952, y: -0.0784, z: -0.025}
+  leftHandEuler: {x: 0, y: 0, z: -12}
+  rightHandEuler: {x: 0, y: 0, z: 12}
+  fingerCurl: 0.55
+  reachSeconds: 0.45
+  liftSeconds: 0.55
+  stowSeconds: 0.5
+  frontImage: {fileID: 0}
+  backImage: {fileID: 0}
+  frontText: "\u4E00\u4E5D\u4E5D\u4E8C\u5E74\u4E03\u6708\u5341\u4E03\u65E5\n\u957F\u660E\u620F\u697C\n\u5468\u660E\u751F\u7559\u5EA7\u620F\n\n\u7EB8\u5F20\u50CF\u662F\u521A\u521A\u88AB\u8C01\u653E\u5728\u8FD9\u5F20\u6905\u5B50\u4E0A\u7684\u3002"
+  backText: 
+  allowRotate: 1

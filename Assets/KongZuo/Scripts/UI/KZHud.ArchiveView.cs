@@ -77,6 +77,7 @@ namespace KongZuo
         }
         private void OnGUI()
         {
+            if(CaptureHidden)return;
             if(current!=this||KZTitleTransition.IsPlaying)return;
             PrepareStyles();
             Matrix4x4 previous=GUI.matrix;Color color=GUI.color;bool enabled=GUI.enabled;
@@ -87,7 +88,7 @@ namespace KongZuo
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
             try
             {
-                if(visibility<.05f)
+                if(visibility<.05f && !KZHandInteraction.BlocksWorld && !KZInventoryUI.IsOpen && !ChapterModal)
                 {
                     Fill(new Rect(28,26,3,70),Red);
                     GUI.Label(new Rect(45,24,560,28),chapterName,sectionStyle);
@@ -101,17 +102,18 @@ namespace KongZuo
                         GUI.color=color;
                     }
                     GUI.Label(new Rect(w*.5f-7,h*.5f-13,20,25),"·",sectionStyle);
-                    GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   F 照片对位   ·   Tab 检阅线索与提示",smallStyle);
+                    GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   F 照片对位   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
                 }
                 if(visibility>0)
                 {
                     float a=Ease(visibility);
-                    Fill(new Rect(0,0,w,h),new Color(.008f,.012f,.011f,a*.73f));
-                    var old=GUI.color;GUI.color=new Color(1,1,1,a*.75f);GUI.DrawTexture(new Rect(0,0,w,h),vignetteTexture);GUI.color=old;
+                    bool holding=IsHeldReading;
+                    Fill(new Rect(holding?w*.51f:0,0,holding?w*.49f:w,h),new Color(.008f,.012f,.011f,a*(holding?.25f:.73f)));
+                    var old=GUI.color;GUI.color=new Color(1,1,1,a*(holding?.12f:.75f));GUI.DrawTexture(new Rect(0,0,w,h),vignetteTexture);GUI.color=old;
                     GUI.color=new Color(1,1,1,a);
                     GUI.enabled=enabled&&!closing&&visibility>.55f;
-                    float rw=Mathf.Min(1120,w-80),rh=Mathf.Min(710,h-100);
-                    Rect area=new Rect((w-rw)*.5f,(h-rh)*.5f+(reducedMotion?0:(1-a)*22),rw,rh);
+                    float rw=holding?Mathf.Min(660,w*.46f):Mathf.Min(1120,w-80),rh=Mathf.Min(710,h-100);
+                    Rect area=new Rect(holding?w-rw-30:(w-rw)*.5f,(h-rh)*.5f+(reducedMotion?0:(1-a)*22),rw,rh);
                     Sheet(area);
                     GUI.Label(new Rect(area.x+34,area.y+28,650,24),"长明戏楼  /  调查档案",smallStyle);
                     GUI.Label(new Rect(area.x+34,area.y+61,rw-230,44),renderDocument?"资料检阅":renderRelic?"遗物核对":"林砚的调查笔记",titleStyle);
@@ -120,13 +122,14 @@ namespace KongZuo
                     if(renderDocument) DrawDocument(area);
                     else if(renderRelic) DrawRelic(area);
                     else DrawJournal(area);
-                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-290,25),"滚轮翻阅   ·   E / Esc 收起"+(!renderDocument&&!renderRelic?"   ·   Tab 返回现场":""),smallStyle);
-                    if(Button(new Rect(area.xMax-254,area.yMax-58,108,30),textSize>=23?"标准字号":"大字阅读"))
+                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · F 翻面 · R 复位 · E / Esc 收起":"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
+                    if(!holding&&Button(new Rect(area.xMax-254,area.yMax-58,108,30),textSize>=23?"标准字号":"大字阅读"))
                     {textSize=textSize>=23?19:24;PlayerPrefs.SetInt("KongZuo.UI.TextSize",textSize);}
-                    if(Button(new Rect(area.xMax-136,area.yMax-58,104,30),reducedMotion?"弱动效":"标准动效"))
+                    if(!holding&&Button(new Rect(area.xMax-136,area.yMax-58,104,30),reducedMotion?"弱动效":"标准动效"))
                     {reducedMotion=!reducedMotion;PlayerPrefs.SetInt("KongZuo.UI.ReducedMotion",reducedMotion?1:0);}
                     GUI.color=color;GUI.enabled=enabled;
                 }
+                DrawChapterOverlay(w,h);
                 if(Time.unscaledTime<toastUntil&&!string.IsNullOrEmpty(toast))
                 {
                     float a=Mathf.Min(Mathf.Clamp01((Time.unscaledTime-toastStart)/.18f),Mathf.Clamp01((toastUntil-Time.unscaledTime)/.35f));
@@ -149,7 +152,27 @@ namespace KongZuo
             float a=reducedMotion?1:Ease(contentAge/.24f);
             Color old=GUI.color;GUI.color*=new Color(1,1,1,a);
             GUI.Label(new Rect(area.x+38,area.y+140,area.width-76,64),renderedTitle,titleStyle);
-            TextBody(new Rect(area.x+38,area.y+211,area.width-76,area.height-291),renderedBody);
+            var item=IsHeldReading?KZHandInteraction.Current.ActiveDefinition:null;
+            string displayed=item!=null?item.frontText:renderedBody;
+            if(item!=null&&KZHandInteraction.Current.ShowingBack&&!string.IsNullOrWhiteSpace(item.backText))displayed=item.backText;
+            Texture2D image=item==null?null:KZHandInteraction.Current.ShowingBack?item.backImage:item.frontImage;
+            float imageHeight=image!=null?Mathf.Min(180,area.height*.25f):0;
+            if(image!=null)
+            {
+                var imageRect=new Rect(area.x+38,area.y+205,area.width-76,imageHeight);
+                if(item.imageIsAtlas)GUI.DrawTextureWithTexCoords(imageRect,image,KZHandInteraction.Current.ShowingBack?item.backUV:item.frontUV);
+                else GUI.DrawTexture(imageRect,image,ScaleMode.ScaleToFit);
+            }
+            float controls=item!=null&&item.explicitRead?94:0;
+            TextBody(new Rect(area.x+38,area.y+211+imageHeight,area.width-76,area.height-291-imageHeight-controls),displayed);
+            if(controls>0)
+            {
+                bool back=KZHandInteraction.Current.ShowingBack;
+                string flag=back?item.backReadFlag:item.frontReadFlag;
+                bool confirmed=!string.IsNullOrEmpty(flag)&&KZGameSession.EnsureExists().HasFlag(flag);
+                if(Button(new Rect(area.x+38,area.yMax-166,area.width-76,38),confirmed?"这一面已记录 · 可再次确认":"Enter · 确认阅读这一面"))KZHandInteraction.Current.ConfirmRead();
+                if(back&&!string.IsNullOrEmpty(item.inspectionAction)&&Button(new Rect(area.x+38,area.yMax-120,area.width-76,38),"揭开封底夹层"))KZHandInteraction.Current.PerformInspectionAction();
+            }
             GUI.color=old;
         }
         private void DrawJournal(Rect area)
@@ -195,7 +218,8 @@ namespace KongZuo
             {
                 var old = GUI.color;
                 GUI.color *= new Color(1, 1, 1, reducedMotion ? 1 : Ease(contentAge / .22f));
-                TextBody(content, CollectedClues());
+                TextBody(new Rect(content.x,content.y,content.width,content.height-(KZChapter02Director.Current!=null?70:0)), CollectedClues());
+                if(KZChapter02Director.Current!=null)DrawChapterHypothesis(new Rect(content.x,content.yMax-60,content.width,52));
                 GUI.color = old;
             }
         }
