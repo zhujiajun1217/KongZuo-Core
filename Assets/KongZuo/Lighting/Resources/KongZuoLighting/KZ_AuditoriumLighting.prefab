@@ -47,26 +47,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZAuditoriumLightingRig
   stageCookie: {fileID: 2800000, guid: ae02fcc0f2424d7fa2b9defb6cdc9129, type: 3}
   seatFocus: {fileID: 200002}
-  realityStageColor: {r: 0.67, g: 0.81, b: 1, a: 1}
+  realityStageColor: {r: 0.80, g: 0.87, b: 1, a: 1}
   echoStageColor: {r: 1, g: 0.72, b: 0.42, a: 1}
-  realitySeatColor: {r: 0.73, g: 0.83, b: 0.92, a: 1}
+  realitySeatColor: {r: 0.82, g: 0.89, b: 1, a: 1}
   echoSeatColor: {r: 1, g: 0.76, b: 0.48, a: 1}
-  stageOuterAngle: 45
-  stageInnerAngle: 25
-  transitionSeconds: 1.15
-  anomalySeatIntensity: 3
+  stageOuterAngle: 40
+  stageInnerAngle: 24
+  transitionSeconds: 0.8
+  anomalySeatIntensity: 4.5
   echoSeatIntensity: 2
   seatAnchorName: D_Row01Seat07
   focusHeight: 2.5
   focusStagewardOffset: 0.55
   stageAnchorName: P0_StageCentre
-  realityKeyMultiplier: 14
+  realityKeyMultiplier: 12
   echoKeyMultiplier: 3.5
   realityWallMultiplier: 0
   echoWallMultiplier: 1.15
   keyHeight: 3.6
   keyDistance: 2.3
-  keySpacing: 3.96
+  keySpacing: 3.2
+  realityCentreFillIntensity: 8
+  realityAudienceFillIntensity: 5.5
+  realityRearFillIntensity: 4
 --- !u!1 &200000
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,8 +116,8 @@ Light:
   m_Color: {r: 0.73, g: 0.83, b: 0.92, a: 1}
   m_Intensity: 0
   m_Range: 5.5
-  m_SpotAngle: 70
-  m_InnerSpotAngle: 52
+  m_SpotAngle: 52
+  m_InnerSpotAngle: 32
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
