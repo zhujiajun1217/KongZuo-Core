@@ -31,6 +31,8 @@ namespace KongZuo
 
         private KZGameSession session;
         private bool busy;
+        private bool echoInProgress;
+        private bool originalFog;
         private float originalLampIntensity;
         private Color originalAmbient;
         private Vector3 closedDoorPosition;
@@ -68,12 +70,19 @@ namespace KongZuo
             }
         }
 
-        private void Awake()
+        private void OnEnable()
         {
             Current = this;
+        }
+
+        private void Awake()
+        {
+            KZMainlineTheatre.EnsureLoaded(gameObject.scene);
             session = KZGameSession.EnsureExists();
             originalLampIntensity = stageLamp == null ? 0f : stageLamp.intensity;
             originalAmbient = RenderSettings.ambientLight;
+            originalFog = RenderSettings.fog;
+            SetEchoEnvironment(false);
             if (frontDoor != null)
             {
                 closedDoorPosition = frontDoor.transform.position;
@@ -103,7 +112,6 @@ namespace KongZuo
             }
             else
             {
-                if (echo1992Group != null) echo1992Group.SetActive(false);
                 if (Has(KZFlags.EchoStarted) && !Has(KZFlags.EchoFinished))
                     session.RemoveFlag(KZFlags.EchoStarted); // 中断恢复，不永久卡关
                 if (session.TryAddFlag(KZFlags.ChapterOneStarted))
@@ -304,6 +312,7 @@ namespace KongZuo
         private IEnumerator PlayEcho()
         {
             if (!session.TryAddFlag(KZFlags.EchoStarted)) yield break;
+            echoInProgress = true;
             busy = true;
             if (player != null)
             {
@@ -317,7 +326,8 @@ namespace KongZuo
             yield return new WaitForSeconds(1.1f);
 
             // 这里是双时代模型组开关，之后可接 Unity Timeline 与 URP Volume。
-            if (echo1992Group != null) echo1992Group.SetActive(true);
+            SetEchoEnvironment(true);
+            RenderSettings.fog = false;
             if (echoKey != null) echoKey.SetActive(true);
             RenderSettings.ambientLight = new Color(.60f, .40f, .26f);
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 2f;
@@ -386,9 +396,24 @@ namespace KongZuo
                 "【第四周原型到此结束】第二章由后续团队任务接入。");
         }
 
+        private void SetEchoEnvironment(bool playing)
+        {
+            if (!playing && echo1992Group != null)
+                echo1992Group.SetActive(false);
+
+            if (gameObject.scene.name == KZSceneNames.ChapterOne)
+                KZMainlineTheatre.SetEcho(playing);
+
+            if (playing && echo1992Group != null)
+                echo1992Group.SetActive(true);
+        }
+
         private void Restore2004()
         {
-            if (echo1992Group != null) echo1992Group.SetActive(false);
+            if (echoKey != null) echoKey.SetActive(false);
+            SetEchoEnvironment(false);
+            if (echoInProgress) RenderSettings.fog = originalFog;
+            echoInProgress = false;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity;
             RenderSettings.ambientLight = originalAmbient;
             if (player != null) player.SetFreezeWalking(false);
@@ -430,7 +455,12 @@ namespace KongZuo
         private void OnDisable()
         {
             // 场景切换、禁用或意外中断时不要遗留锁定的玩家控制。
-            Restore2004();
+            if (echoInProgress)
+            {
+                StopAllCoroutines();
+                session.RemoveFlag(KZFlags.EchoStarted);
+                Restore2004();
+            }
             if (Current == this) Current = null;
         }
     }

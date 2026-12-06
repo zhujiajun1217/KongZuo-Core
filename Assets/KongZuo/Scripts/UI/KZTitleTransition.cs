@@ -121,7 +121,7 @@ namespace KongZuo
             if (view == null)
             {
                 beforeLoad?.Invoke();
-                SceneManager.LoadScene(nextScene);
+                yield return SceneManager.LoadSceneAsync(nextScene);
                 Destroy(gameObject);
                 yield break;
             }
@@ -184,6 +184,8 @@ namespace KongZuo
                 while (video.frame < 0 && !failed && Time.realtimeSinceStartup < deadline) yield return null;
                 showVideo = video.frame >= 0 && !failed;
             }
+            AsyncOperation chapterLoad = SceneManager.LoadSceneAsync(nextScene);
+            chapterLoad.allowSceneActivation = false;
             float duration = path == null ? 8f : path.frames / (float)Mathf.Max(1, path.fps);
             float started = Time.realtimeSinceStartup;
             bool loaded = false;
@@ -197,14 +199,15 @@ namespace KongZuo
                 movieAlpha = Ease(elapsed / .85f) * (1f - Ease((elapsed - (duration - .85f)) / .85f));
                 titleAlpha = showVideo ? 0f : sampledTitleAlpha;
 
-                // Change chapters behind the fully visible theatre render, before dissolving back.
-                if (!loaded && elapsed >= duration - 1.7f)
+                // Keep the live theatre visible while the next chapter finishes preloading.
+                if (!loaded && elapsed >= duration - 1.7f && chapterLoad.progress >= 0.9f)
                 {
                     loaded = true;
                     beforeLoad?.Invoke();
                     handoffTime = poseTime;
                     SceneManager.sceneLoaded += OnChapterLoaded;
-                    SceneManager.LoadScene(nextScene);
+                    chapterLoad.allowSceneActivation = true;
+                    yield return chapterLoad;
                     yield return null; // Allow the chapter director to consume its saved player pose.
                     SceneManager.sceneLoaded -= OnChapterLoaded;
                     FindView();
@@ -220,8 +223,12 @@ namespace KongZuo
             if (!loaded)
             {
                 beforeLoad?.Invoke();
-                SceneManager.LoadScene(nextScene);
+                handoffTime = duration;
+                SceneManager.sceneLoaded += OnChapterLoaded;
+                chapterLoad.allowSceneActivation = true;
+                yield return chapterLoad;
                 yield return null;
+                SceneManager.sceneLoaded -= OnChapterLoaded;
                 FindView();
                 if (player != null) player.TeleportView(originalPosition, originalRotation);
             }

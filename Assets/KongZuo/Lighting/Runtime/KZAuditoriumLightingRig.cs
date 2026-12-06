@@ -241,6 +241,14 @@ namespace KongZuo
                     if (d.isActiveAndEnabled) directors.Add(d);
             }
 
+            GameObject sharedTheatre = KZMainlineTheatre.Instance;
+            if (sharedTheatre != null)
+            {
+                all.AddRange(sharedTheatre.GetComponentsInChildren<Transform>(true));
+                lights.AddRange(sharedTheatre.GetComponentsInChildren<Light>(true));
+                renderers.AddRange(sharedTheatre.GetComponentsInChildren<Renderer>(true));
+            }
+
             director = directors.Count == 1 ? directors[0] : null;
             Light narrativeLamp = director != null ? director.stageLamp : null;
             if (storyColorState != null && storyColorState.lamp != narrativeLamp)
