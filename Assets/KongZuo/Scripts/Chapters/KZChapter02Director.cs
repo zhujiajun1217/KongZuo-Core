@@ -38,6 +38,7 @@ namespace KongZuo
         Vector3 drawerClosed, latchClosed;
         Coroutine sequence;
         bool busy, replay, echoRunning, eastEcho, endingScheduled;
+        bool gateClosedForEcho;
         bool requiresChapterOne;
         float idleSeconds;
         int hintStage;
@@ -97,7 +98,7 @@ namespace KongZuo
             }
             if(Has(KZChapter02Flags.Photo)&&!File.Exists(PhotoPath)&&!Has(KZChapter02Flags.Done))session.RemoveFlag(KZChapter02Flags.Photo);
             if(Has(KZChapter02Flags.Done)){EndingVisible=true;player.SetFreezeWalking(true);return;}
-            if(session.TryAddFlag(KZChapter02Flags.Started))KZHud.ShowPage("第二章 · 人","先调查眼前侧台工具箱，取得2004年的临时维修钥匙，再打开后台工作门。\n\n普通工作区开放；档案室、配电室和地下楼梯仍然关闭。\n\n用屏幕中心的小点对准物件，出现提示后按 E 调查。拿起物件打开检视即记录正面内容，F 翻面查看背面或记录门锁，长按 B 打开背包，Tab 调查笔记。");
+            if(session.TryAddFlag(KZChapter02Flags.Started))KZHud.ShowPage("第二章 · 人","先到舞台右侧通道调查维修工具箱，取得2004年的临时维修钥匙，再返回左侧打开后台工作门。\n\n普通工作区开放；档案室、配电室和地下楼梯仍然关闭。\n\n用屏幕中心的小点对准物件，出现提示后按 E 调查。拿起物件打开检视即记录正面内容，F 翻面查看背面或记录门锁，长按 B 打开背包，Tab 调查笔记。");
             else if (Has(KZChapter02Flags.Key) && !Has(KZChapter02Flags.Done))
                 KZHud.ShowToast("维修钥匙已在背包中。" + (Has(KZChapter02Flags.Open) ? "继续查看当前调查目标。" : "对准后台工作门按 E 开门。"), 7);
         }
@@ -167,7 +168,7 @@ namespace KongZuo
                 if(session==null)return "载入第二章";
                 if(requiresChapterOne)return "返回第一章，完成七号座调查";
                 if(Has(KZChapter02Flags.Done))return "第二章结束 · 未完待续";
-                if(!Has(KZChapter02Flags.Key))return "在侧台工具箱取得2004年临时维修钥匙";
+                if(!Has(KZChapter02Flags.Key))return "前往舞台右侧通道工具箱，取得2004年临时维修钥匙";
                 if(!Has(KZChapter02Flags.Open))return "打开普通后台工作区的门";
                 if(!Has(KZChapter02Flags.Identity))return "核对沈芸剧照的姓名与靛蓝滚边";
                 if(!Has(KZChapter02Flags.Friend))return "查看明显摆放的生活合照";
@@ -187,7 +188,7 @@ namespace KongZuo
         }
         public string PreciseHint()
         {
-            if(!Has(KZChapter02Flags.Key))return "左侧台普通后台门外的维修工具箱里，有2004年临时维修钥匙。";
+            if(!Has(KZChapter02Flags.Key))return "从舞台上走到右侧通道，木梯顶部的维修工具箱里有2004年临时维修钥匙。";
             if(!Has(KZChapter02Flags.Open))return "用维修钥匙打开侧台到后台的普通工作门。";
             if(!Has(KZChapter02Flags.Program))return "化妆间已有主化妆台：右抽屉便签可翻面。墙镜右边铜扣向右拨，再打开小背板取出节目册；便签不是硬性前提。";
             if(!Has(KZChapter02Flags.Compartment))return "长按 B，取出旧节目册，F 翻至封底，点击‘揭开封底夹层’。";
@@ -206,7 +207,7 @@ namespace KongZuo
             string id=item.evidenceId;
             if(id=="gate")
             {
-                if(!Has(KZChapter02Flags.Key)){KZHud.ShowToast("普通维修锁。临时维修钥匙在侧台工具箱，不能用1992年的遗物铜钥匙替代。");return;}
+                if(!Has(KZChapter02Flags.Key)){KZHud.ShowToast("普通维修锁。临时维修钥匙在舞台右侧通道工具箱，找到后返回这扇门。");return;}
                 if(Has(KZChapter02Flags.Open)){KZHud.ShowToast("普通工作区已开放。档案室、配电室和地下楼梯仍然关闭。");return;}
                 sequence=StartCoroutine(OpenGate());return;
             }
@@ -246,7 +247,7 @@ namespace KongZuo
         }
         void RestoreProps()
         {
-            if(gatePivot!=null)gatePivot.localRotation=gateClosed*Quaternion.Euler(0,Has(KZChapter02Flags.Open)?-100:0,0);
+            RestoreGatePose();
             if(drawer!=null)drawer.localPosition=drawerClosed+(Has(KZChapter02Flags.Drawer)?Vector3.back*.2f:Vector3.zero);
             if(latch!=null)latch.localPosition=latchClosed+(Has(KZChapter02Flags.Latch)?Vector3.right*.045f:Vector3.zero);
             if(cachePanel!=null)cachePanel.localRotation=Quaternion.Euler(0,Has(KZChapter02Flags.Cache)?100:0,0);
@@ -256,6 +257,12 @@ namespace KongZuo
                 if(e.evidenceId=="hint")e.gameObject.SetActive(Has(KZChapter02Flags.Drawer)&&session.FindItem("c2.hint")==null);
                 if(e.evidenceId=="program")e.gameObject.SetActive(Has(KZChapter02Flags.Cache)&&session.FindItem("c2.program")==null);
             }
+        }
+        void RestoreGatePose()
+        {
+            if (gatePivot == null) return;
+            bool open = Has(KZChapter02Flags.Open) && !gateClosedForEcho;
+            gatePivot.localRotation = gateClosed * Quaternion.Euler(0, open ? -100 : 0, 0);
         }
         public void BeginEcho(bool east)
         {
@@ -292,6 +299,8 @@ namespace KongZuo
         IEnumerator PlayEcho(bool east)
         {
             busy=echoRunning=true;Paused=SkipConfirmation=false;Transcript="";
+            gateClosedForEcho = true;
+            RestoreGatePose();
             Mark(east?KZChapter02Flags.EastStarted:KZChapter02Flags.ArgumentStarted);
             player.BeginObservation();actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
             echoLight.enabled=true;if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
@@ -313,6 +322,8 @@ namespace KongZuo
         }
         void CleanupEcho()
         {
+            gateClosedForEcho = false;
+            if (session != null) RestoreGatePose();
             echoViewActive=false;
             if(actors!=null)actors.Hide();if(echoLight!=null)echoLight.enabled=false;
             if(echoAudio!=null)echoAudio.Stop();if(smoke!=null)smoke.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);

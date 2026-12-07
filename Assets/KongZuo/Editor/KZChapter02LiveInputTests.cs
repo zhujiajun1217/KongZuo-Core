@@ -174,6 +174,26 @@ public static class KZChapter02LiveInputTests
         }
     }
 
+    private static IEnumerator CrossStage(Vector3 destination)
+    {
+        var player = director.player;
+        var controller = player.GetComponent<CharacterController>();
+        player.enabled = false;
+        try
+        {
+            for (int step = 0; step < 650; step++)
+            {
+                var delta = Vector3.ProjectOnPlane(destination - player.transform.position, Vector3.up);
+                if (delta.magnitude < .12f) yield break;
+                controller.Move(delta.normalized * Mathf.Min(.06f, delta.magnitude) + Vector3.down * .04f);
+                Physics.SyncTransforms();
+                if (step % 10 == 0) yield return null;
+            }
+            throw new InvalidOperationException("Side-stage walking blocked at " + player.transform.position);
+        }
+        finally { player.enabled = true; }
+    }
+
     private static IEnumerator Scenario()
     {
         Directory.CreateDirectory(KZChapter02InteractionReview.LogFolder);
@@ -188,10 +208,15 @@ public static class KZChapter02LiveInputTests
             "fresh chapter entry requires obtaining the key");
         Check(key.GetComponent<KZPickupItem>().Visuals.All(item => item.enabled && item.gameObject.activeInHierarchy),
             "fresh entry keeps the key visible");
+        Check(key.transform.position.x > 7f && director.Objective.Contains("右侧"),
+            "chapter objective locates the key at the right stage passage");
+        yield return CrossStage(new Vector3(key.transform.position.x - .6f, director.entry.position.y, key.transform.position.z - .6f));
+        Aim(hands.view.transform.position, key.transform.position);
+        yield return null;
         Check(hands.view.WorldToViewportPoint(key.transform.position).z > 0 &&
             Vector2.Distance(hands.view.WorldToViewportPoint(key.transform.position), new Vector2(.5f, .5f)) < .12f,
-            "toolbox key appears near the initial crosshair");
-        yield return WaitUntil(() => Hint.Contains("维修钥匙"), "initial camera Update did not show the key E hint");
+            "toolbox key is visible at the right passage after crossing the stage");
+        yield return WaitUntil(() => Hint.Contains("维修钥匙"), "right passage Update did not show the key E hint");
         CheckKeyPixels();
         Capture("entry-with-hud");
         yield return null;
@@ -207,6 +232,7 @@ public static class KZChapter02LiveInputTests
         Check(!key.GetComponent<Collider>().enabled && key.GetComponent<KZPickupItem>().Visuals.All(item => !item.enabled),
             "only collected key disappears and its progress persists");
         var gate = Evidence("gate");
+        yield return CrossStage(director.entry.position);
         var gateEye = hands.view.transform.position;
         Aim(gateEye, gate.GetComponent<Collider>().bounds.center);
         yield return null;

@@ -76,7 +76,11 @@ public static class KZChapter02ReachFix
         var body = toolbox.Find("箱体");
         if (body == null) throw new InvalidOperationException("工具箱缺少箱体。");
         Physics.SyncTransforms();
-        var point = director.entry.position + director.entry.forward * .58f + director.entry.right * .30f;
+        // Use the current theatre's visible right backstage stairs as the anchor.
+        var platform = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            .Single(item => item.name == "与舞台翼板连接的平台" && item.parent.name == "右侧演员登台阶梯")
+            .GetComponent<Renderer>().bounds;
+        var point = platform.center + Vector3.back * .60f + Vector3.left * .28f;
         var floorHits = Physics.RaycastAll(point + Vector3.up * 2, Vector3.down, 4, ~0, QueryTriggerInteraction.Ignore)
             .Where(hit => hit.normal.y > .8f && hit.point.y < 1.1f &&
                 hit.collider.GetComponentInParent<KZInteractable>() == null)
@@ -90,7 +94,9 @@ public static class KZChapter02ReachFix
         var handle = toolbox.Find("提手");
         if (handle != null) handle.localPosition = new Vector3(0, .30f, .16f);
         key.transform.position = toolbox.position + Vector3.up * .245f;
-        director.entryFocus = key.transform;
+        // The chapter still begins at its left entry. The objective guides the
+        // player across the visible stage to the right passage.
+        director.entryFocus = null;
         EditorUtility.SetDirty(director);
         EditorUtility.SetDirty(toolbox);
         EditorUtility.SetDirty(key.transform);

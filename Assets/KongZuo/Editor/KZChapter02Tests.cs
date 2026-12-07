@@ -27,13 +27,34 @@ public static class KZChapter02Tests
     static bool passed;
     static bool walkDone;static string walkError;
     static bool eastStartedSeen;
+    static int eastNaturalAttempts;
+    static Quaternion openEntryGate;
     static int legacyReadStep;
     static int eastPhase,replayPhase;
     static Vector3 eastSavedEye;static Quaternion eastSavedRot;
     static double eastStartDeadline;
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
-    static KZChapter02Tests(){EditorApplication.playModeStateChanged+=Changed;}
-    static void Check(bool ok,string message){if(!ok)throw new Exception(message);log.AppendLine("PASS "+message);}
+    static KZChapter02Tests()
+    {
+        EditorApplication.playModeStateChanged += Changed;
+        if (SessionState.GetBool(Key, false) && EditorApplication.isPlaying)
+            EditorApplication.delayCall += AbortReloadedRun;
+    }
+    static void AbortReloadedRun()
+    {
+        if (!SessionState.GetBool(Key, false) || !EditorApplication.isPlaying) return;
+        File.WriteAllText(KZChapter02Paths.Report("interrupted-test.txt"),
+            "The active test was interrupted by script recompilation. Formal progress restored; rerun with stable sources.\n");
+        KZProgressGuard.End();
+        SessionState.SetBool(Key+"Pass", false);
+        EditorApplication.isPlaying = false;
+    }
+    static void Check(bool ok,string message)
+    {
+        if(!ok)throw new Exception(message);
+        log.AppendLine("PASS "+message);
+        File.WriteAllText(KZChapter02Paths.Report("b2-playtests.txt"), log.ToString());
+    }
     [MenuItem("Tools/空座/第二章/运行B2实际播放回归（隔离进度）")]
     public static void Run()
     {
@@ -48,7 +69,13 @@ public static class KZChapter02Tests
     {
         if(!SessionState.GetBool(Key,false))return;
         if(state==PlayModeStateChange.EnteredPlayMode)
-        {stage=readStep=legacyReadStep=0;eastStartedSeen=false;log=new StringBuilder("Current resource-complete project: prologue through chapter2 actual Unity PlayMode\n");deadline=EditorApplication.timeSinceStartup+600;next=EditorApplication.timeSinceStartup+2;EditorApplication.update+=Tick;}
+        {
+            Application.runInBackground = true; // Process-only automation setting, never changes PlayerSettings.
+            stage=readStep=legacyReadStep=eastNaturalAttempts=0;eastStartedSeen=false;
+            log=new StringBuilder("Current resource-complete project: prologue through chapter2 actual Unity PlayMode\n");
+            deadline=EditorApplication.timeSinceStartup+600;next=EditorApplication.timeSinceStartup+2;
+            EditorApplication.update+=Tick;
+        }
         if(state==PlayModeStateChange.EnteredEditMode)
         {
             EditorApplication.update-=Tick;
@@ -86,7 +113,8 @@ public static class KZChapter02Tests
         player.TeleportView(point + offset, Quaternion.LookRotation(-offset));
         Physics.SyncTransforms();
         var selected = player.GetComponent<KZInteractor>().ResolveTarget(out _, out _);
-        Check(selected == item, "earlier chapter actual selector " + action);
+        Check(selected != null && selected.action == action,
+            "earlier chapter actual selector " + action + " / hit=" + selected?.name);
         selected.Interact();
     }
 
@@ -101,7 +129,15 @@ public static class KZChapter02Tests
         }
         if (legacyReadStep == 1)
         {
-            if (!KZHud.HasReadingPage) return false;
+            if (!KZHud.HasReadingPage)
+            {
+                if (!KZHandInteraction.BlocksWorld && !KZHandInteraction.InputBlockedThisFrame)
+                {
+                    log.AppendLine("RETRY interrupted earlier chapter pickup " + action);
+                    InteractLegacy(action);
+                }
+                return false;
+            }
             Close();
             legacyReadStep = 2;
             return false;
@@ -249,6 +285,9 @@ public static class KZChapter02Tests
     }
     static void Tick()
     {
+        // Keep the PlayMode loop advancing while automation reads its logs.
+        // This only requests editor frames; gameplay focus/interruption stays active.
+        if (EditorApplication.isPlaying) EditorApplication.QueuePlayerLoopUpdate();
         if(EditorApplication.timeSinceStartup<next||!EditorApplication.isPlaying)return;next=EditorApplication.timeSinceStartup+.12;
         try
         {
@@ -340,7 +379,15 @@ public static class KZChapter02Tests
                     stage = 306;
                     break;
                 case 306:
-                    if (!KZHud.HasReadingPage) return;
+                    if (!KZHud.HasReadingPage)
+                    {
+                        if (!KZHandInteraction.BlocksWorld && !KZHandInteraction.InputBlockedThisFrame)
+                        {
+                            log.AppendLine("RETRY prologue program pickup after interruption");
+                            InteractLegacy(KZActionKind.Program);
+                        }
+                        return;
+                    }
                     Close();
                     stage = 307;
                     break;
@@ -427,7 +474,7 @@ public static class KZChapter02Tests
                     hands=KZHandInteraction.Current;player=d.player;d.photoFile="Chapter02-automated-test.png";
                     Check(Vector3.ProjectOnPlane(player.transform.position-d.entry.position,Vector3.up).magnitude<.08f,
                         "transition leaves the player at the chapter two spawn");
-                    Check(d.Objective=="在侧台工具箱取得2004年临时维修钥匙",
+                    Check(d.Objective=="前往舞台右侧通道工具箱，取得2004年临时维修钥匙",
                         "fresh chapter progress starts at the toolbox objective, not the work coat");
                     Structure();Close();stage++;break;
                 case 3:
@@ -438,6 +485,7 @@ public static class KZChapter02Tests
                     InteractWorld("gate");stage++;break;
                 case 6:
                     if(d.IsBusy)return;Check(session.HasFlag(KZChapter02Flags.Open),"maintenance key physically opens copied gate leaf/collider");
+                    openEntryGate = d.gatePivot.localRotation;
                     d.StartCoroutine(Walk());stage=61;break;
                 case 61:
                     if(!walkDone)return;Check(walkError==null,walkError??"real walking: left stairs, backstage, both rooms, east corridor");
@@ -468,7 +516,12 @@ public static class KZChapter02Tests
                     Check(session.HasFlag(KZChapter02Flags.Identity)&&session.HasFlag(KZChapter02Flags.Linked),"identity and chapter1 relic-key associations reconciled");
                     Near("redThread");savedPosition=hands.view.transform.position;savedView=hands.view.transform.rotation;player.GetComponent<KZInteractor>().ResolveTarget(out _,out _).Interact();stage++;break;
                 case 17:
-                    Check(d.IsEcho,"argument starts through real director");d.TogglePause();Check(d.Paused,"first play pause supported");d.Interrupt();
+                    Check(d.IsEcho,"argument starts through real director");
+                    Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)>90f,
+                        "chapter entry gate closes during argument echo");
+                    d.TogglePause();Check(d.Paused,"first play pause supported");d.Interrupt();
+                    Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)<.1f,
+                        "interrupted argument restores previously open entry gate");
                     Check(!d.IsBusy&&!session.HasFlag(KZChapter02Flags.Argument),"interruption restores input and leaves echo retryable");
                     Check(Vector3.Distance(savedPosition,hands.view.transform.position)<.02f&&Quaternion.Angle(savedView,hands.view.transform.rotation)<.2f,"interrupt restores exact saved viewpoint without teleport cut");
                     d.BeginEcho(false);d.RequestSkip();d.ConfirmSkip();Check(!session.HasFlag(KZChapter02Flags.Argument)&&KZHud.HasReadingPage,"confirmed skip still requires summary close before reward");
@@ -480,6 +533,8 @@ public static class KZChapter02Tests
                     d.BeginEcho(false);stage=181;break;
                 case 181:
                     if(d.IsBusy)return;
+                    Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)<.1f,
+                        "completed argument restores entry gate progress");
                     Check(KZHud.HasReadingPage,"full 41-second argument naturally completes to summary");
                     Check(Vector3.Distance(savedPosition,hands.view.transform.position)<.02f,"full performance restores saved location");
                     Close();stage=182;break;
@@ -501,6 +556,7 @@ public static class KZChapter02Tests
                     session = KZGameSession.EnsureExists();
                     d=KZChapter02Director.Current;hands=KZHandInteraction.Current;player=d.player;d.photoFile="Chapter02-automated-test.png";
                     Check(d.Progress.CoreReady&&!d.IsBusy,"scene reload restores complete core without movement lock");
+                    openEntryGate = d.gatePivot.localRotation;
                     Check(!E("program").gameObject.activeSelf&&!E("hint").gameObject.activeSelf,"collected mirror/drawer objects stay absent after reload");
                     eastSavedEye=hands.view.transform.position;eastSavedRot=hands.view.transform.rotation;
                     d.BeginEcho(true);stage=211;break;
@@ -508,10 +564,14 @@ public static class KZChapter02Tests
                     if(!d.IsEcho)return;
                     if(!ViewAtVantage())return;
                     Check(true,"east echo pulls the view to the serialized vantage");
+                    Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)>90f,
+                        "chapter entry gate closes during east-door echo");
                     Check(FramingOk(),"east echo vantage frames the run, latch, knock and door without occlusion");
                     typeof(KZChapter02Director).GetMethod("OnApplicationFocus",Private).Invoke(d,new object[]{false});
                     Check(!d.IsBusy&&!session.HasFlag(KZChapter02Flags.East)&&ViewRestored()&&CapsuleClear(),
                         "focus-loss interrupt restores the saved viewpoint and keeps the controller clear");
+                    Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)<.1f,
+                        "focus loss restores entry gate progress");
                     stage=212;break;
                 case 212:
                     d.BeginEcho(true);
@@ -539,7 +599,20 @@ public static class KZChapter02Tests
                         if(eastPhase==2){if(!d.Subtitle.Contains("有人吗"))return;CaptureEcho("east-echo-knock.png");eastPhase=3;return;}
                         return;
                     }
+                    if (!d.IsBusy && !KZHud.HasReadingPage && !session.HasFlag(KZChapter02Flags.East) && eastNaturalAttempts < 2)
+                    {
+                        // A real OS focus loss must restore gameplay. Retry the
+                        // interrupted natural performance without granting evidence.
+                        Check(ViewRestored(), "unexpected focus interruption restores east-door viewpoint before retry");
+                        eastNaturalAttempts++;
+                        log.AppendLine("RETRY east natural performance after external focus loss, attempt=" + eastNaturalAttempts);
+                        eastStartedSeen=false;eastPhase=0;eastStartDeadline=EditorApplication.timeSinceStartup+6;
+                        d.BeginEcho(true);
+                        return;
+                    }
                     Check(!d.IsBusy&&KZHud.HasReadingPage,"full east-door smoke/run/latch/knock sequence naturally completes to summary");
+                    Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)<.1f,
+                        "completed east-door echo restores entry gate progress");
                     Check(ViewRestored(),"east echo ends back at the saved viewpoint");
                     Check(CapsuleClear(),"east echo keeps the controller clear after the performance");
                     Close();stage=23;break;

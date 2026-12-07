@@ -119,11 +119,12 @@ public static class KZChapter02ReachPlayTests
                     if(KZHud.IsModal||KZHandInteraction.InputBlockedThisFrame)return;
                     Check(!E("hint").gameObject.activeSelf&&!E("program").gameObject.activeSelf,"hidden note and program remain gated on fresh save");
                     var key=E("maintenance");var target=key.GetComponent<Collider>().bounds.center;
-                    player.Teleport(d.entry.position,Quaternion.identity);
+                    Check(key.transform.position.x > 7f, "maintenance key is in the right stage passage");
+                    Check(AimFromStanding(key,player,out string keyPosition),"right passage standing pose: "+keyPosition);
                     Vector3 eye=hands.view.transform.position;player.TeleportView(eye,Quaternion.LookRotation(target-eye));Physics.SyncTransforms();
                     Check(eye.y>2.3f,"key test preserves real raised-stage eye height "+eye.y);
                     var selector=player.GetComponent<KZInteractor>();var selected=selector.ResolveTarget(out var hit,out _);
-                    Check(selected==key.GetComponent<KZInteractable>(),"key selects from chapter entry at normal height; ray="+hit.distance);
+                    Check(selected==key.GetComponent<KZInteractable>(),"key selects from right passage at normal height; ray="+hit.distance);
                     Check(key.GetComponent<KZPickupItem>().IsWithinReach(eye),"hand and HUD agree on key reach");
                     Check(AimAt(eye, target + Vector3.right * .15f) == selected,
                         "aiming at the toolbox beside the key also selects the key");
