@@ -239,13 +239,15 @@ namespace KongZuo
                 if (!s.HasFlag(KZFlags.AnomalyStarted)) return "先离开观众厅到前厅，再走回观众厅。";
                 return "回到第一排七号座，查看那里新出现的变化。";
             }
+            if (s.HasFlag(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(s.HasFlag))
+                return KZStoryDirector.ChapterOneExitHint;
             if (!s.HasFlag(KZFlags.Ritual) || !s.HasFlag(KZFlags.Photo)) return "查看办公室门旁长桌上的旧宣传册和旧合照。";
             if (!s.HasFlag(KZFlags.Ticket)) return "售票资料台前沿有一张残缺票根。";
             if (!s.HasFlag(KZFlags.PhotoAligned)) return "带着照片回到观众厅后方，按 F 对照台口立柱、右侧梯和第一排。";
             if (!s.HasFlag(KZFlags.WorkRecord)) return "售票资料台前沿的深色笔记本，就是周明生的场务物品记录。";
             if (!s.HasFlag(KZFlags.RelicIdentified)) return "在售票资料台查看遗物推理记录，把照片与场务记录联系起来。";
             if (!s.HasFlag(KZFlags.EchoFinished)) return "回第一排七号座调查，把钥匙与座位关联。";
-            return "本章已完成。可以在已读资料中回顾证据。";
+            return KZStoryDirector.ChapterOneExitHint;
         }
         private static string CollectedClues()
         {

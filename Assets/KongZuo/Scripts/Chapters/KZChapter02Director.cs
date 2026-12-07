@@ -14,6 +14,7 @@ namespace KongZuo
         public KZChapter02Data data;
         public KZFirstPersonPlayer player;
         public Transform entry, gatePivot, drawer, latch, cachePanel, argumentView, doorView;
+        public Transform entryFocus;
         public KZChapter02Echo actors;
         public Light echoLight, hintLight;
         public AudioSource echoAudio;
@@ -37,8 +38,18 @@ namespace KongZuo
         Vector3 drawerClosed, latchClosed;
         Coroutine sequence;
         bool busy, replay, echoRunning, eastEcho, endingScheduled;
+        bool requiresChapterOne;
         float idleSeconds;
         int hintStage;
+        // 东门残响观察视角：演出期间把相机平滑拉到通廊内的安全观察点，结束后由 EndObservation 精确复位。
+        public float echoViewBlend = 1.2f;
+        public float echoLookRange = 20f;
+        Camera echoCamera;
+        Vector3 echoEyeFrom;
+        Quaternion echoRotFrom = Quaternion.identity;
+        Vector2 echoLook;
+        float echoViewT;
+        bool echoViewActive;
         public string PhotoPath => Path.Combine(Application.persistentDataPath, photoFile);
         bool Has(string f) => session.HasFlag(f);
         void Mark(string f) => session.TryAddFlag(f);
@@ -58,13 +69,37 @@ namespace KongZuo
         }
         void Start()
         {
+            if (!KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
+            {
+                requiresChapterOne = true;
+                KZHud.ShowPage("请先完成第一章《座》",
+                    "第二章需要七号座残响与周明生遗物的调查记录。关闭这页后，你会回到第一章，原有进度会保留。\n\n在 Unity 中单独试玩，请使用 Tools → 空座 → 第二章 → 独立试玩第二章。",
+                    () =>
+                    {
+                        if (Application.CanStreamedLevelBeLoaded(KZSceneNames.ChapterOne))
+                            UnityEngine.SceneManagement.SceneManager.LoadScene(KZSceneNames.ChapterOne);
+                        else
+                            KZHud.ShowToast("第一章场景未登记，请检查构建设置。");
+                    });
+                return;
+            }
             // Started flags describe an interrupted performance, never a permanent lock.
             session.RemoveFlag(KZChapter02Flags.ArgumentStarted);session.RemoveFlag(KZChapter02Flags.EastStarted);
-            if(entry!=null)player.Teleport(entry.position,entry.rotation);
             Reconcile();RestoreProps();
+            if (entry != null)
+            {
+                player.Teleport(entry.position, entry.rotation);
+                if (!Has(KZChapter02Flags.Key) && entryFocus != null)
+                {
+                    var view = player.GetComponentInChildren<Camera>();
+                    player.TeleportView(view.transform.position, Quaternion.LookRotation(entryFocus.position - view.transform.position));
+                }
+            }
             if(Has(KZChapter02Flags.Photo)&&!File.Exists(PhotoPath)&&!Has(KZChapter02Flags.Done))session.RemoveFlag(KZChapter02Flags.Photo);
             if(Has(KZChapter02Flags.Done)){EndingVisible=true;player.SetFreezeWalking(true);return;}
-            if(session.TryAddFlag(KZChapter02Flags.Started))KZHud.ShowPage("第二章 · 人","沿戏台左侧进入后台。先寻找侧台工具箱内2004年的临时维修钥匙。\n\n普通工作区开放；档案室、配电室和地下楼梯仍然关闭。\n\nE 调查，F 翻面或记录门锁，Enter 确认阅读，长按 B 打开背包，Tab 调查笔记。");
+            if(session.TryAddFlag(KZChapter02Flags.Started))KZHud.ShowPage("第二章 · 人","先调查眼前侧台工具箱，取得2004年的临时维修钥匙，再打开后台工作门。\n\n普通工作区开放；档案室、配电室和地下楼梯仍然关闭。\n\n用屏幕中心的小点对准物件，出现提示后按 E 调查。拿起物件打开检视即记录正面内容，F 翻面查看背面或记录门锁，长按 B 打开背包，Tab 调查笔记。");
+            else if (Has(KZChapter02Flags.Key) && !Has(KZChapter02Flags.Done))
+                KZHud.ShowToast("维修钥匙已在背包中。" + (Has(KZChapter02Flags.Open) ? "继续查看当前调查目标。" : "对准后台工作门按 E 开门。"), 7);
         }
         void Progressed(string flag){if(flag.StartsWith("C2.",StringComparison.Ordinal)){idleSeconds=0;hintStage=0;if(hintLight!=null)hintLight.enabled=false;}}
         void Reconcile()
@@ -92,6 +127,7 @@ namespace KongZuo
         }
         void Update()
         {
+            if (requiresChapterOne) return;
             Reconcile();
             if(IsEcho)
             {
@@ -129,6 +165,7 @@ namespace KongZuo
             get
             {
                 if(session==null)return "载入第二章";
+                if(requiresChapterOne)return "返回第一章，完成七号座调查";
                 if(Has(KZChapter02Flags.Done))return "第二章结束 · 未完待续";
                 if(!Has(KZChapter02Flags.Key))return "在侧台工具箱取得2004年临时维修钥匙";
                 if(!Has(KZChapter02Flags.Open))return "打开普通后台工作区的门";
@@ -136,9 +173,11 @@ namespace KongZuo
                 if(!Has(KZChapter02Flags.Friend))return "查看明显摆放的生活合照";
                 if(!Has(KZChapter02Flags.Program))return "调查化妆台右抽屉与墙镜右侧铜扣";
                 if(!Has(KZChapter02Flags.Compartment))return "背包检视旧节目册，翻至封底打开夹层";
-                if(!Has(KZChapter02Flags.Voucher)||!Has(KZChapter02Flags.Letter))return "在背包分别确认阅读购票凭证和未寄信正面";
+                if(!Has(KZChapter02Flags.Voucher)||!Has(KZChapter02Flags.Letter))return "在背包分别打开购票凭证和未寄信，记录正面内容";
                 if(!Has(KZChapter02Flags.Argument))return "主动调查化妆台上的旧红线";
-                if(!Has(KZChapter02Flags.Xu))return "调查服装间许承山工作服内袋";
+                if(!Has(KZChapter02Flags.Xu))return session.FindItem("c2.xuNote")!=null
+                    ?"在背包阅读许承山的纸条（长按 B），或到服装间再次查看工作服内袋"
+                    :"调查服装间许承山工作服内袋";
                 if(!Has(KZChapter02Flags.Linked))return "核对旧戏箱标签，将它与周明生的铜钥匙关联";
                 if(!Has(KZChapter02Flags.East))return "前往后台通廊东端，检视工作门内侧门锁";
                 if(!Has(KZChapter02Flags.Lock))return "回到2004年，再次检视门锁与旧划痕";
@@ -152,16 +191,18 @@ namespace KongZuo
             if(!Has(KZChapter02Flags.Open))return "用维修钥匙打开侧台到后台的普通工作门。";
             if(!Has(KZChapter02Flags.Program))return "化妆间已有主化妆台：右抽屉便签可翻面。墙镜右边铜扣向右拨，再打开小背板取出节目册；便签不是硬性前提。";
             if(!Has(KZChapter02Flags.Compartment))return "长按 B，取出旧节目册，F 翻至封底，点击‘揭开封底夹层’。";
-            if(!Has(KZChapter02Flags.Voucher)||!Has(KZChapter02Flags.Letter))return "背包分别取出购票凭证、未寄信；看清正面后按 Enter 或‘确认阅读这一面’，再收纳。";
+            if(!Has(KZChapter02Flags.Voucher)||!Has(KZChapter02Flags.Letter))return "背包分别取出购票凭证、未寄信；打开即记录正面内容，看完直接收纳即可。";
             if(!Has(KZChapter02Flags.Argument))return "主动检查化妆台桌角旧红线。背面路费账不是残响硬性条件。";
-            if(!Has(KZChapter02Flags.Identity)||!Has(KZChapter02Flags.Friend))return "化妆间镜旁的旧剧照与生活合照，翻面确认姓名；Enter 记录正反面。";
-            if(!Has(KZChapter02Flags.Xu))return "到旁边服装间，查看标有许承山名字的旧工作服内袋；纸条全文一次读完。";
+            if(!Has(KZChapter02Flags.Identity)||!Has(KZChapter02Flags.Friend))return "化妆间镜旁的旧剧照与生活合照，翻面确认姓名；打开检视和翻面都会自动记录。";
+            if(!Has(KZChapter02Flags.Xu))return session.FindItem("c2.xuNote")!=null
+                ?"许承山的纸条已在背包：长按 B 取出，打开检视即记录内容；也可以到服装间再次查看工作服内袋。"
+                :"到旁边服装间，查看标有许承山名字的旧工作服内袋；纸条全文一次读完。";
             if(!Has(KZChapter02Flags.Linked))return "服装间旧戏箱外侧登记标签：读正面确认保管钥匙的人，再回顾第一章铜钥匙。第二章不开箱。";
             return "沿后台东西通廊向东，门锁在工作门朝向通廊的一面；残响后先 E 复查，再 F 拍照。";
         }
         public void Inspect(KZChapter02Evidence item)
         {
-            if(item==null||busy||EndingVisible)return;
+            if(item==null||busy||EndingVisible||requiresChapterOne)return;
             string id=item.evidenceId;
             if(id=="gate")
             {
@@ -220,7 +261,33 @@ namespace KongZuo
         {
             if(busy||EndingVisible||(!east&&!progress.CanArgument)||(east&&!progress.CoreReady))return;
             eastEcho=east;replay=Has(east?KZChapter02Flags.East:KZChapter02Flags.Argument);
+            if(east&&doorView!=null&&player!=null)
+            {
+                echoCamera=player.GetComponentInChildren<Camera>();
+                if(echoCamera!=null)
+                {
+                    echoEyeFrom=echoCamera.transform.position;echoRotFrom=echoCamera.transform.rotation;
+                    echoLook=Vector2.zero;echoViewT=0f;echoViewActive=true;
+                }
+            }
             sequence=StartCoroutine(PlayEcho(east));
+        }
+        void LateUpdate()
+        {
+            if(!echoViewActive)return;
+            if(!IsEcho||echoCamera==null||doorView==null){echoViewActive=false;return;}
+            if(echoViewT<1f)echoViewT=Mathf.Min(1f,echoViewT+Time.deltaTime/Mathf.Max(.1f,echoViewBlend));
+            float ease=echoViewT*echoViewT*(3f-2f*echoViewT);
+            // 保留适度观察自由：锁定光标时允许在观察点附近小幅环视。
+            if(Cursor.lockState==CursorLockMode.Locked)
+            {
+                var look=KZInput.Look()*.03f;echoLook+=look;
+                echoLook.x=Mathf.Clamp(echoLook.x,-echoLookRange,echoLookRange);
+                echoLook.y=Mathf.Clamp(echoLook.y,-echoLookRange,echoLookRange);
+            }
+            var target=doorView.rotation*Quaternion.Euler(-echoLook.y,echoLook.x,0f);
+            echoCamera.transform.position=Vector3.Lerp(echoEyeFrom,doorView.position,ease);
+            echoCamera.transform.rotation=Quaternion.Slerp(echoRotFrom,target,ease);
         }
         IEnumerator PlayEcho(bool east)
         {
@@ -246,6 +313,7 @@ namespace KongZuo
         }
         void CleanupEcho()
         {
+            echoViewActive=false;
             if(actors!=null)actors.Hide();if(echoLight!=null)echoLight.enabled=false;
             if(echoAudio!=null)echoAudio.Stop();if(smoke!=null)smoke.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             if(player!=null)player.EndObservation();

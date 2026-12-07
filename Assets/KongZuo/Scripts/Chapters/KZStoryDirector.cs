@@ -8,6 +8,7 @@ namespace KongZuo
     [DisallowMultipleComponent]
     public sealed class KZStoryDirector : MonoBehaviour
     {
+        public const string ChapterOneExitHint = "关闭这页后，沿戏台左侧通路走到木梯顶部，对准后台工作门按 E，进入第二章《人》。";
         public static KZStoryDirector Current { get; private set; }
         public bool isPrologue = true;
 
@@ -104,6 +105,8 @@ namespace KongZuo
             else
             {
                 if (echo1992Group != null) echo1992Group.SetActive(false);
+                if (KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
+                    Mark(KZFlags.ChapterOneDone);
                 if (Has(KZFlags.EchoStarted) && !Has(KZFlags.EchoFinished))
                     session.RemoveFlag(KZFlags.EchoStarted); // 中断恢复，不永久卡关
                 if (session.TryAddFlag(KZFlags.ChapterOneStarted))
@@ -214,9 +217,10 @@ namespace KongZuo
                     });
                     break;
                 case KZActionKind.BackstageDoor:
-                    if(!isPrologue&&Has(KZFlags.ChapterOneDone))
+                    if (!isPrologue && Has(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
                     {
-                        KZHud.ShowPage("后台入口","普通工作区门就在戏台左侧通路内。继续进入第二章。",()=>StartCoroutine(EnterSecondChapter()));
+                        KZHud.ShowPage("后台入口", "关闭这页，进入第二章《人》。",
+                            () => StartCoroutine(EnterSecondChapter()));
                     }
                     else KZHud.ShowPage(item.DisplayName,item.body);
                     break;
@@ -288,11 +292,23 @@ namespace KongZuo
 
         private IEnumerator EnterSecondChapter()
         {
-            if(busy)yield break;
-            if(!Application.CanStreamedLevelBeLoaded(KZSceneNames.ChapterTwo)){KZHud.ShowToast("第二章场景未登记，请检查构建设置。");yield break;}
-            busy=true;if(player!=null)player.SetFreezeWalking(true);
-            try{yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(KZSceneNames.ChapterTwo);}
-            finally{busy=false;if(player!=null)player.SetFreezeWalking(false);}
+            if (busy) yield break;
+            if (!Application.CanStreamedLevelBeLoaded(KZSceneNames.ChapterTwo))
+            {
+                KZHud.ShowToast("第二章场景未登记，请检查构建设置。");
+                yield break;
+            }
+            busy = true;
+            if (player != null) player.SetFreezeWalking(true);
+            try
+            {
+                yield return KZTitleTransition.PlayChapterCard(KZSceneNames.ChapterTwo, "第二章 · 人");
+            }
+            finally
+            {
+                busy = false;
+                if (player != null) player.SetFreezeWalking(false);
+            }
         }
         private IEnumerator EnterFirstChapter()
         {
@@ -397,7 +413,7 @@ namespace KongZuo
                 "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
                 "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
                 "这段记忆并不说明她为何这么做。\n\n" +
-                "【第四周原型到此结束】第二章由后续团队任务接入。");
+                ChapterOneExitHint);
         }
 
         private void Restore2004()

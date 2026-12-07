@@ -167,7 +167,8 @@ public static class KZChapter02Setup
         foreach(var e in director.evidence)
         {
             var def=items.Find(x=>x.id=="c2."+e.evidenceId);if(def==null)continue;
-            var pickup=e.gameObject.AddComponent<KZPickupItem>();pickup.definition=def;pickup.interaction=e.GetComponent<KZInteractable>();pickup.reachDistance=1.5f;
+            var pickup=e.gameObject.AddComponent<KZPickupItem>();pickup.definition=def;pickup.interaction=e.GetComponent<KZInteractable>();pickup.reachDistance=e.evidenceId=="maintenance"?1.9f:1.5f;
+            if(e.evidenceId=="maintenance")pickup.interaction.interactionDistance=pickup.reachDistance;
             var vis=new GameObject("物品外观_"+def.title).transform;vis.SetParent(e.transform,false);
             if(def.imageIsAtlas)
             {

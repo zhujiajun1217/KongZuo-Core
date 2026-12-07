@@ -33,6 +33,11 @@ namespace KongZuo
         {
             if(!isActiveAndEnabled || KZHandInteraction.InputBlockedThisFrame)return;
             var pickup=GetComponent<KZPickupItem>();
+            if (pickup != null && pickup.keepInteractionAfterCollection && pickup.IsCollected)
+            {
+                KZHandInteraction.Current?.InspectSaved(KZGameSession.EnsureExists().FindItem(pickup.definition.id));
+                return;
+            }
             if(pickup!=null&&pickup.CanPickup&&KZHandInteraction.Current!=null)
             {
                 KZHandInteraction.Current.Pickup(pickup);

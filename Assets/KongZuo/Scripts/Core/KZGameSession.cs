@@ -163,7 +163,13 @@ namespace KongZuo
                         if(item!=null&&!string.IsNullOrWhiteSpace(item.id)&&FindItem(item.id)==null)inventory.Add(item);
                 if (data.files != null)
                     foreach (ReadFile file in data.files)
-                        if (file != null && !string.IsNullOrWhiteSpace(file.title)) files.Add(file);
+                    {
+                        if (file == null || string.IsNullOrWhiteSpace(file.title)) continue;
+                        if (file.title == "第一章结束 · 座" && file.body != null)
+                            file.body = file.body.Replace("【第四周原型到此结束】第二章由后续团队任务接入。",
+                                KZStoryDirector.ChapterOneExitHint);
+                        files.Add(file);
+                    }
                 if (data.flags == null) return;
                 foreach (string flag in data.flags)
                     if (!string.IsNullOrWhiteSpace(flag)) flags.Add(flag);

@@ -102,7 +102,8 @@ namespace KongZuo
                         GUI.color=color;
                     }
                     GUI.Label(new Rect(w*.5f-7,h*.5f-13,20,25),"·",sectionStyle);
-                    GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   F 照片对位   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
+                    string photoControl = KZChapter02Director.Current != null ? "F 翻面 / 记录门锁" : "F 照片对位";
+                    GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   "+photoControl+"   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
                 }
                 if(visibility>0)
                 {
@@ -168,9 +169,11 @@ namespace KongZuo
             if(controls>0)
             {
                 bool back=KZHandInteraction.Current.ShowingBack;
-                string flag=back?item.backReadFlag:item.frontReadFlag;
-                bool confirmed=!string.IsNullOrEmpty(flag)&&KZGameSession.EnsureExists().HasFlag(flag);
-                if(Button(new Rect(area.x+38,area.yMax-166,area.width-76,38),confirmed?"这一面已记录 · 可再次确认":"Enter · 确认阅读这一面"))KZHandInteraction.Current.ConfirmRead();
+                bool hasBack=!string.IsNullOrWhiteSpace(item.backText);
+                string status=back
+                    ?(hasBack?"背面内容已自动记录 · F 翻回正面":"背面没有额外内容，正面内容已记录。")
+                    :(hasBack?"正面内容已自动记录 · F 翻面可查看背面":"正面内容已自动记录。");
+                GUI.Label(new Rect(area.x+38,area.yMax-166,area.width-76,38),status,smallStyle);
                 if(back&&!string.IsNullOrEmpty(item.inspectionAction)&&Button(new Rect(area.x+38,area.yMax-120,area.width-76,38),"揭开封底夹层"))KZHandInteraction.Current.PerformInspectionAction();
             }
             GUI.color=old;

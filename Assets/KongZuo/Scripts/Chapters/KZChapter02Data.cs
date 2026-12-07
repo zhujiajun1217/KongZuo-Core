@@ -73,6 +73,8 @@ namespace KongZuo
         readonly Func<string, bool> has;
         readonly Action<string> mark;
         public KZChapter02Progress(Func<string, bool> has, Action<string> mark) { this.has = has; this.mark = mark; }
+        public static bool HasChapterOneEvidence(Func<string, bool> has)
+            => has(KZFlags.EchoFinished) && has(KZFlags.RelicIdentified);
         public bool CanArgument => has(KZChapter02Flags.Voucher) && has(KZChapter02Flags.Letter);
         public bool CoreReady
         {

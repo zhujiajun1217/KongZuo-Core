@@ -23,13 +23,16 @@ namespace KongZuo
         public GameObject HeldModel=>held;
         public bool ShowingBack=>flip>90;
         public static event Action<string> InspectionActionRequested;
-        public void ConfirmRead()
+        // Opening an inspection records the front side; flipping past 90° records the back. No Enter press needed.
+        void MarkSide(bool back)
         {
-            if(!IsInspecting || definition==null || !definition.explicitRead)return;
-            string flag=ShowingBack?definition.backReadFlag:definition.frontReadFlag;
+            if(definition==null||!definition.explicitRead)return;
+            string text=back?definition.backText:definition.frontText;
+            if(back&&string.IsNullOrWhiteSpace(text))return;
+            string flag=back?definition.backReadFlag:definition.frontReadFlag;
             if(!string.IsNullOrEmpty(flag))KZGameSession.EnsureExists().TryAddFlag(flag);
-            KZGameSession.EnsureExists().RecordReadFile(definition.title+(ShowingBack?" · 背面":" · 正面"),ShowingBack?definition.backText:definition.frontText);
-            KZHud.ShowToast("已记录这一面的内容。");
+            KZGameSession.EnsureExists().RecordReadFile(definition.title+(back?" · 背面":" · 正面"),text);
+            KZHud.ShowToast(back?"已记录背面内容。":"已记录正面内容。");
         }
         public void PerformInspectionAction()
         { if(IsInspecting&&ShowingBack&&!string.IsNullOrEmpty(definition.inspectionAction))InspectionActionRequested?.Invoke(definition.inspectionAction); }
@@ -48,7 +51,7 @@ namespace KongZuo
         List<(Collider,bool)> originalColliders=new List<(Collider,bool)>();
         Action deferred;
         Coroutine sequence;
-        bool fromBag,oldVisible,interrupted;
+        bool fromBag,oldVisible,interrupted,backRecorded;
         CursorLockMode oldLock;
         Vector2 rotation;
         float flip;
@@ -96,8 +99,7 @@ namespace KongZuo
         public bool Pickup(KZPickupItem item)
         {
             if(State!=KZHandState.Idle||item==null||!item.CanPickup||hands==null)return false;
-            var collider=item.GetComponentInChildren<Collider>();
-            if(collider!=null&&Vector3.Distance(view.transform.position,collider.ClosestPoint(view.transform.position))>item.reachDistance)
+            if(!item.IsWithinReach(view.transform.position))
             {KZHud.ShowToast("靠近一点，再伸手拿取。");return false;}
             source=item;definition=item.definition;record=null;fromBag=false;interrupted=false;
             oldLock=Cursor.lockState;oldVisible=Cursor.visible;
@@ -123,7 +125,7 @@ namespace KongZuo
             if(State==KZHandState.Inspecting)
             {
                 if(KZInput.Photo())flip=flip<90?180:0;
-                if(KZInput.Confirm())ConfirmRead();
+                if(!backRecorded&&ShowingBack){backRecorded=true;MarkSide(true);}
                 if(definition.allowRotate&&KZInput.InspectDrag())
                 {
                     Vector2 look=KZInput.Look();rotation.x=Mathf.Clamp(rotation.x+look.x*2,-50,50);
@@ -150,7 +152,7 @@ namespace KongZuo
             bool reachedUI=false;
             try
             {
-                State=KZHandState.Reaching;rotation=Vector2.zero;flip=0;
+                State=KZHandState.Reaching;rotation=Vector2.zero;flip=0;backRecorded=false;
                 held=new GameObject("手持物品_"+definition.title);
                 visual=held.transform;visual.SetParent(view.transform,false);
                 GameObject model=definition.inspectionModel;
@@ -203,6 +205,7 @@ namespace KongZuo
                 else KZHud.ShowPage(definition.title,definition.frontText);
                 if(!KZHud.HasReadingPage)throw new InvalidOperationException("此物件尚未提供阅读内容，已恢复原位。");
                 reachedUI=true;
+                MarkSide(false);
             }
             finally
             {

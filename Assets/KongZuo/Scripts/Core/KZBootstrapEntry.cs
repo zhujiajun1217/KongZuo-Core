@@ -7,7 +7,7 @@ namespace KongZuo
     {
         private void Start()
         {
-            // 从总入口启动 = 新一局；直接 Play 单个关卡则不强制清空调试状态。
+            // Continue the saved chapter. The editor's guarded walkthrough supplies fresh progress.
             var session=KZGameSession.EnsureExists();
             if (!Application.CanStreamedLevelBeLoaded(KZSceneNames.Prologue))
             {
@@ -15,7 +15,13 @@ namespace KongZuo
                 return;
             }
             KZBackgroundMusic.EnsurePlaying();
-            SceneManager.LoadScene(session.HasFlag(KZChapter02Flags.Started)?KZSceneNames.ChapterTwo:session.HasFlag(KZFlags.PrologueDone)?KZSceneNames.ChapterOne:KZSceneNames.Prologue);
+            bool chapterTwoStarted = session.HasFlag(KZChapter02Flags.Started);
+            if (chapterTwoStarted && KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
+                SceneManager.LoadScene(KZSceneNames.ChapterTwo);
+            else if (chapterTwoStarted || session.HasFlag(KZFlags.PrologueDone))
+                SceneManager.LoadScene(KZSceneNames.ChapterOne);
+            else
+                SceneManager.LoadScene(KZSceneNames.Prologue);
         }
     }
 }

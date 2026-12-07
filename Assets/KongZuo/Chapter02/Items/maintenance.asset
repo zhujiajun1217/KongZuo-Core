@@ -15,14 +15,14 @@ MonoBehaviour:
   id: c2.maintenance
   title: "2004\u5E74\u4E34\u65F6\u7EF4\u4FEE\u94A5\u5319"
   category: 2
-  grip: 2
+  grip: 1
   disposition: 1
   inspectionModel: {fileID: 769521239013936309, guid: e67e0985afc58d948a40486a7e7c72b3, type: 3}
   longestSide: 0.15
   inspectPosition: {x: -0.12, y: -0.06, z: 0.45}
   inspectEuler: {x: -75, y: 0, z: 0}
   leftGrip: {x: -0.11, y: -0.06, z: -0.02}
-  rightGrip: {x: 0.11, y: -0.06, z: -0.02}
+  rightGrip: {x: 0, y: 0.04, z: 0}
   leftHandEuler: {x: 0, y: 0, z: 0}
   rightHandEuler: {x: 0, y: 0, z: 0}
   fingerCurl: 0.55

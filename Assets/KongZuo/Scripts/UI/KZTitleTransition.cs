@@ -48,6 +48,9 @@ namespace KongZuo
         private bool failed;
         private bool showVideo;
         private bool finished;
+        private string chapterTitle;
+        private float curtainAlpha;
+        private GUIStyle chapterStyle;
 
         public static IEnumerator Play(string nextScene, Action beforeLoad)
         {
@@ -58,6 +61,45 @@ namespace KongZuo
             DontDestroyOnLoad(host);
             overlay.StartCoroutine(overlay.Run(nextScene, beforeLoad));
             while (overlay != null) yield return null;
+        }
+
+        public static IEnumerator PlayChapterCard(string nextScene, string title)
+        {
+            if (IsPlaying) yield break;
+            var host = new GameObject("空座 · 章节转场");
+            var overlay = host.AddComponent<KZTitleTransition>();
+            overlay.chapterTitle = title;
+            current = overlay;
+            DontDestroyOnLoad(host);
+            overlay.StartCoroutine(overlay.RunChapterCard(nextScene));
+            while (overlay != null) yield return null;
+        }
+
+        private IEnumerator RunChapterCard(string nextScene)
+        {
+            float fadeSeconds = PlayerPrefs.GetInt("KongZuo.UI.ReducedMotion", 0) == 1 ? .2f : .6f;
+            try
+            {
+                yield return FadeCurtain(0f, 1f, fadeSeconds);
+                yield return new WaitForSecondsRealtime(.85f);
+                yield return SceneManager.LoadSceneAsync(nextScene);
+                yield return null; // The destination sets its own player pose before the curtain lifts.
+                yield return FadeCurtain(1f, 0f, fadeSeconds);
+            }
+            finally
+            {
+                Destroy(gameObject);
+            }
+        }
+
+        private IEnumerator FadeCurtain(float from, float to, float seconds)
+        {
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            {
+                curtainAlpha = Mathf.Lerp(from, to, Ease(elapsed / seconds));
+                yield return null;
+            }
+            curtainAlpha = to;
         }
 
         private void FindView()
@@ -272,6 +314,19 @@ namespace KongZuo
         {
             GUI.depth = -10000;
             Color old = GUI.color;
+            if (chapterTitle != null)
+            {
+                Rect screen = new Rect(0, 0, Screen.width, Screen.height);
+                GUI.color = new Color(.025f, .023f, .019f, curtainAlpha);
+                GUI.DrawTexture(screen, Texture2D.whiteTexture);
+                if (chapterStyle == null)
+                    chapterStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+                chapterStyle.fontSize = Mathf.Clamp(Screen.height / 17, 24, 96);
+                GUI.color = new Color(1f, .91f, .76f, Ease((curtainAlpha - .45f) / .55f));
+                GUI.Label(screen, chapterTitle, chapterStyle);
+                GUI.color = old;
+                return;
+            }
             // Only mask the aspect-ratio margins. The theatre image is never covered by black.
             Rect image = new Rect(gate.x * Screen.width, (1f - gate.yMax) * Screen.height,
                 gate.width * Screen.width, gate.height * Screen.height);

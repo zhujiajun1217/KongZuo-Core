@@ -23,7 +23,8 @@ public static class KZSceneCleanupCapture
     public static void Run()
     {
         SessionState.SetString(Key+"Save",PlayerPrefs.GetString(Save,""));SessionState.SetBool(Key+"Had",PlayerPrefs.HasKey(Save));SessionState.SetBool(Key,true);
-        PlayerPrefs.DeleteKey(Save);PlayerPrefs.Save();EditorSceneManager.OpenScene(KZSceneNames.ChapterTwoPath);EditorApplication.isPlaying=true;
+        KZChapter02Debug.SetStandaloneProgress();
+        EditorSceneManager.OpenScene(KZSceneNames.ChapterTwoPath);EditorApplication.isPlaying=true;
     }
     static void Changed(PlayModeStateChange state)
     {

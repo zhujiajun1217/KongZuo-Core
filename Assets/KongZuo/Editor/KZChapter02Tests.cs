@@ -27,6 +27,10 @@ public static class KZChapter02Tests
     static bool passed;
     static bool walkDone;static string walkError;
     static bool eastStartedSeen;
+    static int legacyReadStep;
+    static int eastPhase,replayPhase;
+    static Vector3 eastSavedEye;static Quaternion eastSavedRot;
+    static double eastStartDeadline;
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
     static KZChapter02Tests(){EditorApplication.playModeStateChanged+=Changed;}
     static void Check(bool ok,string message){if(!ok)throw new Exception(message);log.AppendLine("PASS "+message);}
@@ -35,21 +39,21 @@ public static class KZChapter02Tests
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("请先退出播放。");
         for(int i=0;i<SceneManager.sceneCount;i++)if(SceneManager.GetSceneAt(i).isDirty)throw new Exception("请先保存场景。");
-        SessionState.SetString(Key+"Save",PlayerPrefs.GetString(Save,""));SessionState.SetBool(Key+"Had",PlayerPrefs.HasKey(Save));
+        KZProgressGuard.Begin("chapter2-playtests");
         SessionState.SetString(Key+"Scene",SceneManager.GetActiveScene().path);SessionState.SetBool(Key,true);
-        PlayerPrefs.DeleteKey(Save);PlayerPrefs.Save();EditorSceneManager.OpenScene(KZSceneNames.ChapterOnePath);EditorApplication.isPlaying=true;
+        KZChapter02Debug.SetFreshProgress();EditorSceneManager.OpenScene(KZSceneNames.ChapterTwoPath);EditorApplication.isPlaying=true;
     }
     public static void CommandLine(){SessionState.SetBool(Key+"Batch",true);Run();}
     static void Changed(PlayModeStateChange state)
     {
         if(!SessionState.GetBool(Key,false))return;
         if(state==PlayModeStateChange.EnteredPlayMode)
-        {stage=readStep=0;eastStartedSeen=false;log=new StringBuilder("Current resource-complete project: B2 actual Unity PlayMode\n");deadline=EditorApplication.timeSinceStartup+330;next=EditorApplication.timeSinceStartup+2;EditorApplication.update+=Tick;}
+        {stage=readStep=legacyReadStep=0;eastStartedSeen=false;log=new StringBuilder("Current resource-complete project: prologue through chapter2 actual Unity PlayMode\n");deadline=EditorApplication.timeSinceStartup+600;next=EditorApplication.timeSinceStartup+2;EditorApplication.update+=Tick;}
         if(state==PlayModeStateChange.EnteredEditMode)
         {
             EditorApplication.update-=Tick;
-            if(SessionState.GetBool(Key+"Had",false))PlayerPrefs.SetString(Save,SessionState.GetString(Key+"Save",""));else PlayerPrefs.DeleteKey(Save);
-            PlayerPrefs.Save();SessionState.SetBool(Key,false);
+            KZProgressGuard.End();
+            SessionState.SetBool(Key, false);
             string scene=SessionState.GetString(Key+"Scene","");if(!string.IsNullOrEmpty(scene)&&File.Exists(scene))EditorSceneManager.OpenScene(scene);
             if(SessionState.GetBool(Key+"Batch",false))EditorApplication.Exit(SessionState.GetBool(Key+"Pass",false)?0:1);
         }
@@ -58,30 +62,126 @@ public static class KZChapter02Tests
     static KZChapter02Evidence E(string id)=>d.evidence.Single(x=>x.evidenceId==id);
     static void Near(string id)
     {
-        var c=E(id).GetComponent<Collider>();Vector3 point=c.bounds.center;
-        Vector3 offset=id=="eastLock"?new Vector3(-Mathf.Sign(point.x)*.95f,1.7f-point.y,.45f):new Vector3(0,.55f,-.65f);
-        player.TeleportView(point+offset,Quaternion.LookRotation(-offset));Physics.SyncTransforms();
+        Check(KZChapter02ReachPlayTests.AimFromStanding(E(id),player,out string why),"normal standing E ray "+id+": "+why);
+    }
+    static void InteractWorld(string id)
+    {
+        Near(id);
+        var target=player.GetComponent<KZInteractor>().ResolveTarget(out _,out _);
+        Check(target==E(id).GetComponent<KZInteractable>(),"runtime selector resolves "+id);
+        target.Interact();
+    }
+
+    static KZInteractable LegacyItem(KZActionKind action)
+        => Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None)
+            .First(item => item.action == action);
+
+    static void InteractLegacy(KZActionKind action)
+    {
+        var item = LegacyItem(action);
+        var collider = item.interactionCollider != null ? item.interactionCollider : item.GetComponentInChildren<Collider>();
+        var player = KZStoryDirector.Current.player;
+        Vector3 point = collider.bounds.center;
+        var offset = new Vector3(0, .62f, -.65f);
+        player.TeleportView(point + offset, Quaternion.LookRotation(-offset));
+        Physics.SyncTransforms();
+        var selected = player.GetComponent<KZInteractor>().ResolveTarget(out _, out _);
+        Check(selected == item, "earlier chapter actual selector " + action);
+        selected.Interact();
+    }
+
+    static bool ReadLegacy(KZActionKind action, string flag)
+    {
+        if (legacyReadStep == 0)
+        {
+            if (KZHud.IsModal || KZHandInteraction.InputBlockedThisFrame) return false;
+            InteractLegacy(action);
+            legacyReadStep = 1;
+            return false;
+        }
+        if (legacyReadStep == 1)
+        {
+            if (!KZHud.HasReadingPage) return false;
+            Close();
+            legacyReadStep = 2;
+            return false;
+        }
+        if (KZHud.IsModal || KZHandInteraction.BlocksWorld || KZHandInteraction.InputBlockedThisFrame) return false;
+        Check(session.HasFlag(flag), "earlier chapter reading completed " + action);
+        legacyReadStep = 0;
+        return true;
+    }
+    static bool ViewAtVantage()=>d.doorView!=null&&Vector3.Distance(hands.view.transform.position,d.doorView.position)<.1f
+        &&Quaternion.Angle(hands.view.transform.rotation,d.doorView.rotation)<4f;
+    static bool ViewRestored()=>Vector3.Distance(hands.view.transform.position,eastSavedEye)<.03f
+        &&Quaternion.Angle(hands.view.transform.rotation,eastSavedRot)<.5f;
+    static bool FramingOk()
+    {
+        var cam=hands.view;var eye=cam.transform.position;var fwd=cam.transform.forward;
+        var east=d.actors.eastOrigin;
+        var door=E("eastLock").GetComponent<Collider>().bounds.center+Vector3.up*1.1f;
+        float half=Mathf.Atan(Mathf.Tan(cam.fieldOfView*Mathf.Deg2Rad*.5f)*cam.aspect)*Mathf.Rad2Deg;
+        var runStart=east.TransformPoint(-3f,0f,0f);
+        foreach(var point in new[]{runStart,east.TransformPoint(-1.8f,.9f,0f),east.TransformPoint(.4f,1.05f,0f),
+            east.TransformPoint(.4f,1.35f,0f),door})
+        {
+            var delta=point-eye;float dist=delta.magnitude;
+            if(Vector3.Angle(fwd,delta)>half*.9f)return false;
+            if(Physics.Raycast(eye,delta,out var hit,dist,~0,QueryTriggerInteraction.Ignore)&&hit.distance<dist-.35f)return false;
+        }
+        return DistanceToPath(eye,runStart,E("eastLock").GetComponent<Collider>().bounds.center)>=1f;
+    }
+    static float DistanceToPath(Vector3 point,Vector3 a,Vector3 b)
+    {
+        var pa=Vector3.ProjectOnPlane(a,Vector3.up);var pb=Vector3.ProjectOnPlane(b,Vector3.up);
+        var p=Vector3.ProjectOnPlane(point,Vector3.up);
+        var ab=pb-pa;
+        float t=Mathf.Clamp01(Vector3.Dot(p-pa,ab)/Mathf.Max(.001f,ab.sqrMagnitude));
+        return Vector3.Distance(p,pa+ab*t);
+    }
+    static bool CapsuleClear()
+    {
+        var controller=player.GetComponent<CharacterController>();
+        var bottom=player.transform.position+Vector3.up*(controller.radius+.12f);
+        var top=player.transform.position+Vector3.up*(controller.height-controller.radius-.05f);
+        foreach(var col in Physics.OverlapCapsule(bottom,top,controller.radius*.75f,~0,QueryTriggerInteraction.Ignore))
+            if(col.GetComponentInParent<KZInteractable>()==null&&col.GetComponentInParent<KZFirstPersonPlayer>()==null
+                &&col.GetComponentInParent<KZChapter02Echo>()==null)return false;
+        return true;
+    }
+    static void CaptureEcho(string name)
+    {
+        var camera=hands.view;var rt=RenderTexture.GetTemporary(1280,720,24);var prev=RenderTexture.active;
+        try
+        {
+            UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera,new UnityEngine.Rendering.RenderPipeline.StandardRequest{destination=rt});
+            RenderTexture.active=rt;
+            var image=new Texture2D(1280,720,TextureFormat.RGB24,false);
+            image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();
+            File.WriteAllBytes(KZChapter02Paths.Report(name),image.EncodeToPNG());Object.Destroy(image);
+        }
+        finally{RenderTexture.active=prev;RenderTexture.ReleaseTemporary(rt);}
     }
     static bool ReadWorld(string id,bool back=false)
     {
-        if(readStep==0){Near(id);E(id).GetComponent<KZInteractable>().Interact();readStep=1;return false;}
+        if(readStep==0){InteractWorld(id);readStep=1;return false;}
         if(readStep==1)
         {
             if(!hands.IsInspecting)return false;
-            Check(!session.HasFlag(KZChapter02Flags.Side(id,false)),id+" open/hold does not silently mark front read");
-            hands.ConfirmRead();if(back)typeof(KZHandInteraction).GetField("flip",Private).SetValue(hands,180f);
+            Check(session.HasFlag(KZChapter02Flags.Side(id,false)),id+" opening the inspection records the front without Enter");
+            if(back)typeof(KZHandInteraction).GetField("flip",Private).SetValue(hands,180f);
             readStep=2;return false;
         }
-        if(readStep==2){if(back)hands.ConfirmRead();Close();readStep=3;return false;}
+        if(readStep==2){Close();readStep=3;return false;}
         if(KZHud.IsModal||hands.State!=KZHandState.Idle)return false;
-        Check(session.HasFlag(KZChapter02Flags.Side(id,false)),id+" explicit front read saved");
-        if(back)Check(session.HasFlag(KZChapter02Flags.Side(id,true)),id+" explicit back read saved");
+        Check(session.HasFlag(KZChapter02Flags.Side(id,false)),id+" front read persisted after close");
+        if(back)Check(session.HasFlag(KZChapter02Flags.Side(id,true)),id+" flipping to the back records the back side");
         readStep=0;return true;
     }
     static bool ReadBag(string id)
     {
         if(readStep==0){Check(hands.InspectSaved(session.FindItem("c2."+id)),"bag retrieves "+id+" with global hands");readStep=1;return false;}
-        if(readStep==1){if(!hands.IsInspecting)return false;Check(!session.HasFlag(KZChapter02Flags.Side(id,false)),"bag open does not read "+id);hands.ConfirmRead();Close();readStep=2;return false;}
+        if(readStep==1){if(!hands.IsInspecting)return false;Check(session.HasFlag(KZChapter02Flags.Side(id,false)),"bag open records "+id+" front without Enter");Close();readStep=2;return false;}
         if(KZHud.IsModal||hands.State!=KZHandState.Idle)return false;readStep=0;return true;
     }
     static void PureRules()
@@ -156,28 +256,193 @@ public static class KZChapter02Tests
             switch(stage)
             {
                 case 0:
-                    PureRules();session=KZGameSession.EnsureExists();Close();stage++;break;
+                    PureRules();
+                    session = KZGameSession.EnsureExists();
+                    Check(SceneManager.GetActiveScene().name == KZSceneNames.ChapterTwo &&
+                        KZHud.HasReadingPage && KZHud.LastReadBody.Contains("回到第一章"),
+                        "direct chapter two launch with no progress explains how to return");
+                    Check(!session.HasFlag(KZChapter02Flags.Started), "direct launch does not save invalid chapter two progress");
+                    Close();
+                    stage++;
+                    break;
                 case 1:
-                    if(KZHud.IsModal)return;
-                    session.TryAddFlag(KZFlags.ChapterOneDone);session.TryAddFlag(KZFlags.EchoFinished);session.TryAddFlag(KZFlags.RelicIdentified);
-                    Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None).Single(i=>i.action==KZActionKind.BackstageDoor).Interact();Close();stage++;break;
+                    if (SceneManager.GetActiveScene().name != KZSceneNames.ChapterOne) return;
+                    Check(KZStoryDirector.Current != null, "closing the notice returns to playable chapter one");
+                    session.TryAddFlag(KZChapter02Flags.Started); // Reproduce an older save stranded in chapter two.
+                    Object.DestroyImmediate(session.gameObject); // Bootstrap owns the new session on restart.
+                    SceneManager.LoadScene(KZSceneNames.Bootstrap);
+                    next += .5;
+                    stage = 101;
+                    break;
+                case 101:
+                    if (SceneManager.GetActiveScene().name == KZSceneNames.Bootstrap) return;
+                    Check(SceneManager.GetActiveScene().name == KZSceneNames.ChapterOne,
+                        "bootstrap recovers an old chapter two save with missing prerequisites");
+                    session = KZGameSession.EnsureExists();
+                    session.RemoveFlag(KZChapter02Flags.Started);
+                    Close();
+                    stage = 102;
+                    break;
+                case 102:
+                    if (KZHud.IsModal) return;
+                    var earlyGate = Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None)
+                        .Single(i => i.action == KZActionKind.BackstageDoor);
+                    earlyGate.Interact();
+                    Close();
+                    stage = 103;
+                    break;
+                case 103:
+                    if (KZHud.IsModal) return;
+                    Check(SceneManager.GetActiveScene().name == KZSceneNames.ChapterOne &&
+                        !KZTitleTransition.IsPlaying, "chapter one gate stays closed before the echo");
+                    session.ResetSession(); // Inside KZProgressGuard's isolated test progress.
+                    Object.DestroyImmediate(session.gameObject);
+                    SceneManager.LoadScene(KZSceneNames.Bootstrap);
+                    stage = 300;
+                    next += .5;
+                    break;
+                case 300:
+                    if (SceneManager.GetActiveScene().name == KZSceneNames.Bootstrap) return;
+                    Check(SceneManager.GetActiveScene().name == KZSceneNames.Prologue,
+                        "fresh continuous play begins in the prologue through Bootstrap");
+                    session = KZGameSession.EnsureExists();
+                    Check(KZHud.HasReadingPage && KZHud.LastReadBody.Contains("清点表"), "prologue introduction opens");
+                    Close();
+                    stage = 301;
+                    break;
+                case 301:
+                    if (KZHud.IsModal || KZHandInteraction.InputBlockedThisFrame) return;
+                    Check(session.HasFlag(KZFlags.Worksheet), "prologue worksheet closes through its callback");
+                    InteractLegacy(KZActionKind.FrontDoor);
+                    stage = 302;
+                    break;
+                case 302:
+                    if (KZStoryDirector.Current.IsBusy) return;
+                    Check(session.HasFlag(KZFlags.Door), "prologue front door opens");
+                    if (ReadLegacy(KZActionKind.Phone, KZFlags.Phone)) stage = 303;
+                    break;
+                case 303:
+                    if (ReadLegacy(KZActionKind.Seat07, KZFlags.Seat)) stage = 304;
+                    break;
+                case 304:
+                    if (!ReadLegacy(KZActionKind.Register, KZFlags.Register)) return;
+                    KZStoryDirector.Current.AudienceEntered();
+                    KZStoryDirector.Current.AudienceExited();
+                    KZStoryDirector.Current.AudienceEntered();
+                    Check(session.HasFlag(KZFlags.AnomalyStarted), "prologue audience return triggers anomaly");
+                    KZStoryDirector.Current.ApproachedSeat();
+                    stage = 305;
+                    break;
+                case 305:
+                    if (KZStoryDirector.Current.IsBusy) return;
+                    Check(session.HasFlag(KZFlags.AnomalyResolved), "prologue anomaly resolves with the program revealed");
+                    InteractLegacy(KZActionKind.Program);
+                    stage = 306;
+                    break;
+                case 306:
+                    if (!KZHud.HasReadingPage) return;
+                    Close();
+                    stage = 307;
+                    break;
+                case 307:
+                    if (SceneManager.GetActiveScene().name != KZSceneNames.ChapterOne || KZTitleTransition.IsPlaying) return;
+                    Check(session.HasFlag(KZFlags.PrologueDone) && session.HasFlag(KZFlags.Program),
+                        "prologue program and original title transition load chapter one");
+                    Check(!session.HasFlag(KZFlags.ChapterOneDone) && !session.HasFlag(KZChapter02Flags.Started),
+                        "continuous play has not skipped chapter one or seeded chapter two progress");
+                    Close();
+                    stage = 308;
+                    break;
+                case 308:
+                    if (ReadLegacy(KZActionKind.Ritual, KZFlags.Ritual)) stage = 309;
+                    break;
+                case 309:
+                    if (ReadLegacy(KZActionKind.OldPhoto, KZFlags.Photo)) stage = 310;
+                    break;
+                case 310:
+                    if (!ReadLegacy(KZActionKind.Ticket, KZFlags.Ticket)) return;
+                    var puzzle = KZStoryDirector.Current.photoAlignment;
+                    var reference = puzzle.referenceView;
+                    KZStoryDirector.Current.player.TeleportView(reference.position, reference.rotation);
+                    puzzle.ToggleAlignment();
+                    Check(puzzle.IsActive, "chapter one alignment starts from collected photo and ticket");
+                    stage = 311;
+                    break;
+                case 311:
+                    if (!session.HasFlag(KZFlags.PhotoAligned)) return;
+                    Check(!KZStoryDirector.Current.photoAlignment.IsActive, "chapter one precise alignment completes through live matching");
+                    Close();
+                    stage = 312;
+                    break;
+                case 312:
+                    if (!ReadLegacy(KZActionKind.WorkRecord, KZFlags.WorkRecord)) return;
+                    var relic = Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None)
+                        .First(i => i.action == KZActionKind.RelicDecision);
+                    relic.Interact();
+                    var hud = Object.FindFirstObjectByType<KZHud>();
+                    typeof(KZHud).GetField("relicChoice", Private).SetValue(hud, 1);
+                    typeof(KZHud).GetMethod("SubmitRelic", Private).Invoke(hud, null);
+                    stage = 104;
+                    break;
+                case 104:
+                    if (KZHud.IsModal) return;
+                    Check(session.HasFlag(KZFlags.RelicIdentified) && !session.HasFlag(KZFlags.EchoFinished),
+                        "relic choice commits the prerequisite through the actual callback");
+                    Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None)
+                        .First(i => i.action == KZActionKind.Seat07).Interact();
+                    Check(KZStoryDirector.Current.IsBusy, "seven-seat interaction starts the chapter one echo");
+                    stage = 105;
+                    break;
+                case 105:
+                    if (KZStoryDirector.Current.IsBusy) return;
+                    Check(session.HasFlag(KZFlags.EchoFinished) && session.HasFlag(KZFlags.ChapterOneDone),
+                        "actual chapter one echo writes both completion flags");
+                    Check(KZHud.HasReadingPage && KZHud.LastReadBody.Contains("木梯顶部") &&
+                        KZHud.LastReadBody.Contains("第二章《人》") && !KZHud.LastReadBody.Contains("原型"),
+                        "chapter one ending page gives the correct direction");
+                    var hint = (string)typeof(KZHud).GetMethod("LocationHint", Private)
+                        .Invoke(Object.FindFirstObjectByType<KZHud>(), null);
+                    Check(hint == KZStoryDirector.ChapterOneExitHint, "journal gives the same route after the echo");
+                    Close();
+                    stage = 106;
+                    break;
+                case 106:
+                    if (KZHud.IsModal) return;
+                    Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None)
+                        .Single(i => i.action == KZActionKind.BackstageDoor).Interact();
+                    Check(KZHud.HasReadingPage, "completed chapter one opens the backstage entrance page");
+                    Close();
+                    stage = 107;
+                    break;
+                case 107:
+                    if (!KZTitleTransition.IsPlaying) return;
+                    Check(KZHud.IsModal && SceneManager.GetActiveScene().name == KZSceneNames.ChapterOne,
+                        "chapter title transition begins before loading and blocks input");
+                    stage = 2;
+                    break;
                 case 2:
                     d=Object.FindFirstObjectByType<KZChapter02Director>();if(d==null)return;
+                    if (KZTitleTransition.IsPlaying) return;
                     Check(SceneManager.GetActiveScene().name==KZSceneNames.ChapterTwo,"actual chapter1 backstage E -> chapter2 scene transition");
-                    hands=KZHandInteraction.Current;player=d.player;d.photoFile="Chapter02-automated-test.png";Structure();Close();stage++;break;
+                    hands=KZHandInteraction.Current;player=d.player;d.photoFile="Chapter02-automated-test.png";
+                    Check(Vector3.ProjectOnPlane(player.transform.position-d.entry.position,Vector3.up).magnitude<.08f,
+                        "transition leaves the player at the chapter two spawn");
+                    Check(d.Objective=="在侧台工具箱取得2004年临时维修钥匙",
+                        "fresh chapter progress starts at the toolbox objective, not the work coat");
+                    Structure();Close();stage++;break;
                 case 3:
                     if(KZHud.IsModal)return;
                     d.Inspect(E("eastLock"));Check(!d.IsBusy&&!session.HasFlag(KZChapter02Flags.East),"early east door interaction blocked");stage++;break;
                 case 4:if(ReadWorld("maintenance"))stage++;break;
                 case 5:
-                    d.Inspect(E("gate"));stage++;break;
+                    InteractWorld("gate");stage++;break;
                 case 6:
                     if(d.IsBusy)return;Check(session.HasFlag(KZChapter02Flags.Open),"maintenance key physically opens copied gate leaf/collider");
                     d.StartCoroutine(Walk());stage=61;break;
                 case 61:
                     if(!walkDone)return;Check(walkError==null,walkError??"real walking: left stairs, backstage, both rooms, east corridor");
                     // Deliberately solve mirror before drawer hint; do not reset or force stage flags.
-                    d.Inspect(E("latch"));d.Inspect(E("cache"));Check(session.HasFlag(KZChapter02Flags.Cache)&&!session.HasFlag(KZChapter02Flags.Drawer),"mirror reverse discovery without hint supported");stage=7;break;
+                    InteractWorld("latch");InteractWorld("cache");Check(session.HasFlag(KZChapter02Flags.Cache)&&!session.HasFlag(KZChapter02Flags.Drawer),"mirror reverse discovery without hint supported");stage=7;break;
                 case 7:if(ReadWorld("program"))stage++;break;
                 case 8:
                     Check(session.FindItem("c2.program")!=null,"program persists in existing inventory");hands.InspectSaved(session.FindItem("c2.program"));stage++;break;
@@ -201,7 +466,7 @@ public static class KZChapter02Tests
                     if(ReadWorld("portrait",true))stage++;break;
                 case 16:
                     Check(session.HasFlag(KZChapter02Flags.Identity)&&session.HasFlag(KZChapter02Flags.Linked),"identity and chapter1 relic-key associations reconciled");
-                    Near("redThread");savedPosition=hands.view.transform.position;savedView=hands.view.transform.rotation;d.BeginEcho(false);stage++;break;
+                    Near("redThread");savedPosition=hands.view.transform.position;savedView=hands.view.transform.rotation;player.GetComponent<KZInteractor>().ResolveTarget(out _,out _).Interact();stage++;break;
                 case 17:
                     Check(d.IsEcho,"argument starts through real director");d.TogglePause();Check(d.Paused,"first play pause supported");d.Interrupt();
                     Check(!d.IsBusy&&!session.HasFlag(KZChapter02Flags.Argument),"interruption restores input and leaves echo retryable");
@@ -221,26 +486,80 @@ public static class KZChapter02Tests
                 case 182:
                     if(KZHud.IsModal)return;d.BeginEcho(false);Check(d.IsReplay,"completed argument can be replayed");d.ExitReplay();
                     Check(!d.IsBusy&&session.HasFlag(KZChapter02Flags.Argument),"replay exit releases movement and preserves completed evidence");
-                    d.Inspect(E("drawer"));stage=19;break;
+                    InteractWorld("drawer");stage=19;break;
                 case 19:if(ReadWorld("hint",true))stage++;break;
                 case 20:
                     Check(session.FindItem("c2.hint")!=null,"drawer hint can be collected after reverse mirror solution");
                     typeof(KZGameSession).GetMethod("LoadProgress",Private).Invoke(session,null);
                     Check(session.FindItem("c2.voucher")!=null&&session.HasFlag(KZChapter02Flags.Compartment)&&session.HasFlag(KZChapter02Flags.Argument),"disk save reload restores separate acquisition/read/echo state");
-                    SceneManager.LoadScene(KZSceneNames.ChapterTwo);stage++;next+=1.5;break;
-                case 21:
+                    Object.DestroyImmediate(session.gameObject);
+                    SceneManager.LoadScene(KZSceneNames.Bootstrap);stage=210;next+=1.5;break;
+                case 210:
+                    if (KZHud.IsModal || KZHandInteraction.InputBlockedThisFrame) return;
+                    Check(SceneManager.GetActiveScene().name == KZSceneNames.ChapterTwo,
+                        "bootstrap resumes valid chapter two progress");
+                    session = KZGameSession.EnsureExists();
                     d=KZChapter02Director.Current;hands=KZHandInteraction.Current;player=d.player;d.photoFile="Chapter02-automated-test.png";
                     Check(d.Progress.CoreReady&&!d.IsBusy,"scene reload restores complete core without movement lock");
                     Check(!E("program").gameObject.activeSelf&&!E("hint").gameObject.activeSelf,"collected mirror/drawer objects stay absent after reload");
-                    Near("eastLock");d.Inspect(E("eastLock"));Close();stage++;break;
+                    eastSavedEye=hands.view.transform.position;eastSavedRot=hands.view.transform.rotation;
+                    d.BeginEcho(true);stage=211;break;
+                case 211:
+                    if(!d.IsEcho)return;
+                    if(!ViewAtVantage())return;
+                    Check(true,"east echo pulls the view to the serialized vantage");
+                    Check(FramingOk(),"east echo vantage frames the run, latch, knock and door without occlusion");
+                    typeof(KZChapter02Director).GetMethod("OnApplicationFocus",Private).Invoke(d,new object[]{false});
+                    Check(!d.IsBusy&&!session.HasFlag(KZChapter02Flags.East)&&ViewRestored()&&CapsuleClear(),
+                        "focus-loss interrupt restores the saved viewpoint and keeps the controller clear");
+                    stage=212;break;
+                case 212:
+                    d.BeginEcho(true);
+                    if(!d.IsEcho)return;
+                    if(!ViewAtVantage())return;
+                    d.Interrupt();
+                    Check(!d.IsBusy&&!session.HasFlag(KZChapter02Flags.East)&&ViewRestored()&&CapsuleClear(),
+                        "manual interrupt restores the saved viewpoint and keeps the controller clear");
+                    stage=213;break;
+                case 213:
+                    InteractWorld("eastLock");
+                    Check(KZHud.HasReadingPage && KZHud.LastReadBody.Contains("周围的声音"),
+                        "east lock opens the echo introduction after bootstrap resume");
+                    eastSavedEye=hands.view.transform.position;eastSavedRot=hands.view.transform.rotation;
+                    eastPhase=0;eastStartedSeen=false;eastStartDeadline=EditorApplication.timeSinceStartup+6;
+                    Close();stage=22;break;
                 case 22:
-                    if(d.IsEcho){eastStartedSeen=true;return;}
-                    if(!eastStartedSeen)return;
-                    Check(KZHud.HasReadingPage,"full east-door smoke/run/latch/knock sequence naturally completes to summary");
-                    Close();stage++;break;
+                    if(d.IsEcho)eastStartedSeen=true;
+                    if(!eastStartedSeen&&EditorApplication.timeSinceStartup<eastStartDeadline)return;
+                    Check(eastStartedSeen,"closing the east door introduction starts the echo");
+                    if(d.IsEcho)
+                    {
+                        if(eastPhase==0){if(!ViewAtVantage())return;Check(FramingOk(),"east echo vantage frames the run, latch, knock and door without occlusion");eastPhase=1;return;}
+                        if(eastPhase==1){if(!d.Subtitle.Contains("开门！"))return;CaptureEcho("east-echo-latch.png");eastPhase=2;return;}
+                        if(eastPhase==2){if(!d.Subtitle.Contains("有人吗"))return;CaptureEcho("east-echo-knock.png");eastPhase=3;return;}
+                        return;
+                    }
+                    Check(!d.IsBusy&&KZHud.HasReadingPage,"full east-door smoke/run/latch/knock sequence naturally completes to summary");
+                    Check(ViewRestored(),"east echo ends back at the saved viewpoint");
+                    Check(CapsuleClear(),"east echo keeps the controller clear after the performance");
+                    Close();stage=23;break;
                 case 23:
-                    if(KZHud.IsModal)return;Check(session.HasFlag(KZChapter02Flags.East)&&!session.HasFlag(KZChapter02Flags.Lock)&&!d.EndingVisible,"east echo alone cannot finish before post-echo inspection/photo");
-                    Near("eastLock");d.Inspect(E("eastLock"));Close();stage++;break;
+                    if(KZHud.IsModal)return;
+                    if(replayPhase==0)
+                    {
+                        Check(session.HasFlag(KZChapter02Flags.East)&&!session.HasFlag(KZChapter02Flags.Lock)&&!d.EndingVisible,"east echo alone cannot finish before post-echo inspection/photo");
+                        d.BeginEcho(true);
+                        Check(d.IsReplay,"completed east echo replays");
+                        replayPhase=1;return;
+                    }
+                    if(replayPhase==1)
+                    {
+                        if(!d.IsBusy)return;if(!ViewAtVantage())return;
+                        d.ExitReplay();
+                        Check(!d.IsBusy&&ViewRestored()&&CapsuleClear(),"replay exit releases movement and restores the saved viewpoint");
+                        replayPhase=2;return;
+                    }
+                    InteractWorld("eastLock");Close();replayPhase=0;stage++;break;
                 case 24:
                     if(KZHud.IsModal)return;Check(session.HasFlag(KZChapter02Flags.Lock)&&!session.HasFlag(KZChapter02Flags.Photo),"post-echo E inspection persisted, photograph still required");
                     Near("eastLock");d.StartCoroutine((System.Collections.IEnumerator)typeof(KZChapter02Director).GetMethod("RecordPhoto",Private).Invoke(d,null));stage++;break;
@@ -249,7 +568,38 @@ public static class KZChapter02Tests
                 case 26:
                     if(KZHud.IsModal&&!d.EndingVisible)return;
                     Check(d.EndingVisible&&session.HasFlag(KZChapter02Flags.Done),"continuous chapter1-to-chapter2 play reaches to-be-continued");
-                    if(File.Exists(d.PhotoPath))File.Delete(d.PhotoPath);passed=true;Finish();break;
+                    if(File.Exists(d.PhotoPath))File.Delete(d.PhotoPath);stage=260;break;
+                case 260:
+                {
+                    // 用真实玩家存档的标志集复现“续玩直接提示调查许承山工作服”：
+                    // 该存档在 12-06 夜间已完成前半章（工具箱/门/合照/镜链/凭证/信/争执），
+                    // 纸条已入包但未读，东门未触发——目标指向工作服属于正确的存档恢复表现。
+                    string[] userFlags={"CHAPTER1_DONE","CHAPTER1_STARTED","ECHO01_FINISHED","ECHO01_STARTED","RELIC_IDENTIFIED",
+                        "C2.V1.STARTED","C2.V1.MAINT_KEY_2004","C2.V1.BACKSTAGE_OPEN","C2.V1.IDENTITY_CONFIRMED","C2.V1.FRIEND_PHOTO_READ",
+                        "C2.B2.DRAWER_OPEN","C2.B2.MIRROR_LATCH_RIGHT","C2.B2.MIRROR_CACHE_OPEN","C2.B2.PROGRAM_ACQUIRED","C2.B2.COMPARTMENT_OPEN",
+                        "C2.V1.PURCHASE_PROOF_READ","C2.V1.UNSENT_LETTER_READ","C2.V1.ARGUMENT_DONE",
+                        "C2.V1.SIDE.program.FRONT","C2.V1.SIDE.voucher.FRONT","C2.V1.SIDE.voucher.BACK"};
+                    string json="{\"flags\":["+string.Join(",",userFlags.Select(f=>"\""+f+"\""))+
+                        "],\"files\":[],\"inventory\":[{\"id\":\"c2.xuNote\",\"title\":\"许承山工作服内袋纸条\",\"body\":\"芸：换幕的时候你从化妆间把包拿过来，我先去把东西放好。十一点，后门碰头，我们一道去车站。——承山\",\"sourceScene\":\"03_Chapter02\",\"category\":0,\"acquiredAt\":1796571179558}]}";
+                    PlayerPrefs.SetString(Save,json);PlayerPrefs.Save();
+                    Object.DestroyImmediate(session.gameObject);
+                    SceneManager.LoadScene(KZSceneNames.ChapterTwo);stage=261;next+=1.5;break;
+                }
+                case 261:
+                {
+                    var probe=Object.FindFirstObjectByType<KZChapter02Director>();if(probe==null)return;
+                    session=KZGameSession.EnsureExists();
+                    Check(session.FindItem("c2.xuNote")!=null&&!session.HasFlag(KZChapter02Flags.Xu),
+                        "user save reproduction: note collected but unread, earlier core steps already recorded");
+                    Check(probe.Objective.Contains("许承山"),
+                        "resuming the captured real save reproduces the reported coat objective (saved mid-chapter progress)");
+                    Check(probe.Objective.Contains("背包"),
+                        "objective offers the backpack read for the collected-but-unread note");
+                    Check(probe.PreciseHint().Contains("背包"),
+                        "precise hint offers the backpack read for the collected-but-unread note");
+                    log.AppendLine("PASS user-save objective="+probe.Objective);
+                    passed=true;Finish();break;
+                }
             }
         }
         catch(Exception ex){log.AppendLine("FAIL stage="+stage+" "+ex);passed=false;Finish();}

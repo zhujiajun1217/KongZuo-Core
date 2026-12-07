@@ -279,8 +279,9 @@ public static class KZSceneObjectCleanup
         line.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/KongZuo/Chapter02/旧红线.mat");for(int i=0;i<16;i++){float t=i/15f;line.SetPosition(i,new Vector3((t-.5f)*.18f,.003f,Mathf.Sin(t*10)*.025f));}SetBox(red,new Vector3(.22f,.04f,.09f));
         // Keep the already supplied cloth and chest rather than stacking generic cubes over them.
         var coat=Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).First(r=>r.name.Contains("Garment")&&r.bounds.center.x< -3.7f&&r.bounds.center.z>17);
-        var coatTag=new GameObject("标识_许承山工作服").AddComponent<TextMesh>();coatTag.transform.SetParent(coat.transform,false);coatTag.transform.position=new Vector3(coat.bounds.center.x,2.22f,17.36f);coatTag.transform.rotation=Quaternion.Euler(0,180,0);coatTag.characterSize=.022f;coatTag.fontSize=44;coatTag.text="许承山";coatTag.anchor=TextAnchor.MiddleCenter;
+        KZChapter02ReachFix.CreateCoatNameplate(coat.transform, new Vector3(coat.bounds.center.x, 2.22f, 17.36f));
         SetPaperVisual(E("xuNote"),new Vector3(coat.bounds.center.x,1.37f,17.34f),Quaternion.Euler(0,0,0),.18f);
+        KZChapter02ReachFix.ConfigureCoatPocket(E("xuNote"));
         var oldCoat=Find("许承山工作服_演出道具暂代");if(oldCoat!=null)Object.DestroyImmediate(oldCoat.gameObject);
         var chest=Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).FirstOrDefault(r=>r.name=="TIMBER_DARK_Part_15");
         if(chest==null)throw new Exception("找不到服装间现有戏箱。");
@@ -289,6 +290,7 @@ public static class KZSceneObjectCleanup
         // The key uses the current keyring model. The world holder is a recognizable toolbox.
         var key=E("maintenance");
         BindImported(key,"Assets/KongZuo/Art/Art01/Prefabs/Keyring.prefab",new Vector3(-8.1f,1.04f,10.35f),new Vector3(.13f,.014f,.12f),Quaternion.identity);
+        KZChapter02ReachFix.ConfigureToolbox(key);
         var toolbox=new GameObject("模型_侧台维修工具箱").transform;toolbox.SetParent(content,false);toolbox.position=new Vector3(-8.1f,.91f,10.35f);
         BoxVisual(toolbox,"箱体",new Vector3(.40f,.20f,.23f),Wood());BoxVisual(toolbox,"掀开的箱盖",new Vector3(.40f,.025f,.24f),Wood(),new Vector3(0,.17f,.12f),Quaternion.Euler(-65,0,0));
         var handle=GameObject.CreatePrimitive(PrimitiveType.Cylinder);Object.DestroyImmediate(handle.GetComponent<Collider>());handle.name="提手";handle.transform.SetParent(toolbox,false);handle.transform.localPosition=new Vector3(0,.16f,.15f);handle.transform.localScale=new Vector3(.035f,.1f,.035f);handle.transform.localRotation=Quaternion.Euler(0,0,90);handle.GetComponent<Renderer>().sharedMaterial=Wood();
@@ -374,9 +376,8 @@ public static class KZSceneObjectCleanup
     {
         string path="Assets/KongZuo/GlobalInteraction/Models/OldPhoto.prefab";
         BindImported(e,path,position,new Vector3(.30f,.25f,.03f),Quaternion.Euler(90,0,0));
-        var label=new GameObject("美术资源状态_"+title).AddComponent<TextMesh>();label.transform.SetParent(e.transform,false);label.transform.localPosition=new Vector3(0,0,-.025f);label.transform.localRotation=Quaternion.identity;label.text=title+"\n图像待美术替换";label.fontSize=40;label.characterSize=.012f;label.anchor=TextAnchor.MiddleCenter;label.color=new Color(.9f,.82f,.65f);
         e.GetComponent<KZPickupItem>().definition.inspectEuler=Vector3.zero;
-        report.AppendLine("PHOTO frame bound; final image missing for "+title+", visibly marked without inventing portrait art");
+        report.AppendLine("PHOTO frame bound; final image missing for "+title);
     }
     public static void Audit()
     {
