@@ -13885,6 +13885,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 5.78
       objectReference: {fileID: 0}
+    - target: {fileID: 8601464665471216005, guid: 5df42f0035be8b445ab3a77ed0062661, type: 3}
+      propertyPath: m_Name
+      value: "\u5DF2\u79FB\u9664_\u5DE6\u53F3\u4FA7\u53F0\u5E18\u7247_\u65E0\u5267\u60C5\u7528\u9014"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601464665471216005, guid: 5df42f0035be8b445ab3a77ed0062661, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8759558851334427940, guid: 5df42f0035be8b445ab3a77ed0062661, type: 3}
       propertyPath: m_LocalScale.z
       value: 1.1594
