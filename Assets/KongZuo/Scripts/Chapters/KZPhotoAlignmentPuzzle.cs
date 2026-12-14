@@ -8,10 +8,15 @@ namespace KongZuo
         public Camera viewCamera;
         public Transform referenceView;
         public Transform[] landmarks;
-        [Min(0.5f)] public float maxViewDistance = 3.5f;
-        [Range(.01f, .2f)] public float maxViewportError = .12f;
-        [Min(.05f)] public float requiredHoldSeconds = .35f;
+        [Min(0.1f)] public float maxViewDistance = .6f;
+        [Range(.002f, .2f)] public float maxViewportError = .012f;
+        [Min(.5f)] public float requiredHoldSeconds = 1.5f;
         public LayerMask occlusionMask = ~0;
+        [Range(.5f,45)] public float maxAngleDegrees=2;
+        [Min(.01f)] public float maxHeightDifference=.18f;
+        public bool showAssistance=true;
+        public float Progress => requiredHoldSeconds>0?Mathf.Clamp01(hold/requiredHoldSeconds):0;
+        float presentation;
 
         private KZGameSession session;
         private bool active;
@@ -19,6 +24,18 @@ namespace KongZuo
         private float worstError;
         private string feedback = "";
         public static bool IsAnyActive { get; private set; }
+        public bool IsActive=>active;
+        public void ToggleAlignment()
+        {
+            if(session==null)session=KZGameSession.EnsureExists();
+            if(session.HasFlag(KZFlags.PhotoAligned))return;
+            if(!session.HasFlag(KZFlags.Photo)||!session.HasFlag(KZFlags.Ticket))return;
+            if(KZHud.IsModal||KZHandInteraction.BlocksWorld||KZInventoryUI.IsOpen)return;
+            active=!active;IsAnyActive=active;hold=0;presentation=0;
+            if(active)KZHandInteraction.Current?.BeginPhotoReference();
+            else KZHandInteraction.Current?.EndPhotoReference();
+            feedback=active?"自由移动与转动视角，让舞台立柱和侧梯与旧照片吻合。":"";
+        }
 
         private void Awake()
         {
@@ -30,6 +47,7 @@ namespace KongZuo
         {
             active = false;
             IsAnyActive = false;
+            KZHandInteraction.Current?.EndPhotoReference();
         }
 
         private void Update()
@@ -37,47 +55,35 @@ namespace KongZuo
             if (session.HasFlag(KZFlags.PhotoAligned)) return;
             if (!session.HasFlag(KZFlags.Photo) || !session.HasFlag(KZFlags.Ticket)) return;
             if (KZStoryDirector.Current == null || KZStoryDirector.Current.isPrologue ||
-                KZStoryDirector.Current.IsBusy || KZHud.IsModal) return;
+                KZStoryDirector.Current.IsBusy || KZHud.IsModal || KZHandInteraction.BlocksWorld || KZInventoryUI.IsOpen) return;
 
             if (KZInput.Photo())
             {
-                active = !active;
-                IsAnyActive = active;
-                hold = 0f;
-                if (active) SnapToReferenceView();
-                feedback = active ? "已回到旧照片拍摄点，保持视线片刻即可完成对位。" : "";
+                ToggleAlignment();
             }
             if (!active) return;
+            presentation=Mathf.MoveTowards(presentation,1,Time.deltaTime*3);
             if (KZInput.ConsumeEscape())
             {
                 active = false;
                 IsAnyActive = false;
                 hold = 0f;
+                KZHandInteraction.Current?.EndPhotoReference();
                 return;
             }
 
             bool match = Matches(out worstError);
             if (match) hold += Time.deltaTime;
-            else hold = 0f;
-            feedback = match ? "三处地标接近吻合，保持视线。" :
-                (worstError < float.PositiveInfinity ?
-                    "最大偏差 " + Mathf.RoundToInt(worstError * 100f) + "%，继续微调。" :
-                    "照片中的地标没有全部进入视野，或被建筑遮挡。");
+            else hold = 0; // Every landmark must stay aligned continuously.
+            feedback = match ? "三个地标已精确重合，稳住视角 " + requiredHoldSeconds.ToString("0.0") + " 秒。" : AlignmentHint();
             if (hold < requiredHoldSeconds) return;
             active = false;
             IsAnyActive = false;
             session.TryAddFlag(KZFlags.PhotoAligned);
+            KZHandInteraction.Current?.EndPhotoReference();
             KZHud.ShowPage("旧照片对位完成",
                 "舞台两侧立柱与侧梯的位置吻合。照片里被留出的中央座位，正是第一排七座。");
             KZAudioFeedback.PlayCue(KZSoundCue.PuzzleSuccess);
-        }
-
-        private void SnapToReferenceView()
-        {
-            if (viewCamera == null || referenceView == null) return;
-            KZFirstPersonPlayer player = viewCamera.GetComponentInParent<KZFirstPersonPlayer>();
-            if (player == null) return;
-            player.TeleportView(referenceView.position, referenceView.rotation);
         }
 
         public bool Matches(out float maxError)
@@ -87,11 +93,13 @@ namespace KongZuo
                 return false;
             if (Vector3.Distance(viewCamera.transform.position, referenceView.position) > maxViewDistance)
                 return false;
+            if(Mathf.Abs(viewCamera.transform.position.y-referenceView.position.y)>maxHeightDifference)return false;
+            if(Quaternion.Angle(viewCamera.transform.rotation,referenceView.rotation)>maxAngleDegrees)return false;
             float tanHalf = Mathf.Tan(viewCamera.fieldOfView * Mathf.Deg2Rad * .5f);
             maxError = 0f;
             foreach (Transform landmark in landmarks)
             {
-                if (landmark == null) return false;
+                if (landmark == null) { maxError=float.PositiveInfinity; return false; }
                 Vector3 local = Quaternion.Inverse(referenceView.rotation) *
                     (landmark.position - referenceView.position);
                 Vector3 actual = viewCamera.WorldToViewportPoint(landmark.position);
@@ -103,20 +111,40 @@ namespace KongZuo
                     target.y <= .02f || target.y >= .98f ||
                     actual.x <= .02f || actual.x >= .98f ||
                     actual.y <= .02f || actual.y >= .98f) return false;
-                // The imported opera-house model uses broad collision meshes around seats and
-                // stage trim. Ray tests therefore reported a false occlusion even while the
-                // on-screen landmark dot was visibly aligned with its target. Viewport matching
-                // is the actual puzzle action and is sufficient for this authored camera pose.
+                Vector3 ray=landmark.position-viewCamera.transform.position;
+                foreach(var hit in Physics.RaycastAll(viewCamera.transform.position,ray.normalized,
+                    Mathf.Max(0,ray.magnitude-.35f),occlusionMask,QueryTriggerInteraction.Ignore))
+                {
+                    // Exempt only the player's own capsule, never walls or scenery.
+                    if(hit.collider.GetComponentInParent<KZFirstPersonPlayer>()!=null)continue;
+                    maxError=float.PositiveInfinity;return false;
+                }
                 maxError = Mathf.Max(maxError, Vector2.Distance(target, actual));
             }
             return maxError <= maxViewportError;
         }
 
+        string AlignmentHint()
+        {
+            if(Vector3.Distance(viewCamera.transform.position,referenceView.position)>maxViewDistance)
+                return "拍摄位置还不对。到观众厅后方，左右小步调整站位。";
+            if(Mathf.Abs(viewCamera.transform.position.y-referenceView.position.y)>maxHeightDifference)
+                return "拍摄高度不符，请回到观众厅地面。";
+            if(Quaternion.Angle(viewCamera.transform.rotation,referenceView.rotation)>maxAngleDegrees)
+                return "缓慢转动视角，让左右立柱和右侧台阶同时靠近照片标记。";
+            return float.IsPositiveInfinity(worstError)?"有地标不在视野内或被遮挡，请调整站位。":
+                "最大偏差 "+(worstError*100).ToString("0.0")+"% · 三处都要进入"+(maxViewportError*100).ToString("0.0")+"%以内，偏离会重新计时。";
+        }
+
         private void OnGUI()
         {
             if (!active || viewCamera == null || referenceView == null || landmarks == null) return;
+            Color previous=GUI.color;GUI.color=new Color(1,1,1,presentation);
             GUI.Box(new Rect(18f, 138f, 620f, 82f),
-                "1992年旧照片对位  ·  F / Esc 收起\n" + feedback);
+                "1992年旧照片对位  ·  WASD 移动 / 鼠标观察 / F 或 Esc 收起\n" + feedback);
+            GUI.Box(new Rect(20,224,400*Progress,8),"");
+            GUI.color=previous;
+            if(!showAssistance)return;
             foreach (Transform landmark in landmarks)
             {
                 if (landmark == null) continue;

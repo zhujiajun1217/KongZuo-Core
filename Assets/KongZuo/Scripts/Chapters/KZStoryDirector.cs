@@ -8,6 +8,7 @@ namespace KongZuo
     [DisallowMultipleComponent]
     public sealed class KZStoryDirector : MonoBehaviour
     {
+        public const string ChapterOneExitHint = "关闭这页后，沿戏台左侧通路走到木梯顶部，对准后台工作门按 E，进入第二章《人》。";
         public static KZStoryDirector Current { get; private set; }
         public bool isPrologue = true;
 
@@ -66,7 +67,7 @@ namespace KongZuo
                 if (!Has(KZFlags.WorkRecord)) return "到售票资料台前沿，阅读周明生的场务物品记录";
                 if (!Has(KZFlags.RelicIdentified)) return "结合照片和记录判断七号座留下的遗物";
                 if (!Has(KZFlags.EchoFinished)) return "返回第一排七座，调查钥匙曾放置的位置";
-                return "第一章完成：调查笔记已记录残响";
+                return "从戏台左侧通路前往后台，开始第二章";
             }
         }
 
@@ -112,6 +113,8 @@ namespace KongZuo
             }
             else
             {
+                if (KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
+                    Mark(KZFlags.ChapterOneDone);
                 if (Has(KZFlags.EchoStarted) && !Has(KZFlags.EchoFinished))
                     session.RemoveFlag(KZFlags.EchoStarted); // 中断恢复，不永久卡关
                 if (session.TryAddFlag(KZFlags.ChapterOneStarted))
@@ -154,7 +157,11 @@ namespace KongZuo
                     break;
                 case KZActionKind.Phone:
                     KZAudioFeedback.PlayCue(KZSoundCue.Phone);
-                    KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Phone));
+                    KZHud.ShowPage(item.DisplayName, "你拿起听筒。\n\n" + item.body, () =>
+                    {
+                        Mark(KZFlags.Phone);
+                        KZHud.ShowToast("何文斌挂断了电话。", 2.5f);
+                    });
                     break;
                 case KZActionKind.Seat07:
                     if (!isPrologue)
@@ -222,6 +229,13 @@ namespace KongZuo
                     });
                     break;
                 case KZActionKind.BackstageDoor:
+                    if (!isPrologue && Has(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
+                    {
+                        KZHud.ShowPage("后台入口", "关闭这页，进入第二章《人》。",
+                            () => StartCoroutine(EnterSecondChapter()));
+                    }
+                    else KZHud.ShowPage(item.DisplayName,item.body);
+                    break;
                 case KZActionKind.Poster:
                     KZHud.ShowPage(item.DisplayName, item.body);
                     break;
@@ -288,6 +302,26 @@ namespace KongZuo
             KZHud.ShowToast("人影消失了。座椅上多出一张节目单。", 6f);
         }
 
+        private IEnumerator EnterSecondChapter()
+        {
+            if (busy) yield break;
+            if (!Application.CanStreamedLevelBeLoaded(KZSceneNames.ChapterTwo))
+            {
+                KZHud.ShowToast("第二章场景未登记，请检查构建设置。");
+                yield break;
+            }
+            busy = true;
+            if (player != null) player.SetFreezeWalking(true);
+            try
+            {
+                yield return KZTitleTransition.PlayChapterCard(KZSceneNames.ChapterTwo, "第二章 · 人");
+            }
+            finally
+            {
+                busy = false;
+                if (player != null) player.SetFreezeWalking(false);
+            }
+        }
         private IEnumerator EnterFirstChapter()
         {
             busy = true;
@@ -329,7 +363,7 @@ namespace KongZuo
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
             if (echoKey != null) echoKey.SetActive(true);
-            RenderSettings.ambientLight = new Color(.60f, .40f, .26f);
+            RenderSettings.ambientLight = KZMainlineTheatre.EchoAmbientLight;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 2f;
             KZHud.ShowToast("【1992 · 残响】观众坐满戏楼，台上又传来唱腔。", 5f);
             yield return new WaitForSeconds(1.3f);
@@ -393,7 +427,7 @@ namespace KongZuo
                 "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
                 "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
                 "这段记忆并不说明她为何这么做。\n\n" +
-                "【第四周原型到此结束】第二章由后续团队任务接入。");
+                ChapterOneExitHint);
         }
 
         private void SetEchoEnvironment(bool playing)

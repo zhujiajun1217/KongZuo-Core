@@ -9,6 +9,35 @@ namespace KongZuo
         [SerializeField, Min(0.5f)] private float reach = 3.3f;
         [SerializeField] private LayerMask raycastMask = ~0;
         private KZInteractable focused;
+        // Shared by live input and scene reachability tests. The first solid hit
+        // wins: a small prop must never be selectable through a wall or table.
+        public KZInteractable ResolveTarget(out RaycastHit hit,out bool outOfReach)
+        {
+            outOfReach=false;hit=default;
+            if (viewCamera == null) return null;
+            var ray = new Ray(viewCamera.transform.position, viewCamera.transform.forward);
+            if (!Physics.Raycast(ray, out hit, reach, raycastMask, QueryTriggerInteraction.Ignore)) return null;
+            if (hit.collider.transform.IsChildOf(transform))
+            {
+                // The player capsule can cross the camera ray when looking down.
+                // Ignore only our own colliders, keeping the closest world hit.
+                hit = default;
+                float nearestDistance = float.PositiveInfinity;
+                foreach (var candidate in Physics.RaycastAll(ray, reach, raycastMask, QueryTriggerInteraction.Ignore))
+                {
+                    if (candidate.distance >= nearestDistance || candidate.collider.transform.IsChildOf(transform)) continue;
+                    hit = candidate;
+                    nearestDistance = candidate.distance;
+                }
+                if (hit.collider == null) return null;
+            }
+            var target=hit.collider.GetComponentInParent<KZInteractable>();
+            if(target==null||!target.isActiveAndEnabled)return null;
+            var pickup=target.GetComponent<KZPickupItem>();
+            float allowed=pickup==null?target.interactionDistance:pickup.EffectiveReach;
+            if(hit.distance>allowed+.001f){outOfReach=true;return null;}
+            return target;
+        }
 
         public void SetCamera(Camera camera) { viewCamera = camera; }
 
@@ -21,30 +50,25 @@ namespace KongZuo
 
         private void Focus(KZInteractable item)
         {
-            if (focused == item) return;
             focused = item;
             KZHud.SetHint(item == null ? "" : "[E] " + item.DisplayName);
         }
 
         private void Update()
         {
-            if (KZHud.IsModal || Cursor.lockState != CursorLockMode.Locked ||
+            if (KZHud.IsModal || KZHandInteraction.BlocksWorld || KZInventoryUI.IsOpen ||
+                KZHandInteraction.InputBlockedThisFrame || Cursor.lockState != CursorLockMode.Locked ||
                 KZPhotoAlignmentPuzzle.IsAnyActive ||
+                (KZChapter02Director.Current != null && KZChapter02Director.Current.IsBusy) ||
                 (KZStoryDirector.Current != null && KZStoryDirector.Current.IsBusy))
             {
                 Focus(null);
                 return;
             }
 
-            KZInteractable target = null;
-            if (viewCamera != null &&
-                Physics.Raycast(viewCamera.transform.position, viewCamera.transform.forward,
-                    out RaycastHit hit, reach, raycastMask, QueryTriggerInteraction.Ignore))
-            {
-                target = hit.collider.GetComponentInParent<KZInteractable>();
-            }
-
+            KZInteractable target=ResolveTarget(out _,out bool tooFar);
             Focus(target);
+            if(tooFar)KZHud.SetHint("靠近一点，再按 E 调查");
             if (target != null && KZInput.ConsumeInteract())
                 target.Interact();
         }
