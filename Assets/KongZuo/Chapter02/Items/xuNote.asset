@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff870e08ef8e8e74192516fcb730c90b, type: 3}
+  m_Name: xuNote
+  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
+  id: c2.xuNote
+  title: "\u8BB8\u627F\u5C71\u4F1A\u5408\u7EB8\u6761"
+  category: 0
+  grip: 2
+  disposition: 1
+  inspectionModel: {fileID: 3250423874195145601, guid: 72d9a0869b6cace4787868e1e63b888a, type: 3}
+  longestSide: 0.26
+  inspectPosition: {x: -0.12, y: -0.06, z: 0.45}
+  inspectEuler: {x: 0, y: 0, z: 0}
+  leftGrip: {x: -0.11, y: -0.06, z: -0.02}
+  rightGrip: {x: 0.11, y: -0.06, z: -0.02}
+  leftHandEuler: {x: 0, y: 0, z: 0}
+  rightHandEuler: {x: 0, y: 0, z: 0}
+  fingerCurl: 0.55
+  reachSeconds: 0.45
+  liftSeconds: 0.55
+  stowSeconds: 0.5
+  frontImage: {fileID: 2800000, guid: cffd3304b8b655f889f010e3f472709d, type: 3}
+  backImage: {fileID: 2800000, guid: cffd3304b8b655f889f010e3f472709d, type: 3}
+  frontText: "\u82B8\uFF1A\n\u6362\u5E55\u7684\u65F6\u5019\u4F60\u4ECE\u5316\u5986\u95F4\u628A\u5305\u62FF\u8FC7\u6765\uFF0C\n\u6211\u5148\u53BB\u628A\u4E1C\u897F\u653E\u597D\u3002\n\u5341\u4E00\u70B9\uFF0C\u540E\u95E8\u78B0\u5934\uFF0C\n\u6211\u4EEC\u4E00\u9053\u53BB\u8F66\u7AD9\u3002\n\u2014\u2014\u627F\u5C71"
+  backText: "\u4E03\u6708\u5341\u4E03"
+  allowRotate: 1
+  explicitRead: 1
+  frontReadFlag: C2.V1.SIDE.xuNote.FRONT
+  backReadFlag: C2.V1.SIDE.xuNote.BACK
+  inspectionAction: 
+  imageIsAtlas: 1
+  frontUV:
+    serializedVersion: 2
+    x: 0
+    y: 0.5
+    width: 1
+    height: 0.5
+  backUV:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 0.5

@@ -1,19 +1,75 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace KongZuo
 {
-    internal static class KZMainlineTheatre
+    public static class KZMainlineTheatre
     {
         internal const string PrefabName = "KZ_MainlineTheatre";
         internal static GameObject Instance { get; private set; }
         private static GameObject reality;
         private static GameObject echo;
+        private static readonly List<Collider> chapterTwoColliders = new();
+        private static readonly List<GameObject> chapterTwoBackstage = new();
+
+        internal static readonly Color EchoAmbientLight = new(.60f, .40f, .26f);
+
+        internal const string BuildingName = "KZ_OperaHouse_P0_V03_From11_Integrated";
+
+        public static IEnumerable<GameObject> ChapterTwoBackstageGroups(GameObject theatre)
+        {
+            Transform building = theatre.transform.Find("Reality2004/" + BuildingName);
+            if (building == null) yield break;
+
+            foreach (Transform floor in building)
+            foreach (Transform group in floor)
+                if (group.name == "05_Backstage" || group.name == "06_RearRooms" ||
+                    group.name == "KZ_PATCH_02_05_06_BACKSTAGE_AND_AISLE_V1")
+                    yield return group.gameObject;
+        }
+
+        private static void UseChapterTwoLayout(GameObject theatre)
+        {
+            Transform realityRoot = theatre.transform.Find("Reality2004");
+            if (realityRoot == null) return;
+
+            // Chapter two has its own room openings, gate and collision layout.
+            foreach (Collider collider in theatre.GetComponentsInChildren<Collider>(true))
+            {
+                if (!collider.enabled) continue;
+                chapterTwoColliders.Add(collider);
+                collider.enabled = false;
+            }
+
+            foreach (GameObject group in ChapterTwoBackstageGroups(theatre))
+            {
+                if (!group.activeSelf) continue;
+                chapterTwoBackstage.Add(group);
+                group.SetActive(false);
+            }
+        }
+
+        private static void RestoreSharedLayout()
+        {
+            foreach (Collider collider in chapterTwoColliders)
+                if (collider != null) collider.enabled = true;
+            chapterTwoColliders.Clear();
+            foreach (GameObject group in chapterTwoBackstage)
+                if (group != null) group.SetActive(true);
+            chapterTwoBackstage.Clear();
+        }
+
+        internal static bool IsMainlineScene(string name)
+        {
+            return name == KZSceneNames.Prologue || name == KZSceneNames.ChapterOne ||
+                   name == KZSceneNames.ChapterTwo;
+        }
 
         internal static void EnsureLoaded(Scene scene)
         {
-            if (scene.name != KZSceneNames.Prologue && scene.name != KZSceneNames.ChapterOne)
-                return;
+            if (!IsMainlineScene(scene.name)) return;
+            RestoreSharedLayout();
 
             GameObject authored = null;
             foreach (GameObject root in scene.GetRootGameObjects())
@@ -30,6 +86,7 @@ namespace KongZuo
                     authored.SetActive(false);
                     Object.Destroy(authored);
                 }
+                if (scene.name == KZSceneNames.ChapterTwo) UseChapterTwoLayout(Instance);
                 return;
             }
 
@@ -49,8 +106,12 @@ namespace KongZuo
             reality = Instance.transform.Find("Reality2004").gameObject;
             echo = Instance.transform.Find("Echo1992").gameObject;
             Object.DontDestroyOnLoad(Instance);
+            SceneManager.sceneLoaded -= ReleaseOutsideMainline;
             SceneManager.sceneLoaded += ReleaseOutsideMainline;
+            if (scene.name == KZSceneNames.ChapterTwo) UseChapterTwoLayout(Instance);
         }
+
+        internal static bool IsEchoActive => echo != null && echo.activeInHierarchy;
 
         internal static void SetEcho(bool playing)
         {
@@ -69,11 +130,10 @@ namespace KongZuo
 
         private static void ReleaseOutsideMainline(Scene scene, LoadSceneMode mode)
         {
-            if (mode != LoadSceneMode.Single ||
-                scene.name == KZSceneNames.Prologue || scene.name == KZSceneNames.ChapterOne)
-                return;
+            if (mode != LoadSceneMode.Single || IsMainlineScene(scene.name)) return;
 
             SceneManager.sceneLoaded -= ReleaseOutsideMainline;
+            RestoreSharedLayout();
             if (Instance != null)
             {
                 Instance.SetActive(false);

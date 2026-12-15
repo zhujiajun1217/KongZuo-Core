@@ -18,7 +18,22 @@ namespace KongZuo
         private CharacterController controller;
         private float pitch;
         private float verticalSpeed;
-        private bool freezeWalking;
+        private bool freezeWalking, observing, beforeObservationFrozen;
+        private Vector3 observationPosition;
+        private Quaternion observationRotation;
+        private float observationYaw;
+        public void BeginObservation()
+        {
+            if(observing)return;
+            observing=true;beforeObservationFrozen=freezeWalking;
+            observationPosition=eye.position;observationRotation=eye.rotation;observationYaw=transform.eulerAngles.y;
+            SetFreezeWalking(true);
+        }
+        public void EndObservation()
+        {
+            if(!observing)return;
+            observing=false;TeleportView(observationPosition,observationRotation);SetFreezeWalking(beforeObservationFrozen);
+        }
         private Vector3 horizontalVelocity;
         private Vector2 smoothLook;
         private Vector2 lookVelocity;
@@ -42,6 +57,11 @@ namespace KongZuo
             if (wasEnabled) controller.enabled = false;
             transform.SetPositionAndRotation(position, facing);
             if (wasEnabled) controller.enabled = true;
+            // Unity resets IgnoreCollision pairs when the controller is disabled
+            // for a scene/observation teleport. Restore small-prop interaction policy.
+            if(wasEnabled)
+                foreach(var item in FindObjectsByType<KZInteractable>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+                    if(!item.blocksWalking)item.RefreshCollisionPolicy();
             pitch = 0f;
             verticalSpeed = 0f;
             horizontalVelocity = Vector3.zero;
@@ -102,7 +122,8 @@ namespace KongZuo
         {
             // Modal windows consume E/Esc. The player must not also unlock the cursor
             // on the same frame a journal or page closes.
-            if (KZHud.IsModal) return;
+            if (KZHud.IsModal || KZHandInteraction.BlocksWorld || KZInventoryUI.IsOpen ||
+                KZHandInteraction.InputBlockedThisFrame) return;
 
             if (!KZPhotoAlignmentPuzzle.IsAnyActive && KZInput.ConsumeEscape())
                 SetCursor(Cursor.lockState != CursorLockMode.Locked);
@@ -123,6 +144,7 @@ namespace KongZuo
             smoothLook = look;
 
             transform.Rotate(Vector3.up, look.x, Space.Self);
+            if(observing)transform.rotation=Quaternion.Euler(0,observationYaw+Mathf.Clamp(Mathf.DeltaAngle(observationYaw,transform.eulerAngles.y),-70,70),0);
             pitch = Mathf.Clamp(pitch - look.y, -82f, 82f);
             if (eye != null) eye.localRotation = Quaternion.Euler(pitch, 0f, 0f);
 

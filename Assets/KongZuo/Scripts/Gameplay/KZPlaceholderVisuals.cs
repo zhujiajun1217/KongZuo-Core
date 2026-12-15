@@ -32,6 +32,11 @@ namespace KongZuo
 
         private static void PolishRecursive(Transform item)
         {
+            // Explicit story/model bindings own their visuals. Name-based prototype
+            // decoration must never add a second key, paper block or figure here.
+            if(item.GetComponent<KZChapter02Evidence>()!=null ||
+                (item.GetComponent<KZPickupItem>()!=null&&item.GetComponent<KZPickupItem>().definition!=null) ||
+                item.name=="场景整理_模型绑定与真实碰撞")return;
             // Authored external models replace these fallback visuals, including their descendants.
             if (item.name == "KZ_ExternalProps_Mainline" || item.name == "KZ_ExternalSeating_9x13" ||
                 item.name == "ExternalModel" || item.Find("ExternalModel") != null) return;

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff870e08ef8e8e74192516fcb730c90b, type: 3}
+  m_Name: letter
+  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
+  id: c2.letter
+  title: "\u672A\u5BC4\u51FA\u7684\u4FE1"
+  category: 0
+  grip: 2
+  disposition: 1
+  inspectionModel: {fileID: 8436115848347401541, guid: d3ee1e00f83de8e4388e17d25e32b68d, type: 3}
+  longestSide: 0.26
+  inspectPosition: {x: -0.12, y: -0.06, z: 0.45}
+  inspectEuler: {x: 0, y: 0, z: 0}
+  leftGrip: {x: -0.11, y: -0.06, z: -0.02}
+  rightGrip: {x: 0.11, y: -0.06, z: -0.02}
+  leftHandEuler: {x: 0, y: 0, z: 0}
+  rightHandEuler: {x: 0, y: 0, z: 0}
+  fingerCurl: 0.55
+  reachSeconds: 0.45
+  liftSeconds: 0.55
+  stowSeconds: 0.5
+  frontImage: {fileID: 2800000, guid: 276114261b535c258e9fa379f3bd5368, type: 3}
+  backImage: {fileID: 2800000, guid: 276114261b535c258e9fa379f3bd5368, type: 3}
+  frontText: "\u5170\uFF1A\n\u627F\u5C71\u8BF4\u5916\u9762\u4E0D\u89C1\u5F97\u597D\uFF0C\u6211\u77E5\u9053\u3002\n\u53EF\u662F\u597D\u4E0D\u597D\uFF0C\u603B\u8BE5\u6211\u81EA\u5DF1\u770B\u770B\u3002\n\u82E5\u4F60\u613F\u610F\uFF0C\u7B49\u6211\u5B89\u987F\u4E0B\u6765\u2014\u2014"
+  backText: "\u4E03\u6708\u5341\u4E03"
+  allowRotate: 1
+  explicitRead: 1
+  frontReadFlag: C2.V1.SIDE.letter.FRONT
+  backReadFlag: C2.V1.SIDE.letter.BACK
+  inspectionAction: 
+  imageIsAtlas: 1
+  frontUV:
+    serializedVersion: 2
+    x: 0
+    y: 0.5
+    width: 1
+    height: 0.5
+  backUV:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 0.5

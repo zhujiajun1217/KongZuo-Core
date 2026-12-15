@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1 &424844906005876594
 GameObject:
@@ -387,7 +387,7 @@ GameObject:
   m_Component:
   - component: {fileID: 588134768138368898}
   m_Layer: 0
-  m_Name: KZ_OriginalChapter01Theatre
+  m_Name: 1992辉煌
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

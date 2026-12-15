@@ -32,6 +32,7 @@ internal static class KZChapterTheatrePreview
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
 
         Scene chapter = SceneManager.GetSceneByPath(KZSceneNames.ChapterOnePath);
+        if (!chapter.isLoaded) chapter = SceneManager.GetSceneByPath(KZSceneNames.ChapterTwoPath);
         Scene prologue = SceneManager.GetSceneByPath(KZSceneNames.ProloguePath);
         if (!chapter.isLoaded || prologue.isLoaded)
         {
@@ -39,13 +40,17 @@ internal static class KZChapterTheatrePreview
             return;
         }
 
-        if (preview != null) return;
+        if (preview != null && preview.scene == chapter) return;
+        RemovePreview();
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
         if (prefab == null) return;
 
         preview = Object.Instantiate(prefab);
         preview.name = "KZ_MainlineTheatre (Editor Preview)";
         preview.hideFlags = HideFlags.DontSaveInEditor | HideFlags.NotEditable;
+        if (chapter.name == KZSceneNames.ChapterTwo)
+            foreach (GameObject group in KZMainlineTheatre.ChapterTwoBackstageGroups(preview))
+                group.SetActive(false);
         SceneManager.MoveGameObjectToScene(preview, chapter);
         SceneView.RepaintAll();
     }

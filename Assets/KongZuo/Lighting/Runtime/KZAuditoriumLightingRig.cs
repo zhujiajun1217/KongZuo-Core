@@ -111,7 +111,7 @@ namespace KongZuo
         private static bool Supported(Scene s)
         {
             return s.IsValid() && s.isLoaded &&
-                   (s.name == "01_Prologue" || s.name == "02_Chapter01");
+                   KZMainlineTheatre.IsMainlineScene(s.name);
         }
 
         private static void Install(Scene s, LoadSceneMode mode)
@@ -242,9 +242,11 @@ namespace KongZuo
             }
 
             GameObject sharedTheatre = KZMainlineTheatre.Instance;
+            List<Transform> sharedTransforms = null;
             if (sharedTheatre != null)
             {
-                all.AddRange(sharedTheatre.GetComponentsInChildren<Transform>(true));
+                sharedTransforms = new List<Transform>(sharedTheatre.GetComponentsInChildren<Transform>(true));
+                all.AddRange(sharedTransforms);
                 lights.AddRange(sharedTheatre.GetComponentsInChildren<Light>(true));
                 renderers.AddRange(sharedTheatre.GetComponentsInChildren<Renderer>(true));
             }
@@ -259,7 +261,7 @@ namespace KongZuo
             if (narrativeLamp != null && storyColorState == null)
                 storyColorState = new LightState(narrativeLamp);
 
-            Transform found = FindTheatre(all, stageAnchorName, seatAnchorName);
+            Transform found = FindTheatre(sharedTransforms ?? all, stageAnchorName, seatAnchorName);
             if (ready && theatre != null && (!theatre.gameObject.activeInHierarchy || found != theatre))
                 ClearLayout();
             theatre = found;
@@ -503,8 +505,9 @@ namespace KongZuo
                 Scan();
             }
 
-            bool echo = director != null && !director.isPrologue && director.echo1992Group != null &&
-                        director.echo1992Group.activeInHierarchy;
+            bool echo = KZMainlineTheatre.IsEchoActive ||
+                        (director != null && !director.isPrologue && director.echo1992Group != null &&
+                         director.echo1992Group.activeInHierarchy);
             KZGameSession session = KZGameSession.Instance;
             bool anomaly = director != null && director.isPrologue && session != null &&
                            session.HasFlag(KZFlags.AnomalyStarted) &&

@@ -11,6 +11,18 @@ namespace KongZuo
         public string chapterName = "调查记录";
         private static KZHud current;
         private static string hint = "";
+        public static string LastReadBody { get; private set; } = "";
+        public static bool HasReadingPage => current!=null&&current.pageTitle!=null;
+        public static bool Busy => IsModal;
+        public static bool IsHeldReading => KZHandInteraction.Current!=null&&KZHandInteraction.Current.IsInspecting;
+        public static void CancelHeldReading()
+        {
+            if(current==null||!current.heldReading)return;
+            current.heldReading=false;current.pageTitle=null;current.pageClosed=null;current.afterClose=null;
+            current.closing=false;current.visibility=0;current.renderDocument=false;current.blockThroughFrame=Time.frameCount+1;
+            current.RestoreCursor();
+        }
+        bool heldReading;
         private string toast = "", pageTitle;
         private Action pageClosed, relicSolved, afterClose;
         private bool journalOpen, relicOpen, closing;
@@ -28,7 +40,9 @@ namespace KongZuo
         private bool renderDocument, renderRelic;
         private static IReadOnlyList<KZGameSession.ReadFile> Files => KZGameSession.EnsureExists().ReadFiles;
 
-        public static bool IsModal => KZTitleTransition.IsPlaying || (current != null &&
+        public static bool InputBlockedThisFrame => current!=null&&Time.frameCount<=current.blockThroughFrame;
+        public static bool CaptureHidden;
+        public static bool IsModal => ChapterModal || KZTitleTransition.IsPlaying || (current != null &&
             (current.pageTitle != null || current.journalOpen || current.relicOpen ||
              current.closing || current.visibility > 0f || Time.frameCount <= current.blockThroughFrame));
 
@@ -82,6 +96,8 @@ namespace KongZuo
             }
             string safeTitle = title ?? "资料检阅";
             string safeBody = body ?? "";
+            LastReadBody=safeBody;
+            current.heldReading=IsHeldReading;
             current.journalOpen = current.relicOpen = false;
             current.pageTitle = safeTitle;
             current.pageClosed = () =>
@@ -130,6 +146,11 @@ namespace KongZuo
             var callback = afterClose; afterClose = null; closing = false;
             blockThroughFrame = Time.frameCount + 1;
             RestoreCursor();
+            if(heldReading)
+            {
+                heldReading=false;
+                if(KZHandInteraction.FinishReading(callback))return;
+            }
             callback?.Invoke();
         }
         private void OpenJournal()
@@ -181,7 +202,8 @@ namespace KongZuo
                 if (KZInput.Journal() || KZInput.ConsumeInteract() || KZInput.ConsumeEscape()) BeginClose();
                 return;
             }
-            if (Time.frameCount <= blockThroughFrame || KZPhotoAlignmentPuzzle.IsAnyActive ||
+            if (Time.frameCount <= blockThroughFrame || KZHandInteraction.BlocksWorld || KZInventoryUI.IsOpen || KZPhotoAlignmentPuzzle.IsAnyActive ||
+                (KZChapter02Director.Current != null && KZChapter02Director.Current.IsBusy) ||
                 (KZStoryDirector.Current != null && KZStoryDirector.Current.IsBusy)) return;
             if (KZInput.Journal()) OpenJournal();
         }
@@ -201,9 +223,10 @@ namespace KongZuo
             }
         }
         private void SwitchContent() { scroll = Vector2.zero; contentAge = 0f; }
-        private string Objective => KZStoryDirector.Current == null ? "等待调查开始" : KZStoryDirector.Current.Objective;
+        private string Objective => KZChapter02Director.Current!=null ? KZChapter02Director.Current.Objective : KZStoryDirector.Current == null ? "等待调查开始" : KZStoryDirector.Current.Objective;
         private string LocationHint()
         {
+            if(KZChapter02Director.Current!=null)return KZChapter02Director.Current.PreciseHint();
             var s = KZGameSession.EnsureExists();
             if (KZStoryDirector.Current == null) return "按当前目标查看场景内可调查的物件。";
             if (KZStoryDirector.Current.isPrologue)
@@ -216,16 +239,19 @@ namespace KongZuo
                 if (!s.HasFlag(KZFlags.AnomalyStarted)) return "先离开观众厅到前厅，再走回观众厅。";
                 return "回到第一排七号座，查看那里新出现的变化。";
             }
+            if (s.HasFlag(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(s.HasFlag))
+                return KZStoryDirector.ChapterOneExitHint;
             if (!s.HasFlag(KZFlags.Ritual) || !s.HasFlag(KZFlags.Photo)) return "查看办公室门旁长桌上的旧宣传册和旧合照。";
             if (!s.HasFlag(KZFlags.Ticket)) return "售票资料台前沿有一张残缺票根。";
             if (!s.HasFlag(KZFlags.PhotoAligned)) return "带着照片回到观众厅后方，按 F 对照台口立柱、右侧梯和第一排。";
             if (!s.HasFlag(KZFlags.WorkRecord)) return "售票资料台前沿的深色笔记本，就是周明生的场务物品记录。";
             if (!s.HasFlag(KZFlags.RelicIdentified)) return "在售票资料台查看遗物推理记录，把照片与场务记录联系起来。";
             if (!s.HasFlag(KZFlags.EchoFinished)) return "回第一排七号座调查，把钥匙与座位关联。";
-            return "本章已完成。可以在已读资料中回顾证据。";
+            return KZStoryDirector.ChapterOneExitHint;
         }
         private static string CollectedClues()
         {
+            if(KZChapter02Director.Current!=null)return KZChapter02Director.Current.JournalText();
             KZGameSession s = KZGameSession.EnsureExists();
             string result = "";
             if (s.HasFlag(KZFlags.Worksheet)) result += "• 资产清点表：明早施工，今晚务必完成。\n\n";
