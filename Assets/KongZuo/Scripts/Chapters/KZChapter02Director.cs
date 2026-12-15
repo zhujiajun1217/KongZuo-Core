@@ -322,7 +322,7 @@ namespace KongZuo
                     Transcript+=Subtitle+"\n";actors.BeginBeat(beat.motion);
                     if(beat.audio!=null&&echoAudio!=null)echoAudio.PlayOneShot(beat.audio);
                     for(float t=0;t<Mathf.Max(.1f,beat.seconds);)
-                    {if(!Paused){t+=Time.deltaTime;actors.Animate(beat.motion,Mathf.Clamp01(t/beat.seconds));}yield return null;}
+                    {if(!Paused){t+=Time.deltaTime;actors.Animate(beat.motion,Mathf.Clamp01(t/Mathf.Max(.1f,beat.seconds)),Mathf.Max(.1f,beat.seconds));}yield return null;}
                 }
                 complete=true;
             }

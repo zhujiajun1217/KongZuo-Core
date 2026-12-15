@@ -34,10 +34,6 @@ namespace KongZuo
         private bool busy;
         private bool echoInProgress;
         private KZShenYun performer;
-        private Camera echoCamera;
-        private Vector3 savedEyePosition;
-        private Quaternion savedEyeRotation;
-        private float savedFov;
         private bool originalFog;
         private float originalLampIntensity;
         private Color originalAmbient;
@@ -385,14 +381,9 @@ namespace KongZuo
             if (performer && echoRoute != null && echoRoute.Length >= 7 &&
                 System.Array.TrueForAll(echoRoute, point => point != null))
             {
-                echoCamera = player ? player.GetComponentInChildren<Camera>() : Camera.main;
-                if (echoCamera)
-                {
-                    savedEyePosition = echoCamera.transform.localPosition;
-                    savedEyeRotation = echoCamera.transform.localRotation;
-                    savedFov = echoCamera.fieldOfView;
-                }
-                yield return KZShenYunSequence.Echo(performer, echoCamera, echoRoute, crowdHeads, echoKey, true);
+                // 正式剧情沿用观众席第一人称视角；排练场景的取景逻辑不接管玩家相机。
+                // 保留原有观察点、鼠标环视、人物动作、观众转头及钥匙音效。
+                yield return KZShenYunSequence.Echo(performer, null, echoRoute, crowdHeads, echoKey, true);
             }
             else
             {
@@ -478,12 +469,6 @@ namespace KongZuo
 
         private void Restore2004()
         {
-            if (echoCamera)
-            {
-                echoCamera.transform.SetLocalPositionAndRotation(savedEyePosition, savedEyeRotation);
-                echoCamera.fieldOfView = savedFov;
-                echoCamera = null;
-            }
             if (echoKey != null) echoKey.SetActive(false);
             SetEchoEnvironment(false);
             if (echoInProgress) RenderSettings.fog = originalFog;
