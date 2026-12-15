@@ -44146,6 +44146,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2092358574}
+  - component: {fileID: 671912500132217999}
   m_Layer: 0
   m_Name: "\u6C88\u82B8_\u6F14\u51FA\u5360\u4F4D_\u53EF\u66FF\u6362Timeline"
   m_TagString: Untagged
@@ -44153,6 +44154,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &671912500132217999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092358573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbdbb88f07d3f1dce142d793694935d2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZShenYun
+  prologue: 0
 --- !u!4 &2092358574
 Transform:
   m_ObjectHideFlags: 0

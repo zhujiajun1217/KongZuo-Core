@@ -32,6 +32,11 @@ namespace KongZuo
         private KZGameSession session;
         private bool busy;
         private bool echoInProgress;
+        private KZShenYun performer;
+        private Camera echoCamera;
+        private Vector3 savedEyePosition;
+        private Quaternion savedEyeRotation;
+        private float savedFov;
         private bool originalFog;
         private float originalLampIntensity;
         private Color originalAmbient;
@@ -83,6 +88,9 @@ namespace KongZuo
             originalAmbient = RenderSettings.ambientLight;
             originalFog = RenderSettings.fog;
             SetEchoEnvironment(false);
+            GameObject slot = isPrologue ? anomalyShadow : (echoActress ? echoActress.gameObject : null);
+            if (slot && slot.TryGetComponent(out KZShenYun actress) && actress.Prepare())
+                performer = actress;
             if (frontDoor != null)
             {
                 closedDoorPosition = frontDoor.transform.position;
@@ -329,11 +337,47 @@ namespace KongZuo
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
             if (echoKey != null) echoKey.SetActive(true);
+            if (performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[0] && echoRoute[1] && echoRoute[6])
+            {
+                echoActress.position = echoRoute[0].position;
+                echoActress.rotation = Quaternion.LookRotation(echoRoute[1].position - echoActress.position);
+                performer.BindKey(echoKey ? echoKey.transform : null, echoRoute[6].position + KZShenYun.SeatOffset);
+            }
             RenderSettings.ambientLight = new Color(.60f, .40f, .26f);
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 2f;
             KZHud.ShowToast("【1992 · 残响】观众坐满戏楼，台上又传来唱腔。", 5f);
             yield return new WaitForSeconds(1.3f);
 
+            if (performer && echoRoute != null && echoRoute.Length >= 7 &&
+                System.Array.TrueForAll(echoRoute, point => point != null))
+            {
+                echoCamera = player ? player.GetComponentInChildren<Camera>() : Camera.main;
+                if (echoCamera)
+                {
+                    savedEyePosition = echoCamera.transform.localPosition;
+                    savedEyeRotation = echoCamera.transform.localRotation;
+                    savedFov = echoCamera.fieldOfView;
+                }
+                yield return KZShenYunSequence.Echo(performer, echoCamera, echoRoute, crowdHeads, echoKey, true);
+            }
+            else
+            {
+                yield return PlayPlaceholderEcho();
+            }
+
+            // 无论正式 Timeline 后续怎样改，必须恢复原始时空与玩家输入。
+            Restore2004();
+            Mark(KZFlags.EchoFinished);
+            Mark(KZFlags.ChapterOneDone);
+            KZHud.ShowPage("第一章结束 · 座",
+                "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
+                "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
+                "这段记忆并不说明她为何这么做。\n\n" +
+                "【第四周原型到此结束】第二章由后续团队任务接入。");
+        }
+
+        private IEnumerator PlayPlaceholderEcho()
+        {
             if (echoActress != null && echoRoute != null && echoRoute.Length >= 2)
             {
                 echoActress.position = echoRoute[0].position;
@@ -384,16 +428,6 @@ namespace KongZuo
             if (echoKey != null) echoKey.SetActive(false);
             KZAudioFeedback.PlayCue(KZSoundCue.Key);
             yield return new WaitForSeconds(1.1f);
-
-            // 无论正式 Timeline 后续怎样改，必须恢复原始时空与玩家输入。
-            Restore2004();
-            Mark(KZFlags.EchoFinished);
-            Mark(KZFlags.ChapterOneDone);
-            KZHud.ShowPage("第一章结束 · 座",
-                "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
-                "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
-                "这段记忆并不说明她为何这么做。\n\n" +
-                "【第四周原型到此结束】第二章由后续团队任务接入。");
         }
 
         private void SetEchoEnvironment(bool playing)
@@ -410,6 +444,12 @@ namespace KongZuo
 
         private void Restore2004()
         {
+            if (echoCamera)
+            {
+                echoCamera.transform.SetLocalPositionAndRotation(savedEyePosition, savedEyeRotation);
+                echoCamera.fieldOfView = savedFov;
+                echoCamera = null;
+            }
             if (echoKey != null) echoKey.SetActive(false);
             SetEchoEnvironment(false);
             if (echoInProgress) RenderSettings.fog = originalFog;

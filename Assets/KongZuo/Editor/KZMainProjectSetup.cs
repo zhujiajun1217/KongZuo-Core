@@ -409,6 +409,7 @@ namespace KongZuo.EditorTools
                 new Vector3(0f, .02f, 6.8f), redMat);
             director.anomalyShadow = shadow;
             shadow.SetActive(false);
+            shadow.AddComponent<KZShenYun>().SetPrologue();
 
             GameObject program = Prop("新出现的旧节目单", KZActionKind.Program,
                 "一九九二年七月十七日\n长明戏楼\n周明生留座戏\n\n" +
@@ -479,6 +480,7 @@ namespace KongZuo.EditorTools
             GameObject actress = ShadowFigure("沈芸_演出占位_可替换Timeline",
                 group.transform, new Vector3(5.9f, .8f, 12f), redMat);
             director.echoActress = actress.transform;
+            actress.AddComponent<KZShenYun>();
 
             GameObject keys = Block("周明生的钥匙_残响", new Vector3(0f, .68f, 6.98f),
                 new Vector3(.24f, .12f, .12f), goldMat);
