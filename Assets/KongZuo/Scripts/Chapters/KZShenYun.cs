@@ -43,6 +43,14 @@ namespace KongZuo
         Vector3 gripOffset;
         Quaternion gripRotation;
         bool ready;
+        Transform seatedModel, seatedPelvis;
+        Vector3 normalScale, normalPosition;
+        internal void FitLargeSeat(float weight) {
+            if (!seatedModel || !seatedPelvis) return;
+            Vector3 pivot=seatedPelvis.position;
+            seatedModel.localScale=normalScale*Mathf.Lerp(1f,1.43f,weight);
+            seatedModel.position+=pivot-seatedPelvis.position;
+        }
         float shadowTime;
 
         public void SetPrologue() => prologue = true;
@@ -77,6 +85,11 @@ namespace KongZuo
             model.name = "ExternalModel";
             model.transform.localPosition = Vector3.zero;
             model.transform.localScale *= Scale;
+            var bounds = new Bounds();
+            bool first = true;
+            foreach (var r in model.GetComponentsInChildren<Renderer>(true))
+            { if (first) { bounds = r.bounds; first = false; } else bounds.Encapsulate(r.bounds); }
+            if (!first && bounds.size.y > .1f) model.transform.localScale *= 1.72f / bounds.size.y;
             animator = model.GetComponent<Animator>();
             if (!animator) animator = model.AddComponent<Animator>();
             animator.applyRootMotion = false;
@@ -120,6 +133,12 @@ namespace KongZuo
 
             foreach (Transform child in transform)
                 if (child != model.transform) child.gameObject.SetActive(false);
+            seatedModel=model.transform;
+            normalScale=seatedModel.localScale;
+            normalPosition=seatedModel.localPosition;
+            foreach(var part in model.GetComponentsInChildren<Transform>(true))
+                if(part.name.EndsWith("Hips",StringComparison.OrdinalIgnoreCase) ||
+                   part.name.EndsWith("Pelvis",StringComparison.OrdinalIgnoreCase)) { seatedPelvis=part; break; }
             ready = true;
             if (prologue) transform.position += SeatOffset;
             return true;
@@ -199,6 +218,10 @@ namespace KongZuo
         internal void Pose(string take, float time)
         {
             if (!ready || !isActiveAndEnabled) return;
+            if(seatedModel) {
+                seatedModel.localScale=normalScale;
+                seatedModel.localPosition=normalPosition;
+            }
             AnimationClip clip = clips[take];
             if (active != clip)
             {

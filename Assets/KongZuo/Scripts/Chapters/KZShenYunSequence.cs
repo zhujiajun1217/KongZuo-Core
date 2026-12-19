@@ -35,8 +35,9 @@ namespace KongZuo
         internal static IEnumerator Echo(KZShenYun actor, Camera camera, Transform[] route,
             Transform[] heads, GameObject key, bool story)
         {
-            Vector3 seat = route[6].position + KZShenYun.SeatOffset;
-            actor.BindKey(key ? key.transform : null, seat);
+            Vector3 seat = route[6].position;
+            actor.BindKey(null, seat);
+            if (key) key.SetActive(false);
             Vector3 start = route[0].position;
             Vector3 lip = route[1].position;
             Vector3 steps = route[2].position;
@@ -75,6 +76,8 @@ namespace KongZuo
             for (float t = 0; t < KZShenYun.LastFrame; t += Time.deltaTime)
             {
                 actor.Pose("Seat07", t);
+                actor.transform.position = seat + Vector3.up * (.28f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.15f, KZShenYun.SeatFrame, t)));
+                actor.FitLargeSeat(Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(1.15f,KZShenYun.SeatFrame,t)));
                 if (t < 2.94f)
                 {
                     float drop = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.15f, 2.52f, t));
@@ -88,8 +91,8 @@ namespace KongZuo
                         turned = true;
                         if (heads != null)
                             foreach (Transform head in heads)
-                                if (head) head.LookAt(seat + Vector3.up * 1.24f);
-                        if (story) KZHud.ShowToast("所有观众同时转头看向她。她伸手，取走了空座上的钥匙。", 3f);
+                                if (head) KZAudienceFit.BeginTurn(head, seat + Vector3.up * 1.24f);
+                        if (story) KZHud.ShowToast("所有观众同时转头看向她。她伸手，做出取钥匙的动作。", 3f);
                     }
                     if (t < 4.33f)
                         Frame(camera, seat + new Vector3(.63f, 1.16f, 1.15f),
@@ -106,6 +109,8 @@ namespace KongZuo
                 yield return null;
             }
             actor.Pose("Seat07", KZShenYun.LastFrame);
+            actor.transform.position = seat + Vector3.up * .28f;
+            actor.FitLargeSeat(1f);
             if (key) key.SetActive(false);
         }
 

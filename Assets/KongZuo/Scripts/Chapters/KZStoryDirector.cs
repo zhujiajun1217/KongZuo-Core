@@ -366,12 +366,13 @@ namespace KongZuo
             // 这里是双时代模型组开关，之后可接 Unity Timeline 与 URP Volume。
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
-            if (echoKey != null) echoKey.SetActive(true);
+            if (echoKey != null) echoKey.SetActive(false);
+            crowdHeads = KZAudienceFit.Build(crowdHeads);
             if (performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[0] && echoRoute[1] && echoRoute[6])
             {
                 echoActress.position = echoRoute[0].position;
                 echoActress.rotation = Quaternion.LookRotation(echoRoute[1].position - echoActress.position);
-                performer.BindKey(echoKey ? echoKey.transform : null, echoRoute[6].position + KZShenYun.SeatOffset);
+                performer.BindKey(null, echoRoute[6].position + KZShenYun.SeatOffset);
             }
             RenderSettings.ambientLight = KZMainlineTheatre.EchoAmbientLight;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 2f;
@@ -448,7 +449,7 @@ namespace KongZuo
                             head.rotation = Quaternion.LookRotation(towards, Vector3.up);
                     }
 
-            KZHud.ShowToast("所有观众同时转头看向她。她伸手，取走了空座上的钥匙。", 4f);
+            KZHud.ShowToast("所有观众同时转头看向她。她伸手，做出取钥匙的动作。", 4f);
             yield return new WaitForSeconds(1.8f);
             if (echoKey != null) echoKey.SetActive(false);
             KZAudioFeedback.PlayCue(KZSoundCue.Key);
