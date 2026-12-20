@@ -128,7 +128,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1150853526}
-  - component: {fileID: 1150853525}
   - component: {fileID: 1150853524}
   m_Layer: 0
   m_Name: KZ_Bootstrap
@@ -149,18 +148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd4a858592474941a907532de66afc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZBootstrapEntry
---- !u!114 &1150853525
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1150853523}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3dbebe967ba7f346a0ac6c20266e2e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZGameSession
 --- !u!4 &1150853526
 Transform:
   m_ObjectHideFlags: 0

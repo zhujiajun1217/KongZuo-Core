@@ -1,0 +1,391 @@
+{
+  "hydrated": [
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Diffuse.jpeg",
+      "oid": "92240f2ade62136abeaa56068e59a6a9dcb9bf7c499c7b56a53bd876fcd4473a",
+      "size": 3010585
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Normal.jpeg",
+      "oid": "b9ef04551ab110a26a8da4b58469e7c387c2af10f26388d4ab2f44891ea66f9e",
+      "size": 4576006
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Specular.jpeg",
+      "oid": "85e39f7a1e6d33750e0a5592b440fc9c3835d8ea3197abefb40271090cdc53cb",
+      "size": 1165739
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Diffuse.jpeg",
+      "oid": "eec7de723ae2659668b9c4118ec71dcfbfcfef16bb3eaf45bc230d961801dc08",
+      "size": 954911
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Normal.png",
+      "oid": "7137f036478be5811dc89a7d3bb2cf176cf935f2b7c3b8d428e85b9ee1df9845",
+      "size": 120798
+    }
+  ],
+  "pending": [
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/Wong.fbx",
+      "oid": "9d0ddbfbfe09c56f21f89f94b7ee5e989096a809be4b7e5219597ce032c52ed1",
+      "size": 98187984
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Diffuse.jpeg",
+      "oid": "af8a25987d621c0be085b8151ebbb6e1c7c3a4f6db18207742a4ee9ebfd95e58",
+      "size": 2681566
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Normal.png",
+      "oid": "0a4a2eeb33c4346430f9708d8fd99092d0a89805c3f0ff13a4676e86eb328994",
+      "size": 6595038
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Specular.jpeg",
+      "oid": "793523e2eaa1d9a7f3941e6b5ff63509be4cc89204580ed0df2ef15eb9c8d565",
+      "size": 1025901
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Diffuse.jpeg",
+      "oid": "03573bfee3b32d7065ad0f9610bfb1ee37a2da1b4522310cf2870b43f0a62743",
+      "size": 1606938
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Normal.png",
+      "oid": "9ff3258e3a6473919a3ac50816d009e8f2f1cd1ed80b111c757812e3727f976e",
+      "size": 4543541
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Specular.jpeg",
+      "oid": "aa9ce163f1c15dc3c282db1e888d1ed48fb654015552612b85ae91ad2c6c0d14",
+      "size": 665416
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Diffuse.png",
+      "oid": "4c8b9fe172ad0e6f2c0c05e6a92ca41da9fcd487e7941aa3e4d9366a67ddda29",
+      "size": 3173062
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Opacity.jpeg",
+      "oid": "b37d9a796a6b58c9b73f330832dfc84eea8443ddbfcd2b8879b271c33e6cd13d",
+      "size": 375322
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Diffuse.png",
+      "oid": "1cb07ba8c0bac47a14a99abe63f21ed42046e12c9875fe44b524ed8470899c55",
+      "size": 345686
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Opacity.jpeg",
+      "oid": "31c6c28999245f41ab757b13e48bdfc2ed1f5aaba3e36b0c25d42b01fd72f71a",
+      "size": 396546
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Specular.png",
+      "oid": "0ed369cfcde11991575faad6346f34aafaaa23a5eae401d89158ce479f97ad33",
+      "size": 92378
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Diffuse.png",
+      "oid": "9246956a93f8b0def458c41db4d336175a94f4649ced7b3190f6b0299a83f66c",
+      "size": 59956
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Normal.png",
+      "oid": "7dbd760ca9f2ffb00b968779b9d5b6bb1a3a293b15a079b71fbb95ecffece45d",
+      "size": 777814
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Opacity.png",
+      "oid": "39d7335d9e8b3a3a711709950ccfb392dc7a5ba67b3be225cf43e515257ce151",
+      "size": 5828
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_L_Diffuse.png",
+      "oid": "2118574a7975adb5e3f58f382e9266586f3f819a8ab6495f6d2bdbe6573f3aad",
+      "size": 981755
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_R_Diffuse.png",
+      "oid": "2118574a7975adb5e3f58f382e9266586f3f819a8ab6495f6d2bdbe6573f3aad",
+      "size": 981755
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Diffuse.jpeg",
+      "oid": "4ce1b17d89574e547f08ba008dc605bdffa4565126769579f85b2e7c65a55fbb",
+      "size": 1078
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Normal.png",
+      "oid": "b6a43c07eb8c0e34a55d2114392be4f595b369b4f1e9710b56d7b223c408c06f",
+      "size": 1924
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Opacity.jpeg",
+      "oid": "edd50b544fe9757cceaa3c4e6335e6c500d9a48e974f74330eabb34b4410b5a4",
+      "size": 259485
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Diffuse.jpeg",
+      "oid": "b203a5db5779770f86c4bb881badf1eb3be7937d43fa1ea91ade6b91fa9d0f79",
+      "size": 285944
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Normal.png",
+      "oid": "fd3acd8806d9f66bc21fa74a545ca2aae2ea3a913efd3c7d8f405d8b53803531",
+      "size": 87238
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Diffuse.jpeg",
+      "oid": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77",
+      "size": 691
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Opacity.jpeg",
+      "oid": "ae720d682a3ccb743421a33aaca9e4ed940de729cbceeac8b462fd40a1d637a5",
+      "size": 693
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Diffuse.jpeg",
+      "oid": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77",
+      "size": 691
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Opacity.jpeg",
+      "oid": "ae720d682a3ccb743421a33aaca9e4ed940de729cbceeac8b462fd40a1d637a5",
+      "size": 693
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Diffuse.jpeg",
+      "oid": "3d54546ce0c57182acbe680feef62ff339f4ceec0461362cb25164c2def3224e",
+      "size": 285316
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Normal.png",
+      "oid": "c8bd12ac75653a36ad4401d9cbc0a808f300e4927354b97d323ba3b7b61916e6",
+      "size": 88575
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Diffuse.png",
+      "oid": "bfdaa5de3a080035f2dcd0cbee66012c85cd64881d47c56196bd04d71fb097e3",
+      "size": 516247
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Normal.png",
+      "oid": "0e876c69dbff6dc3eea4c123f8e9dfe8e7df1728ff853497a162394e607261de",
+      "size": 564738
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Diffuse.png",
+      "oid": "7802a1f8ca6280a3eb7be928cd05248077f153f4f0f38f364b73ff840f96e1d2",
+      "size": 3048364
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Normal.png",
+      "oid": "fc9388eeec200fd12f2d9342901da8deb3fc5d14b4d1d6e4be0ad72267a54785",
+      "size": 302225
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Diffuse.png",
+      "oid": "13690e31a9981a45348de550d1e32e3f54d04ec6473da96b7e60e87c8bd0b260",
+      "size": 4734364
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Normal.png",
+      "oid": "7a6a2894b20da855ac76852698066a6998b9d9a3aaa41887fe07194970ea206b",
+      "size": 3613796
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Diffuse.png",
+      "oid": "b14fef8c57f7968d299a3e4370506974e9995de85dddb810003ae6e9e5f7c6d2",
+      "size": 4652130
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Normal.jpeg",
+      "oid": "6a32457b02fb7f7a4d2a1a6f8661733a230ccd130d1ea71ea6618988f74b1319",
+      "size": 1052099
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Diffuse.png",
+      "oid": "3774fecab83ae45d63eec8a3f1d295c301d98b682998b6d80bac0832950a9423",
+      "size": 4678960
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Normal.png",
+      "oid": "b89841fc622f113c1d0e3b4098f2cc6a8ae0896332cdd4227f9002c7b242c70e",
+      "size": 3772247
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_L_Diffuse.jpeg",
+      "oid": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77",
+      "size": 691
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Diffuse.jpeg",
+      "oid": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77",
+      "size": 691
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Opacity.jpeg",
+      "oid": "785f686759cc8a00cecb1b35caae87351b83dc986d1ee943b3bf2abdad64a698",
+      "size": 691
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Diffuse.png",
+      "oid": "64a18d2aacf2eea4304c6f58ba01d1c5794772bfc36310d4146bcbdc873de357",
+      "size": 933124
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Normal.png",
+      "oid": "b287187ff94728636083cae9f68e254a53f4fbb2e8d8bd5b969631ff14fa93d9",
+      "size": 707248
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Diffuse.jpeg",
+      "oid": "e4029e3f76515bf32d0a150d403ec9eba361d8545bf3cf663f84cac430b3f550",
+      "size": 249235
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Normal.png",
+      "oid": "206f2ea4e6b2bf93ae563696b1287fd1ba5b105d37ce2eef43fd6bde63e6c5f0",
+      "size": 612526
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Diffuse.jpeg",
+      "oid": "c7d54669cfd95e15feec1530308937ea9913304394cb8a4e7b8d6241fcfb07b0",
+      "size": 1878970
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Normal.png",
+      "oid": "1eec9b39b7a021221b0d701b836dc981f0eb450d97dd0a3dd9973f76b3ae861a",
+      "size": 6087116
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Specular.jpeg",
+      "oid": "a2efdad39a7b3b63ad8304f8f427ddfc20e46e5e26bbc7e26b002be78df28634",
+      "size": 1155643
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Base_Transparency_Opacity_Cards.png",
+      "oid": "e59705669e548e011f9de4451a04215a86369b8405af0f62197df51e9d32d014",
+      "size": 1013678
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Hair_Transparency_Opacity_Cards.png",
+      "oid": "ff342d3b2fe07621b76f65d178f98e5d649624ea7a731a459b310dc3b0a4fda6",
+      "size": 1179339
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Image_0.png",
+      "oid": "e00045b87d10bcb2048ca6c95b5943797e7746554e9eb103fa13dee95841e91d",
+      "size": 14395876
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Silk_Botanical_png.png",
+      "oid": "291510c36ad22b527fb213fa7bc1e8f2a0576509c0fd91eb7d86ba765ea5f7b2",
+      "size": 370788
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eyelash_Opacity_Cards.png",
+      "oid": "9c9493d60636637729196725268c77b8f988a1e37949f04595868244416161af",
+      "size": 287200
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Diffuse.png",
+      "oid": "b7034a275bcaa5a2fa8de34263be2f3b6e0223c9caa26258d5f9e6552e68fca9",
+      "size": 1102188
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Normal.png",
+      "oid": "fb3941535a12982ed5cda7e5829e9b547e724f803c4a386df97324e460b8e204",
+      "size": 88187
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Diffuse.png",
+      "oid": "b7034a275bcaa5a2fa8de34263be2f3b6e0223c9caa26258d5f9e6552e68fca9",
+      "size": 1102188
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Normal.png",
+      "oid": "f3bc729b75f578f6365cd01c8be38ee2d5bf3edcbf3b80d37d0b4f11d8165bc0",
+      "size": 89524
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Diffuse.png",
+      "oid": "08cdb5d2e80429244d325d57fd8ec79b1d697dbe202ecfa1525a0ebf40692df6",
+      "size": 523328
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Normal.png",
+      "oid": "660fc2c2a12ca8c12c9d3bfd6e6880be876973535144f4a689ac01e32abd4f82",
+      "size": 578520
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Diffuse.png",
+      "oid": "846aad9347cedf449dccaa98a57c85cf92e70de47fe00fcbf1353951f6415635",
+      "size": 751156
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Normal.png",
+      "oid": "0a31b253aab03df27659f75911a17541e1614a5a962ee69869e97827a69df2c2",
+      "size": 936802
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Diffuse.png",
+      "oid": "438b3048dea2dc3120955db20d3413806b535d438467ef95a30d859226a432f6",
+      "size": 834914
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Normal.png",
+      "oid": "32cbee16d7d07c393eb5500d6b7006d2fcd3192982c57e1b7476106e19e257c6",
+      "size": 1094936
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Diffuse_jpeg.jpg",
+      "oid": "7dc96d808b914f4e686916f4860c0a4c06fd954370321321589db3bdd38fcde6",
+      "size": 1068916
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Normal_png.png",
+      "oid": "0b8a77bc07a0fec087283a2513bec933e2588fbb984382a51ed2676e56ca2548",
+      "size": 4161259
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Diffuse.png",
+      "oid": "6aaafb9b0a295ef012597d07bdb023605776e54f2e97ea8c7089fe108ba51088",
+      "size": 1144954
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Normal.png",
+      "oid": "a304085cb1efdc7b4074d1b64f91ca2a6e8fb38b2b14a66b158295e533b161a3",
+      "size": 966269
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Diffuse.png",
+      "oid": "b069fe74872d78047a83fc4de2063c08dac23bc8b2b5b585200c433bec24a1b9",
+      "size": 543126
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Normal.png",
+      "oid": "b96b326823b800229519684b960b1240291c2477f0254aab610c860e402027be",
+      "size": 603598
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/WovenLinen_Normal.png",
+      "oid": "d9452cef48da498cebf0e1255bd565cac07d97a2a4a1370544587a513d039f57",
+      "size": 376506
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/KnockWood.wav",
+      "oid": "7724bcdbca7b2a184aed22fee34bf6b6b3f8e71b34a44d429b80947d5fe92677",
+      "size": 27386
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/ShenYun.fbx",
+      "oid": "8d49dbb701f7a30ff4db87bb02a9a74d73cacda98231244b63ddf426026fa949",
+      "size": 23427660
+    }
+  ]
+}

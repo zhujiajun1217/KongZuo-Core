@@ -9,9 +9,16 @@ namespace KongZuo
         public Transform argumentOrigin, eastOrigin;
         Vector3 fromShen, fromXu, wristLocal, handLocal;
         bool atDoor;
+        KZShenYun eastPerformer;
+        Vector3 eastStart, eastStop;
+        Quaternion eastFacing;
+        const float EastTakeSeconds = 2.52f;
+        const float EastRepeatAt = 3.24f;
         public void Prepare(bool east)
         {
             atDoor = east;
+            if (eastPerformer) eastPerformer.gameObject.SetActive(false);
+            shen.gameObject.SetActive(true);
             transform.SetPositionAndRotation((east ? eastOrigin : argumentOrigin).position,
                 (east ? eastOrigin : argumentOrigin).rotation);
             gameObject.SetActive(true);
@@ -22,11 +29,95 @@ namespace KongZuo
             handLocal = new Vector3(-.32f, 1.05f, 0);
             shenWrist.localPosition = wristLocal; xuHand.localPosition = handLocal;
             bag.gameObject.SetActive(!east);
+            if (east) PrepareEastPerformer();
         }
+
+        void PrepareEastPerformer()
+        {
+            // Use the chapter's actual (mirrored) east-door anchor, not the
+            // rehearsal's old hard-coded +X door coordinates.
+            Vector3 towardsDoor = Vector3.ProjectOnPlane(eastOrigin.right, Vector3.up).normalized;
+            eastFacing = Quaternion.LookRotation(towardsDoor, Vector3.up);
+            // The current scene anchor is 0.15 m inside the lock interaction point.
+            // Transfer the rehearsal's timber contact distance and side offset.
+            Vector3 panel = eastOrigin.TransformPoint(.235f, 0f, .11f);
+            eastStop = panel - towardsDoor * KZShenYun.DoorDistance;
+            eastStart = eastOrigin.TransformPoint(-3f, 0f, 0f);
+            if (!eastPerformer)
+            {
+                var actor = new GameObject("沈芸_正式演出_东门");
+                actor.SetActive(false);
+                actor.transform.SetParent(transform, false);
+                var candidate = actor.AddComponent<KZShenYun>();
+                bool prepared = false;
+                try { prepared = candidate.Prepare(); }
+                catch (System.Exception ex) { Debug.LogException(ex, this); }
+                if (!prepared)
+                {
+                    Destroy(actor);
+                    Debug.LogWarning("[空座] 东门沈芸正式模型未能加载，保留原有演出占位。", this);
+                    return;
+                }
+                eastPerformer = candidate;
+            }
+            eastPerformer.transform.SetPositionAndRotation(eastStart, eastFacing);
+            eastPerformer.gameObject.SetActive(true);
+            shen.gameObject.SetActive(false);
+            Debug.Log("[空座] 第二章东门已接入正式沈芸与 EastKnock 动作。", this);
+        }
+
+        void AnimateEast(KZChapter02Motion motion, float t, float duration)
+        {
+            float elapsed = Mathf.Clamp01(t) * duration;
+            switch (motion)
+            {
+                case KZChapter02Motion.RunToDoor:
+                    // No new run clip: reuse the existing Walk cycle, matched to distance.
+                    // Retain the original six-second story beat and existing observation view.
+                    float distance = Vector3.Distance(eastStart, eastStop);
+                    float travel = Mathf.Min(Mathf.Max(.1f, distance / 1.61f), duration);
+                    float delay = Mathf.Min(1.2f, Mathf.Max(0f, duration - travel));
+                    float progress = Mathf.Clamp01((elapsed - delay) / travel);
+                    eastPerformer.transform.SetPositionAndRotation(
+                        Vector3.Lerp(eastStart, eastStop, progress), eastFacing);
+                    if (progress > 0f && progress < 1f)
+                        eastPerformer.Pose("Walk", progress * distance * .5f / KZShenYun.Stride);
+                    else
+                        eastPerformer.Pose("Idle", elapsed);
+                    break;
+                case KZChapter02Motion.TurnLatch:
+                    // The delivered FBX has no separate latch-turn animation.
+                    // Keep the original beat; use the existing knocking take's lead-in
+                    // before its first impact, rather than inventing a new take.
+                    eastPerformer.transform.SetPositionAndRotation(eastStop, eastFacing);
+                    float leadIn = Mathf.Max(0f, (KZShenYun.DoorHits[0] - 1f) / 60f);
+                    eastPerformer.Pose("EastKnock", Mathf.Min(elapsed, leadIn));
+                    break;
+                case KZChapter02Motion.Knock:
+                    eastPerformer.transform.SetPositionAndRotation(eastStop, eastFacing);
+                    // As in the rehearsal: a 2.52-second take and a .72-second rest.
+                    // The existing 7-second beat can fit two complete passes.
+                    float sampleTime = elapsed;
+                    if (duration >= EastRepeatAt + EastTakeSeconds && elapsed >= EastRepeatAt)
+                        sampleTime -= EastRepeatAt;
+                    eastPerformer.Pose("EastKnock", Mathf.Min(sampleTime, EastTakeSeconds));
+                    break;
+                case KZChapter02Motion.Cut:
+                    // Keep the final pose until the director's original cleanup hides the echo.
+                    eastPerformer.Pose("EastKnock", EastTakeSeconds);
+                    break;
+            }
+        }
+
         public void BeginBeat(KZChapter02Motion motion)
         { fromShen = shen.localPosition; fromXu = xu.localPosition; }
-        public void Animate(KZChapter02Motion motion, float t)
+        public void Animate(KZChapter02Motion motion, float t, float duration = 1f)
         {
+            if (atDoor && eastPerformer && eastPerformer.gameObject.activeSelf)
+            {
+                AnimateEast(motion, t, Mathf.Max(.1f, duration));
+                return;
+            }
             float u = Mathf.SmoothStep(0, 1, t);
             switch (motion)
             {
@@ -53,6 +144,10 @@ namespace KongZuo
                     shenWrist.localPosition = new Vector3(.4f, 1.35f, Mathf.Sin(t * Mathf.PI * 8) * .09f); break;
             }
         }
-        public void Hide() { gameObject.SetActive(false); }
+        public void Hide()
+        {
+            if (eastPerformer) eastPerformer.gameObject.SetActive(false);
+            gameObject.SetActive(false);
+        }
     }
 }

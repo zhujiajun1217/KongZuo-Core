@@ -1,0 +1,1316 @@
+{
+  "overrides": [
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-2301363642792110712",
+        "c1d311473f833ec43844205f31a5556a",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "2192450310629645167",
+        "c1d311473f833ec43844205f31a5556a",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "3366508802586674900",
+        "0b27494b448bc874680b855d61bb447b",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "3673178268154104633",
+        "0b27494b448bc874680b855d61bb447b",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-5408724008858304071",
+        "cc3d5dedd76ae924caccc35e97155d33",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-2287346476853241722",
+        "cc3d5dedd76ae924caccc35e97155d33",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-5132612315269254981",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "5471584065889478302",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "8354975916970121842",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "8838048555693585685",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-5990138702694556615",
+        "034fd9d6e7cc53f4bb292b2ff03e2dcd",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "2489551751399318373",
+        "5df42f0035be8b445ab3a77ed0062661",
+        "m_Mesh"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "8801270743208550494",
+        "5df42f0035be8b445ab3a77ed0062661",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-8823814808457883909",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-5289692330416626841",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-4059631318992856424",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-3991758641306764492",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-1559953090833383710",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "3016097954272597447",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "3113864086838976728",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "8179286152974273598",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-8465047728627034245",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-7220083614120675796",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-3794718904491319374",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-3644359651537635703",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "-373344301039900269",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+      "key": [
+        "7083911086912398659",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "164153443974650308",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "719962986752253660",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5118934763807289512",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5425781848320291633",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5778585552568179678",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "6353807291404651520",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "6554891035603240083",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "8848139521762975339",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "417635858303505056",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "450106479265411329",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1700723845933491068",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "3020197028359917656",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "3182667059549290640",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "6061965989074388389",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "1159403485521649631",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "key": [
+        "2992005914352522027",
+        "17f540ec13e74a845a38bfee0a6b7c33",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "164153443974650308",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "719962986752253660",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5118934763807289512",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5425781848320291633",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5778585552568179678",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "6353807291404651520",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "6554891035603240083",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "8848139521762975339",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "417635858303505056",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "450106479265411329",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1700723845933491068",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "3020197028359917656",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "3182667059549290640",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "6061965989074388389",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "1159403485521649631",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "key": [
+        "2992005914352522027",
+        "17f540ec13e74a845a38bfee0a6b7c33",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-2301363642792110712",
+        "c1d311473f833ec43844205f31a5556a",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "2192450310629645167",
+        "c1d311473f833ec43844205f31a5556a",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "3366508802586674900",
+        "0b27494b448bc874680b855d61bb447b",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "3673178268154104633",
+        "0b27494b448bc874680b855d61bb447b",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "164153443974650308",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "719962986752253660",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "4914647462097416041",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5118934763807289512",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5425781848320291633",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5778585552568179678",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "6353807291404651520",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "6554891035603240083",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "8848139521762975339",
+        "20c256fb1a44ca84b9da670da9566a3b",
+        "m_Enabled"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-5408724008858304071",
+        "cc3d5dedd76ae924caccc35e97155d33",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-2287346476853241722",
+        "cc3d5dedd76ae924caccc35e97155d33",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-5132612315269254981",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5471584065889478302",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "8354975916970121842",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "8838048555693585685",
+        "6d2f87b2b622cb14ba2a675297f6efb7",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-5990138702694556615",
+        "034fd9d6e7cc53f4bb292b2ff03e2dcd",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "8801270743208550494",
+        "5df42f0035be8b445ab3a77ed0062661",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "417635858303505056",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "450106479265411329",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1700723845933491068",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "3020197028359917656",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "3182667059549290640",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "5247242960841403844",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "6061965989074388389",
+        "64d5e50cda23fa54286fa2231bcaa8c4",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalPosition.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalPosition.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.w"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.x"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.y"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1060217043282493571",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "m_LocalRotation.z"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "1159403485521649631",
+        "b4d6b13130436af42a7fd9fee490a9b1",
+        "'m_Materials.Array.data[0]'"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "2992005914352522027",
+        "17f540ec13e74a845a38bfee0a6b7c33",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-8823814808457883909",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-5289692330416626841",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-4059631318992856424",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-3991758641306764492",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-1559953090833383710",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "3016097954272597447",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "3113864086838976728",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "8179286152974273598",
+        "2ebfd58b3c14e8c48968cf2f90e09249",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-8465047728627034245",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-7220083614120675796",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-3794718904491319374",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-3644359651537635703",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "-373344301039900269",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "7083911086912398659",
+        "48500f5d31e73bd44890b43c054790c0",
+        "m_IsActive"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "key": [
+        "2489551751399318373",
+        "5df42f0035be8b445ab3a77ed0062661",
+        "m_Mesh"
+      ]
+    }
+  ],
+  "disabled": [
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "id": "238252389"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "id": "392630305"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "id": "1530728375"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "id": "249592041"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "id": "572101320"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "id": "1637869151"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "id": "249592041"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "id": "572101320"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/03_Chapter02.unity",
+      "id": "1637869151"
+    }
+  ]
+}

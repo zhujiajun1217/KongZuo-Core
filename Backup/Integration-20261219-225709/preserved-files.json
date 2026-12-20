@@ -1,0 +1,16 @@
+{
+  "Assets/KongZuo/Editor/KZMainProjectSetup.cs": "3a3e8dcdc6edd9e4ba894ae6d0eaf63d4ba7c6c22b753f550539c12782e8e0da",
+  "Assets/KongZuo/Scenes/00_Bootstrap.unity": "2aedc9f0b4c77be6af9058c8663570e824821bdb40a26bdb0d66e76cf0d39e61",
+  "Assets/KongZuo/Scripts/Chapters/KZChapter02Director.cs": "f8f950c1ce2564591f840eac4c21df3a43609fa87049a737bf0e98ed6f7b8ffc",
+  "Assets/KongZuo/Scripts/Core/KZBootstrapEntry.cs": "be0f2f92d7435790658d42c57f24e74702a828f43cf6b3b745d403a5870fd4d9",
+  "Assets/KongZuo/Scripts/Core/KZGameSession.cs": "2603e5c76db4491adb38683e24d3f41f1707e6e276835b49f5235e578265d30a",
+  "Assets/KongZuo/Scripts/Gameplay/KZFirstPersonPlayer.cs": "ae400186d72f583691ab60a7892a796f6919aadc661568508c313488c366d541",
+  "Assets/KongZuo/Scripts/UI/KZHud.cs": "61f863d0a6ba1b52993d522670e0da2e44636480304e366ace15dd869f651fff",
+  "Assets/KongZuo/Scripts/UI/KZInventoryUI.cs": "9b4b221c6eb90e73341b8a76ef1296b7740d44638241863063390226dc066d10",
+  "Assets/KongZuo/Resources/KongZuoTitle/MainMenuBackground.png": "b1036acdee55c571cd5fa2a3105cff516fcc5489f31b85ccd81d0660ec8b0e21",
+  "Assets/KongZuo/Resources/KongZuoTitle/MainMenuBackground.png.meta": "47a069f12d7b2453933b87d37c2ac75dee6b798e353837da8a6ba4cc5ed5d88d",
+  "Assets/KongZuo/Resources/KongZuoTitle/MainMenuRows.png": "4a7aa8584b9b0bd10e44b13a26d33289dcabe17bb9651aa5be468331f04eeaea",
+  "Assets/KongZuo/Resources/KongZuoTitle/MainMenuRows.png.meta": "7d823801442d866160625e514fbaaa85d2e6a595a8a6c23f2a5fdc80bd628ba7",
+  "Assets/KongZuo/Scripts/UI/KZPauseMenu.cs": "2134a5b7f5bbf3219f83e51708713dca97f0f89db3c7cd3ef377412e6b3ba74b",
+  "Assets/KongZuo/Scripts/UI/KZPauseMenu.cs.meta": "e667f3e2166665fa00bbbd6079b05baf039ad2c03170d773ff8509a21ce1dca0"
+}
