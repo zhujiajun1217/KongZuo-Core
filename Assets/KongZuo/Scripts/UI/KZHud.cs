@@ -56,8 +56,6 @@ namespace KongZuo
         private void OnDestroy()
         {
             RestoreCursor();
-            if (paperTexture != null) Destroy(paperTexture);
-            if (vignetteTexture != null) Destroy(vignetteTexture);
             if (current == this) { current = null; hint = ""; }
         }
         private void CaptureCursor()
