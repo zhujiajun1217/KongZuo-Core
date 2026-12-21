@@ -33,6 +33,7 @@ namespace KongZuo
         private KZGameSession session;
         private bool busy;
         private bool echoInProgress;
+        private KZShenYun performer;
         private bool originalFog;
         private float originalLampIntensity;
         private Color originalAmbient;
@@ -84,6 +85,9 @@ namespace KongZuo
             originalAmbient = RenderSettings.ambientLight;
             originalFog = RenderSettings.fog;
             SetEchoEnvironment(false);
+            GameObject slot = isPrologue ? anomalyShadow : (echoActress ? echoActress.gameObject : null);
+            if (slot && slot.TryGetComponent(out KZShenYun actress) && actress.Prepare())
+                performer = actress;
             if (frontDoor != null)
             {
                 closedDoorPosition = frontDoor.transform.position;
@@ -350,9 +354,9 @@ namespace KongZuo
             busy = true;
             if (player != null)
             {
-                player.SetFreezeWalking(true);
+                player.BeginObservation();
                 if (echoPlayerView != null)
-                    player.Teleport(echoPlayerView.position, echoPlayerView.rotation);
+                    player.Teleport(echoPlayerView.position + Vector3.up * .85f, echoPlayerView.rotation);
             }
             KZAudioFeedback.PlayCue(KZSoundCue.Gong);
             KZHud.ShowToast("咚—— 一声锣响。\n戏楼的光线慢慢消失。", 3f);
@@ -362,12 +366,44 @@ namespace KongZuo
             // 这里是双时代模型组开关，之后可接 Unity Timeline 与 URP Volume。
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
-            if (echoKey != null) echoKey.SetActive(true);
+            if (echoKey != null) echoKey.SetActive(false);
+            crowdHeads = KZAudienceFit.Build(crowdHeads);
+            if (performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[0] && echoRoute[1] && echoRoute[6])
+            {
+                echoActress.position = echoRoute[0].position;
+                echoActress.rotation = Quaternion.LookRotation(echoRoute[1].position - echoActress.position);
+                performer.BindKey(null, echoRoute[6].position + KZShenYun.SeatOffset);
+            }
             RenderSettings.ambientLight = KZMainlineTheatre.EchoAmbientLight;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 2f;
             KZHud.ShowToast("【1992 · 残响】观众坐满戏楼，台上又传来唱腔。", 5f);
             yield return new WaitForSeconds(1.3f);
 
+            if (performer && echoRoute != null && echoRoute.Length >= 7 &&
+                System.Array.TrueForAll(echoRoute, point => point != null))
+            {
+                // 正式剧情沿用观众席第一人称视角；排练场景的取景逻辑不接管玩家相机。
+                // 保留原有观察点、鼠标环视、人物动作、观众转头及钥匙音效。
+                yield return KZShenYunSequence.Echo(performer, null, echoRoute, crowdHeads, echoKey, true);
+            }
+            else
+            {
+                yield return PlayPlaceholderEcho();
+            }
+
+            // 无论正式 Timeline 后续怎样改，必须恢复原始时空与玩家输入。
+            Restore2004();
+            Mark(KZFlags.EchoFinished);
+            Mark(KZFlags.ChapterOneDone);
+            KZHud.ShowPage("第一章结束 · 座",
+                "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
+                "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
+                "这段记忆并不说明她为何这么做。\n\n" +
+                ChapterOneExitHint);
+        }
+
+        private IEnumerator PlayPlaceholderEcho()
+        {
             if (echoActress != null && echoRoute != null && echoRoute.Length >= 2)
             {
                 echoActress.position = echoRoute[0].position;
@@ -413,21 +449,11 @@ namespace KongZuo
                             head.rotation = Quaternion.LookRotation(towards, Vector3.up);
                     }
 
-            KZHud.ShowToast("所有观众同时转头看向她。她伸手，取走了空座上的钥匙。", 4f);
+            KZHud.ShowToast("所有观众同时转头看向她。她伸手，做出取钥匙的动作。", 4f);
             yield return new WaitForSeconds(1.8f);
             if (echoKey != null) echoKey.SetActive(false);
             KZAudioFeedback.PlayCue(KZSoundCue.Key);
             yield return new WaitForSeconds(1.1f);
-
-            // 无论正式 Timeline 后续怎样改，必须恢复原始时空与玩家输入。
-            Restore2004();
-            Mark(KZFlags.EchoFinished);
-            Mark(KZFlags.ChapterOneDone);
-            KZHud.ShowPage("第一章结束 · 座",
-                "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
-                "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
-                "这段记忆并不说明她为何这么做。\n\n" +
-                ChapterOneExitHint);
         }
 
         private void SetEchoEnvironment(bool playing)
@@ -450,7 +476,7 @@ namespace KongZuo
             echoInProgress = false;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity;
             RenderSettings.ambientLight = originalAmbient;
-            if (player != null) player.SetFreezeWalking(false);
+            if (player != null) player.EndObservation();
             busy = false;
         }
 

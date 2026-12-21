@@ -1,0 +1,146 @@
+fileFormatVersion: 2
+guid: 6c4668730fc1bdf927b9937726570a0b
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Base_details_atlas
+    second: {fileID: 2100000, guid: 3eeba3b9c93060407e51d20d9c875bf4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Base_Transparency
+    second: {fileID: 2100000, guid: 9b2514786d663aa61d97aeb11967f98d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Closures_muted_brass
+    second: {fileID: 2100000, guid: 8cc1cec7fee61b6ec6a58abfd7e3f490, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Curls_Transparency
+    second: {fileID: 2100000, guid: da640b341b166be3bb2122cf04f65573, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hair_Transparency
+    second: {fileID: 2100000, guid: e91ebfcd2e82c88f358df22e990bc61f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hairpin_ivory_glaze
+    second: {fileID: 2100000, guid: 8c44e1c562aecf5861d7bd5d973d69c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hairpin_rosewood
+    second: {fileID: 2100000, guid: 2cb2fe45b42a3971eb921c4da859bd36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Skin_legs
+    second: {fileID: 2100000, guid: 71ea6b4df87967e0544f105a002d6114, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Slippers_ink_satin
+    second: {fileID: 2100000, guid: 5d1c275cba703817cfda4ab802ae07f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Eye_L
+    second: {fileID: 2100000, guid: 2905c66456aa0f4a2042eae53c2d4a6e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Eye_R
+    second: {fileID: 2100000, guid: 72eb122d923908f9c644ee6c7fd7e1fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Eyelash
+    second: {fileID: 2100000, guid: 872822c62076792bde3328dcc55ec3aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Lower_Teeth
+    second: {fileID: 2100000, guid: a84c4e5ef302abaf228ab54faf8be48f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Skin_Body
+    second: {fileID: 2100000, guid: 0b1fdfb9efe4c5403448a2f8ec6d92d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Skin_Head
+    second: {fileID: 2100000, guid: 14a1bfaafe8b06cb08c6039a312e02a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Tongue
+    second: {fileID: 2100000, guid: 943c32c61a30ae07d5fceaa27e4bee42, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Std_Upper_Teeth
+    second: {fileID: 2100000, guid: ef268193ffbbb56501cf555f8083fa3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TempleSilk
+    second: {fileID: 2100000, guid: df2a696b6815614954d93360a5c701dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: QipaoPrint
+    second: {fileID: 2100000, guid: c9044911aa2a3d3a8456d6386ae5def1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: IndigoBinding
+    second: {fileID: 2100000, guid: 8c772827c433fea9b7e10f06424c5b6a, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    animationCompression: 0
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 1
+    maxBonesPerVertex: 8
+    minBoneWeight: 0.0001
+    fileIdsGeneration: 2
+    optimizeBones: 0
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileScale: 1
+  tangentSpace:
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+  importAnimation: 1
+  animationType: 2
+  avatarSetup: 1
+  userData:

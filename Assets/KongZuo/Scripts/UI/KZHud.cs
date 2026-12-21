@@ -42,7 +42,13 @@ namespace KongZuo
 
         public static bool InputBlockedThisFrame => current!=null&&Time.frameCount<=current.blockThroughFrame;
         public static bool CaptureHidden;
-        public static bool IsModal => ChapterModal || KZTitleTransition.IsPlaying || (current != null &&
+        internal static void RefreshMotionPreference()
+        {
+            if (current != null) current.reducedMotion = PlayerPrefs.GetInt(KZBootstrapEntry.MotionKey, 0) == 1;
+        }
+
+        public static bool IsModal => KZPauseMenu.BlocksInput || HasOtherModal;
+        internal static bool HasOtherModal => ChapterModal || KZTitleTransition.IsPlaying || (current != null &&
             (current.pageTitle != null || current.journalOpen || current.relicOpen ||
              current.closing || current.visibility > 0f || Time.frameCount <= current.blockThroughFrame));
 
@@ -169,6 +175,7 @@ namespace KongZuo
 
         private void Update()
         {
+            if (KZPauseMenu.BlocksInput) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f);
             contentAge += dt;
             bool active = pageTitle != null || journalOpen || relicOpen;

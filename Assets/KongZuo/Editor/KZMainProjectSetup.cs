@@ -185,7 +185,6 @@ namespace KongZuo.EditorTools
         private static void BuildBootstrap()
         {
             GameObject root = new GameObject("KZ_Bootstrap");
-            root.AddComponent<KZGameSession>();
             root.AddComponent<KZBootstrapEntry>();
         }
 

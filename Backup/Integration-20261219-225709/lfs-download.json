@@ -1,0 +1,387 @@
+[
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/Wong.fbx",
+    "ok": false,
+    "error": "Missing segment 5242880"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Diffuse.jpeg",
+    "ok": true,
+    "bytes": 3010585
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Normal.jpeg",
+    "ok": true,
+    "bytes": 4576006
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Specular.jpeg",
+    "ok": true,
+    "bytes": 1165739
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Diffuse.jpeg",
+    "ok": true,
+    "bytes": 954911
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Normal.png",
+    "ok": true,
+    "bytes": 120798
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Specular.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Specular.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Opacity.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Opacity.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Specular.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Opacity.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_L_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_R_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Opacity.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Opacity.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Opacity.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Normal.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_L_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Opacity.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Diffuse.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Specular.jpeg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Base_Transparency_Opacity_Cards.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Hair_Transparency_Opacity_Cards.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Image_0.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Silk_Botanical_png.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eyelash_Opacity_Cards.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Diffuse_jpeg.jpg",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Normal_png.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Diffuse.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/WovenLinen_Normal.png",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/KnockWood.wav",
+    "ok": false,
+    "error": "Missing segment 0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/ShenYun.fbx",
+    "ok": false,
+    "error": "Missing segment 0"
+  }
+]
