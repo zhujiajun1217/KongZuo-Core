@@ -1,0 +1,32 @@
+长明戏楼 · 前厅 / 1992
+
+入口为 Assets/KongZuo/Scenes/1992辉煌.prefab 下的「前厅 · 七月十七」。该组引用 Foyer1992.prefab。
+保留 2004破旧.unity 中启用的三套桌案和陈设的世界坐标、朝向、原网格和原材质。对应子组为「办公室·原案」「售票处·原案」「前厅·原案」。仅复用外观，不包含 2004 年的拾取逻辑和剧情触发。
+1992辉煌 通过预制体覆盖隐藏旧前厅的旧物与不合年代的告示。原舞台和公共建筑预制体保持原状。
+《留座戏》与七月十七日沿用剧情。票价、开场时刻及值班表的配角姓名为布景设定。
+
+美术制作
+门楼、隔扇、候场凳、灯具、票格、柜子、盆栽和茶具按材质分组为静态网格。Print.png 是招牌、日历和印刷品的共用字图。
+Foyer.shader 使用模型局部坐标计算固定灯光，第二套 UV 读取木作与桌脚阴影。接触阴影是按当前陈设离线计算的。移动单件家具后，阴影不会跟随移动。
+5 盏局部点光源给原工程的道具补光，不投射实时阴影。
+
+外部素材
+Poly Haven / CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Wood Table · 用于木作和漆木
+https://polyhaven.com/a/wood_table
+White Plaster 02 · 用于墙面、墙裙
+https://polyhaven.com/a/white_plaster_02
+Terrazzo Tiles · 用于前厅与两厢地面
+https://polyhaven.com/a/terrazzo_tiles
+每组使用 1K diffuse、OpenGL normal、roughness 三张原始贴图。
+
+大都会艺术博物馆 / The Metropolitan Museum of Art
+清末佚名《京剧一百人物像》册，馆藏号 30.76.299a–xx。馆藏页标注 Public Domain。
+https://www.metmuseum.org/art/collection/search/51581
+五幅原图用于戏楼墙上装裱画，通过网格 UV 取景。
+https://images.metmuseum.org/CRDImages/as/original/DP280122.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280127.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280134.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280150.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280160.jpg

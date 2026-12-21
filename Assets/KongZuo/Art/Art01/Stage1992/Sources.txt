@@ -1,0 +1,24 @@
+长明戏楼 · 1992 台口
+
+Stage1992.prefab 以戏楼预制体的局部原点为基准。束腰大幕、三叠垂幔、彩梁与开演匾、八角宫灯、七扇画屏、木台与台裙可分组调整。
+布褶、金线、流苏和窗棂为静态网格。StageSurface.shader 使用织纹法线、粗糙度、顶点明暗和视角相关的绒面高光。可在石榴红绒材质调整染色、绒面光泽与台口补光。
+开演牌使用行楷题字，保留原牌意。
+
+外部素材
+
+Poly Haven · Velour Velvet
+Rico Cilliers (processing), colormass (photography)
+https://polyhaven.com/a/velour_velvet
+velour_velvet_{diff,nor_gl,rough}_1k.jpg 用于两层幕布。
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+Poly Haven · Wood Floor Worn
+Dimitrios Savva
+https://polyhaven.com/a/wood_floor_worn
+wood_floor_worn_{diff,nor_gl,rough}_1k.jpg 用于台板。
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+宋 · 王希孟《千里江山图》卷局部，故宫博物院藏
+https://commons.wikimedia.org/wiki/File:Wang_Ximeng_-_A_Thousand_Li_of_River_(Bridge).jpg
+ThousandLi.jpg 用于七扇画屏，以 UV 取景。
+Wikimedia Commons 标注 PD-Art / 公有领域 https://creativecommons.org/publicdomain/mark/1.0/
