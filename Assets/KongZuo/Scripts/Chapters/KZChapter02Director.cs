@@ -23,7 +23,8 @@ namespace KongZuo
         public ParticleSystem smoke;
         public KZChapter02Evidence eastLock;
         public KZChapter02Evidence[] evidence;
-        public string photoFile = "Chapter02-east-lock.png";
+        internal const string DefaultPhotoFile = "Chapter02-east-lock.png";
+        public string photoFile = DefaultPhotoFile;
         public bool IsBusy => busy;
         public bool IsReplay => busy && replay;
         public bool IsEcho => busy && echoRunning;
@@ -37,7 +38,14 @@ namespace KongZuo
         KZGameSession session;
         KZChapter02Progress progress;
         Quaternion gateClosed;
+        public Vector3 drawerOpenOffset = Vector3.back * .2f;
+        public Vector3 latchOpenOffset = Vector3.right * .045f;
         Vector3 drawerClosed, latchClosed;
+        Quaternion cacheClosed;
+        public Vector3 cacheSlideOffset;
+        Vector3 cacheClosedPosition;
+        Vector3 drawerTarget, cacheTarget;
+        bool mechanismsReady;
         Coroutine sequence;
         bool busy, replay, echoRunning, eastEcho, endingScheduled;
         bool gateClosedForEcho;
@@ -57,7 +65,8 @@ namespace KongZuo
         Vector2 echoLook;
         float echoViewT;
         bool echoViewActive;
-        public string PhotoPath => Path.Combine(Application.persistentDataPath, photoFile);
+        public string PhotoPath => Path.Combine(Application.persistentDataPath,
+            KZGameSession.EnsureExists().GetPhotoFileName(photoFile));
         bool Has(string f) => session.HasFlag(f);
         void Mark(string f) => session.TryAddFlag(f);
         public bool HasProgress(string f) => session != null && Has(f);
@@ -70,6 +79,7 @@ namespace KongZuo
             if(gatePivot!=null)gateClosed=gatePivot.localRotation;
             if(drawer!=null)drawerClosed=drawer.localPosition;
             if(latch!=null)latchClosed=latch.localPosition;
+            if(cachePanel!=null){cacheClosed=cachePanel.localRotation;cacheClosedPosition=cachePanel.localPosition;}
         }
         void OnEnable()
         {
@@ -136,7 +146,7 @@ namespace KongZuo
         }
         void Update()
         {
-            if (requiresChapterOne) return;
+            if (requiresChapterOne || KZPauseMenu.BlocksInput) return;
             Reconcile();
             if(IsEcho)
             {
@@ -256,9 +266,19 @@ namespace KongZuo
         void RestoreProps()
         {
             RestoreGatePose();
-            if(drawer!=null)drawer.localPosition=drawerClosed+(Has(KZChapter02Flags.Drawer)?Vector3.back*.2f:Vector3.zero);
-            if(latch!=null)latch.localPosition=latchClosed+(Has(KZChapter02Flags.Latch)?Vector3.right*.045f:Vector3.zero);
-            if(cachePanel!=null)cachePanel.localRotation=Quaternion.Euler(0,Has(KZChapter02Flags.Cache)?100:0,0);
+            if(drawer!=null)drawerTarget=drawerClosed+(Has(KZChapter02Flags.Drawer)?drawerOpenOffset:Vector3.zero);
+            if(latch!=null)latch.localPosition=latchClosed+(Has(KZChapter02Flags.Latch)?latchOpenOffset:Vector3.zero);
+            if(cachePanel!=null)
+            {
+                cacheTarget=cacheClosedPosition+(Has(KZChapter02Flags.Cache)?cacheSlideOffset:Vector3.zero);
+                cachePanel.localRotation=cacheSlideOffset.sqrMagnitude>.000001f?cacheClosed:cacheClosed*Quaternion.Euler(0,Has(KZChapter02Flags.Cache)?100:0,0);
+            }
+            if(!mechanismsReady)
+            {
+                if(drawer!=null)drawer.localPosition=drawerTarget;
+                if(cachePanel!=null)cachePanel.localPosition=cacheTarget;
+                mechanismsReady=true;
+            }
             foreach(var e in evidence)
             {
                 if(e==null)continue;
@@ -289,6 +309,11 @@ namespace KongZuo
         }
         void LateUpdate()
         {
+            if(mechanismsReady)
+            {
+                if(drawer!=null)drawer.localPosition=Vector3.MoveTowards(drawer.localPosition,drawerTarget,Time.deltaTime*.7f);
+                if(cachePanel!=null)cachePanel.localPosition=Vector3.MoveTowards(cachePanel.localPosition,cacheTarget,Time.deltaTime*.7f);
+            }
             if(!echoViewActive)return;
             if(!IsEcho||echoCamera==null||doorView==null){echoViewActive=false;return;}
             if(echoViewT<1f)echoViewT=Mathf.Min(1f,echoViewT+Time.deltaTime/Mathf.Max(.1f,echoViewBlend));
@@ -313,8 +338,10 @@ namespace KongZuo
             bool complete=false;
             try
             {
+                // Capture/freeze the player before switching off the current era floor.
+                player.BeginObservation();
                 EnterEchoTheatre();
-                player.BeginObservation();actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
+                actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
                 echoLight.enabled=true;if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {

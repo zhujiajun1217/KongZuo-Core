@@ -1,0 +1,18 @@
+后台化妆间 • 道具来源与二次制作
+
+以下来源页面均标注 CC0 1.0。许可说明 https://creativecommons.org/publicdomain/zero/1.0/
+
+phone.fbx   Vintage Rotary Telephone / Mint
+https://mint.gg/free-3d-models/vintage-rotary-telephone
+
+case.fbx   Wooden Jewelry Box / Mint
+https://mint.gg/free-3d-models/wooden-jewelry-box
+
+lamp.fbx   Industrial Wall Sconce / Poly Haven，经 Mint 获取
+https://mint.gg/free-3d-models/brass-industrial-wall-sconce
+
+rosewood.jpg   Rosewood Veneer1 / Poly Haven，花梨戏妆笔的木柄
+https://polyhaven.com/a/rosewood_veneer1
+
+模型由下载的 GLB 转成 FBX。底色及法线贴图沿用原素材，Metal 贴图按 URP Lit 的金属度和平滑度通道重排。壁灯灯泡单独使用暖色发光材质。
+墨绿瓷筒、戏妆笔、胭脂瓷罐、红色绣花戏鞋为本房间制作的网格。镜灯、墙框沿用原房间造型。

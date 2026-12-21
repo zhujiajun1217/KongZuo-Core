@@ -31,6 +31,7 @@ namespace KongZuo
         }
         void Update()
         {
+            if (KZPauseMenu.BlocksInput) return;
             if(IsOpen){if(KZInput.ConsumeEscape())Close();return;}
             if(!KZInput.BagHeld()){heldTime=0;keyLatched=false;return;}
             if(keyLatched||KZHud.IsModal||KZHandInteraction.BlocksWorld||KZPhotoAlignmentPuzzle.IsAnyActive)return;

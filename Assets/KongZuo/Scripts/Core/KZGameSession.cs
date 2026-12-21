@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,6 +11,8 @@ namespace KongZuo
     public sealed class KZGameSession : MonoBehaviour
     {
         private const string SaveKey = "KongZuo.P0.Progress.v1";
+        private const string SlotKeyPrefix = "KongZuo.P0.SaveSlot.";
+        public const int SaveSlotCount = 3;
         [Serializable]
         internal sealed class ReadFile
         {
@@ -33,7 +36,7 @@ namespace KongZuo
         public bool AddItem(KZInventoryRecord item)
         {
             if(item==null||string.IsNullOrWhiteSpace(item.id)||FindItem(item.id)!=null)return false;
-            inventory.Add(item);SaveProgress();InventoryChanged?.Invoke();return true;
+            inventory.Add(item);SaveNow();InventoryChanged?.Invoke();return true;
         }
         internal IReadOnlyList<ReadFile> ReadFiles => files;
 
@@ -45,11 +48,18 @@ namespace KongZuo
                 files.Add(new ReadFile { title = title, body = body });
             else
                 file.body = body;
-            SaveProgress();
+            SaveNow();
         }
         public static KZGameSession Instance { get; private set; }
 
         private readonly HashSet<string> flags = new HashSet<string>(StringComparer.Ordinal);
+        private int selectedSlot = -1;
+        private string CurrentSaveKey => selectedSlot < 0 ? SaveKey : SlotKeyPrefix + selectedSlot;
+        internal string GetPhotoFileName(string fileName)
+            => GetPhotoFileName(fileName, selectedSlot);
+
+        private static string GetPhotoFileName(string fileName, int slot)
+            => slot <= 0 ? fileName : $"SaveSlot{slot + 1}-{fileName}";
         private bool hasTransitionPose;
         private Vector3 transitionPosition;
         private Quaternion transitionRotation;
@@ -102,7 +112,7 @@ namespace KongZuo
         {
             if (string.IsNullOrWhiteSpace(flag)) return false;
             if (!flags.Add(flag)) return false;
-            SaveProgress();
+            SaveNow();
             FlagAdded?.Invoke(flag);
             return true;
         }
@@ -112,7 +122,7 @@ namespace KongZuo
         public bool RemoveFlag(string flag)
         {
             if (string.IsNullOrWhiteSpace(flag) || !flags.Remove(flag)) return false;
-            SaveProgress();
+            SaveNow();
             return true;
         }
 
@@ -126,12 +136,17 @@ namespace KongZuo
 
         public void ResetSession()
         {
+            ClearProgress();
+            PlayerPrefs.DeleteKey(CurrentSaveKey);
+            PlayerPrefs.Save();
+        }
+
+        private void ClearProgress()
+        {
             flags.Clear();
             files.Clear();
             inventory.Clear();
             hasTransitionPose = false;
-            PlayerPrefs.DeleteKey(SaveKey);
-            PlayerPrefs.Save();
         }
 
         public void SetTransitionPose(Vector3 position, Quaternion rotation)
@@ -152,11 +167,27 @@ namespace KongZuo
 
         private void LoadProgress()
         {
-            string json = PlayerPrefs.GetString(SaveKey, "");
-            if (string.IsNullOrEmpty(json)) return;
+            ClearProgress();
+            ApplyProgress(ReadSave(CurrentSaveKey));
+        }
+
+        private static SaveData ReadSave(string key)
+        {
+            string json = PlayerPrefs.GetString(key, "");
+            if (string.IsNullOrEmpty(json)) return null;
             try
             {
-                SaveData data = JsonUtility.FromJson<SaveData>(json);
+                return JsonUtility.FromJson<SaveData>(json);
+            }
+            catch (ArgumentException error)
+            {
+                Debug.LogWarning("[空座] 存档读取失败：" + error.Message);
+                return null;
+            }
+        }
+
+        private void ApplyProgress(SaveData data)
+        {
                 if (data == null) return;
                 if(data.inventory!=null)
                     foreach(var item in data.inventory)
@@ -173,13 +204,109 @@ namespace KongZuo
                 if (data.flags == null) return;
                 foreach (string flag in data.flags)
                     if (!string.IsNullOrWhiteSpace(flag)) flags.Add(flag);
-            }
-            catch (Exception error) { Debug.LogWarning("[空座] 进度读取失败：" + error.Message); }
         }
 
-        private void SaveProgress()
+        private void SaveNow() => WriteProgress(CurrentSaveKey);
+
+        private void WriteProgress(string key)
         {
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new SaveData { flags = GetFlagsSorted(), files = files, inventory = inventory }));
+            string json = JsonUtility.ToJson(new SaveData { flags = GetFlagsSorted(), files = files, inventory = inventory });
+            PlayerPrefs.SetString(key, json);
+            PlayerPrefs.Save();
+        }
+
+        internal bool SaveToSlot(int slot)
+        {
+            if (slot < 0 || slot >= SaveSlotCount) return false;
+            try
+            {
+                if (slot != selectedSlot && HasFlag(KZChapter02Flags.Photo))
+                {
+                    var chapter = KZChapter02Director.Current;
+                    string fileName = chapter != null ? chapter.photoFile : KZChapter02Director.DefaultPhotoFile;
+                    string source = Path.Combine(Application.persistentDataPath, GetPhotoFileName(fileName));
+                    string destination = Path.Combine(Application.persistentDataPath, GetPhotoFileName(fileName, slot));
+                    if (source != destination)
+                    {
+                        if (File.Exists(source)) File.Copy(source, destination, true);
+                        else if (!HasFlag(KZChapter02Flags.Done)) return false;
+                    }
+                }
+
+                WriteProgress(SlotKeyPrefix + slot);
+                selectedSlot = slot;
+                return true;
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException ||
+                                          error is PlayerPrefsException)
+            {
+                Debug.LogWarning("[空座] 存档写入失败：" + error.Message);
+                return false;
+            }
+        }
+
+        public static bool HasSaveSlot(int slot)
+        {
+            if (slot < 0 || slot >= SaveSlotCount) return false;
+            MigrateLegacySave();
+            return ReadSave(SlotKeyPrefix + slot) != null;
+        }
+
+        internal static string GetSaveSlotScene(int slot)
+        {
+            if (slot < 0 || slot >= SaveSlotCount) return null;
+            MigrateLegacySave();
+            SaveData data = ReadSave(SlotKeyPrefix + slot);
+            if (data == null) return null;
+            HashSet<string> savedFlags = new(data.flags ?? Array.Empty<string>(), StringComparer.Ordinal);
+            return GetResumeScene(savedFlags.Contains);
+        }
+
+        internal static string GetResumeScene(Func<string, bool> hasFlag)
+        {
+            bool chapterTwoStarted = hasFlag(KZChapter02Flags.Started);
+            if (chapterTwoStarted && KZChapter02Progress.HasChapterOneEvidence(hasFlag))
+                return KZSceneNames.ChapterTwo;
+            return chapterTwoStarted || hasFlag(KZFlags.PrologueDone) ? KZSceneNames.ChapterOne : KZSceneNames.Prologue;
+        }
+
+        internal static string GetSaveSlotChapter(int slot)
+        {
+            return GetSaveSlotScene(slot) switch
+            {
+                KZSceneNames.ChapterTwo => "第二章",
+                KZSceneNames.ChapterOne => "第一章",
+                KZSceneNames.Prologue => "序章",
+                _ => null
+            };
+        }
+
+        public bool SelectSaveSlot(int slot)
+        {
+            if (slot < 0 || slot >= SaveSlotCount) return false;
+            MigrateLegacySave();
+            SaveData data = ReadSave(SlotKeyPrefix + slot);
+            if (data == null) return false;
+            selectedSlot = slot;
+            ClearProgress();
+            ApplyProgress(data);
+            return true;
+        }
+
+        public bool StartNewGameInSlot(int slot)
+        {
+            if (slot < 0 || slot >= SaveSlotCount) return false;
+            MigrateLegacySave();
+            selectedSlot = slot;
+            ClearProgress();
+            SaveNow();
+            return true;
+        }
+
+        private static void MigrateLegacySave()
+        {
+            if (PlayerPrefs.HasKey(SlotKeyPrefix + "0") || ReadSave(SaveKey) == null) return;
+            PlayerPrefs.SetString(SlotKeyPrefix + "0", PlayerPrefs.GetString(SaveKey));
             PlayerPrefs.Save();
         }
     }

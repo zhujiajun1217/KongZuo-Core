@@ -354,9 +354,9 @@ namespace KongZuo
             busy = true;
             if (player != null)
             {
-                player.SetFreezeWalking(true);
+                player.BeginObservation();
                 if (echoPlayerView != null)
-                    player.Teleport(echoPlayerView.position, echoPlayerView.rotation);
+                    player.Teleport(echoPlayerView.position + Vector3.up * .85f, echoPlayerView.rotation);
             }
             KZAudioFeedback.PlayCue(KZSoundCue.Gong);
             KZHud.ShowToast("咚—— 一声锣响。\n戏楼的光线慢慢消失。", 3f);
@@ -476,7 +476,7 @@ namespace KongZuo
             echoInProgress = false;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity;
             RenderSettings.ambientLight = originalAmbient;
-            if (player != null) player.SetFreezeWalking(false);
+            if (player != null) player.EndObservation();
             busy = false;
         }
 

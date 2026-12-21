@@ -1,0 +1,2836 @@
+{
+  "incomplete_lfs": [],
+  "missing_original_files": [],
+  "final_resource_hashes": [
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992.meta",
+      "sha256": "fc9dd2326917037500e42b17439b30656197e646709921413f766e73b37d456a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆.meta",
+      "sha256": "d44953735fcde01787e12cfe6d547e9a3c15057f59bcb3ae08a8cbd06cbef6ba"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/SilveredGlass.shader",
+      "sha256": "64fcdace343029bee804b78a2afedb3986b7ce707b8cedca48ab4724fc492cb5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/SilveredGlass.shader.meta",
+      "sha256": "d2cbb58ec64f49ef309b8caa4693f01446fdec9afdb44eaa0317a7f86872d1eb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/东墙·护墙.asset",
+      "sha256": "4546e42b0ecfbe9cd639393307ca3b80ecb17015cf4ce2697efbd048015a8011"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/东墙·护墙.asset.meta",
+      "sha256": "f846de512ed24083ac194adf829238850d6c8d8555772e3d4d45b8ad78764df7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/东壁·镜间线脚与剧照.asset",
+      "sha256": "e2f321da4328b32f4f410519400819358e68e8d3ebed35df231b8cff9a92326d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/东壁·镜间线脚与剧照.asset.meta",
+      "sha256": "4bf4a4f32c99257c7f074f7976198f20e88261f93cbc334d7ff3514a599ab2d2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/乳白灯罩.mat",
+      "sha256": "445ac874ad05b2f61fdccb6b8133f2395e62af47a340257177e15fa5ace736f6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/乳白灯罩.mat.meta",
+      "sha256": "53fd2cf09631ba531db9c783b366c7ec6d40c0c054c195efe5bf9ae3d0ec7c4e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/今日戏单.asset",
+      "sha256": "2d214ede0fd7696b9648e2193aaa0bcb46c3418469e382cae429e8513bf22705"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/今日戏单.asset.meta",
+      "sha256": "6d03f3e0e64cf9134bf15ab043d4a48c9d10308bdd419bde5fd90d9b6d74ccfc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/候场须知.mat",
+      "sha256": "011b71fd5ffb554f3b1e9865584e62decaae474660a9a22841c5593679cfbfd7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/候场须知.mat.meta",
+      "sha256": "0f9809f50858544568e7651d560cef017ee9e0b0ff2695f97100b6f140659a54"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜1.mat",
+      "sha256": "a0ff33eb362c2e2f6dcc7e183982de8e82c64bd4167e105fc1d82422a6a9912b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜1.mat.meta",
+      "sha256": "ead101a0403b35e6d1795efa01c89cb1dc5f97f4e26de97be4daf068c02c6d3b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜2（放置柜）.mat",
+      "sha256": "b8f99a0e52e05d02ff4b1f41c38085927a498ad1958f5c25dd1147b0fe532f40"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜2（放置柜）.mat.meta",
+      "sha256": "f2f191502b70bdc37acc8ae3b16cf3d80478d4ce27d5e5b5f1e71e9f773b60ae"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜3.mat",
+      "sha256": "5f2aebd0da06309c9af1c24a6e8d37eb186f6080e0c9de01d70ad2c192b996b5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜3.mat.meta",
+      "sha256": "873aea173fb8c3c98708bdfa69247e62d1a6ffa65cc8cc1485dd16211eb5b71f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜5.mat",
+      "sha256": "f1737eef70d42e35ec930f3b4d089eb6599cfce56713ee281e5a13e4210e1615"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/储物柜5.mat.meta",
+      "sha256": "70195f5d2b4b5ecd83223d3ea2f563aa05bd7c0f1ec4d6eb238dadc2eb71afa2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/冰纹门玻璃.mat",
+      "sha256": "17be1f610bb12bfed39359531dd3536a60a47b1ae21b4ccc27d3b32075e95f67"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/冰纹门玻璃.mat.meta",
+      "sha256": "15b6c40a2545374debd6b22b18fd90d7e8bbb60b1e45ba08f4025af66c919452"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/化妆凳2.mat",
+      "sha256": "02725c503436c8f915cc3f00f6f00f1870487f7e445d2045806e03171db1a193"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/化妆凳2.mat.meta",
+      "sha256": "987adc77307361249e8dd289c55d6c011f30c3b50e4bfd6c8c0022ee6daaf0c9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/化妆间后墙碰撞.asset",
+      "sha256": "483565485433378993d4548925cf09f36d9269c8b9cc7af9c20a87f265b0e16e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/化妆间后墙碰撞.asset.meta",
+      "sha256": "45f8a34cd68d14d6fd0b39244fe34d51d3e65e645d4b033725237e1b18720b9f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/化妆间门匾.mat",
+      "sha256": "01c43817bebf2f16d69f1f80b083b6c5907783e1b14d5d3ab269d20fc987fc77"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/化妆间门匾.mat.meta",
+      "sha256": "4cac70f5f925149110164e8468e1351f2608e041349e74710619cbf49eb72eaa"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·落影.asset",
+      "sha256": "2604eddaf236f206555c00906ccd865740cb5cb49a8f2ed9debd38c4cc01c019"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·落影.asset.meta",
+      "sha256": "dc6f8e8e981f047e4922bc35ee98ce73afd487b4412aaba4eeff064a268c14e6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·银镜.mat",
+      "sha256": "b8636b8d1ceab7810a2d6b9ca5848886440f588e8eaf5daf70d64d1de39403fa"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·银镜.mat.meta",
+      "sha256": "2773aa5ffd48019e481358dba6b21e3015d6348b660005bc68914702f27bfd94"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·镜中景.asset",
+      "sha256": "753174dc852d5179eb48a2878e5ff873010d66ac9e395c32fc4107ee45ecd5c2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·镜中景.asset.meta",
+      "sha256": "6a495a6554da0d2340f4f89ec7c5f008b312594e2d65ac78638c02cbea28e22c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·镜灯与油彩.asset",
+      "sha256": "5e9719b4e661e9bd3d1e7dbea19fd9484267a0585093385b8ea45ff44eae5e22"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右·镜灯与油彩.asset.meta",
+      "sha256": "0c3cfd39d6cc85beb4039efe894b94327013205d197c26c39105ab281b61c2aa"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右侧绒帘.asset",
+      "sha256": "798bf2ed6ad90afc81609d46b4c12c9d639dde098be71ef72fc538a3d6409179"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/右侧绒帘.asset.meta",
+      "sha256": "2398d8698dce3a72e6a648078b85bd2c6951215cb6a33020433f46072798aaae"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌01.mat",
+      "sha256": "42857191f242868ff2b3e157cc70513d97ce6d256a7fed83aeafbb75f1ee91d1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌01.mat.meta",
+      "sha256": "18b3c85bac7112cbf234bfbca1cbe9855690c0635ffdb0d367af67bdd431b7bc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌02.mat",
+      "sha256": "dbd37c3893ea2506f9339f1c71a71ff60cabdd2c812018752dcc44b5e68b1242"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌02.mat.meta",
+      "sha256": "b6091a8ed4ebffad7db88efbe9ec23c0b3b103c482710bae3378740888fc5039"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌03.mat",
+      "sha256": "42e605fdf903a88d5238ceea698336a83bd5fa5b73b9a5760814c13e55334407"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌03.mat.meta",
+      "sha256": "d877125a9a9880cbafe517e814e95dce26cb3eb935de55e08b4b3eb57dce9256"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌04.mat",
+      "sha256": "b9747892623ab5307dc2cae4943a9ea77698bebcacd9d3f60cc907fe1b42a657"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌04.mat.meta",
+      "sha256": "63c3df175da04f10d617353b10d6e1c1792dbbc2481dea78ad7f5569ee6215ee"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌05.mat",
+      "sha256": "086ef839581c6907a8e286016d22983b2d7ba57c459b8cb275f3877063038c6d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌05.mat.meta",
+      "sha256": "e86a91a7f03a723d47d33a727496bca0b3a1f287451c75cf0d10137b78e0b52a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌06.mat",
+      "sha256": "5c78b7bc0a9e79514e25548d246d5bb9227b7d186514aaa00972dfb959a140e7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/号牌06.mat.meta",
+      "sha256": "3fa441f888ded384d489bd62e0aa76eab59a3fc7c08528fddb176a8b32c540db"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/后台化妆间.prefab",
+      "sha256": "ad284982e5287b905d9bef5d51f7cf90c1afdc2b4f0a8e731b1ff5d43d67d2f7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/后台化妆间.prefab.meta",
+      "sha256": "4d26526ce503e2454e7480d1ac93d63495ae5cfe3659b1ab74f5a3f3e1bad516"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/后墙·护墙.asset",
+      "sha256": "0cb380959982c79e2770cc59edae841c60584093fa20fa43495123cea7318405"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/后墙·护墙.asset.meta",
+      "sha256": "9f1eb1b2031a497fa8a02e1020c3bf6d856acece077e9e327feba82e0d1819c2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/天花·木格与灯盘.asset",
+      "sha256": "efb6a4b46acea4d899bfaaddaa6455924028d54a94198a7cfa1521247e32477b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/天花·木格与灯盘.asset.meta",
+      "sha256": "02a25043c4f711304d02dd1d634050265b59145795e775c40edbe6edd2c6b9d6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/天蟾舞台·抗金兵.mat",
+      "sha256": "6e209ef69756f05c80007993e278034bb9e84fc9d577d1b6b25e829519ecd733"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/天蟾舞台·抗金兵.mat.meta",
+      "sha256": "ef20575b553873c9af477210d1daec22d1b9cc705f7fee3e2aa756fb7c6c150c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/家具落影.mat",
+      "sha256": "a2b830f47ae1a6fbd716d699d5c059bfe870db92fc264afab1bd9031b07ab9f2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/家具落影.mat.meta",
+      "sha256": "a82b70f699ef46f83d1ffeb2c70dc42ebce0c3cde90f662106096d7865094372"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/密码箱.mat",
+      "sha256": "478b646f617d8697a643d0b6a310602735532d38b6db38697873d4890c680b36"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/密码箱.mat.meta",
+      "sha256": "bd08640e94eef805cb372477234236bf8212316f902c84ad860b3bd95da05920"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·落影.asset",
+      "sha256": "7a5ab338a30d4d99cd2b0fb0d05e26e56ad8d4769c98848b22ab4dfc09637d8a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·落影.asset.meta",
+      "sha256": "ff0aacf57b181a77234e47eea259b63d38f9a188bb5b2568b949404b0cba15c4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·银镜.mat",
+      "sha256": "6805d5be9f25f37bc8a1e0a38b35bd4cad77599de56a1286a0f65c83c63eaa27"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·银镜.mat.meta",
+      "sha256": "4db4d3eeefae79d9384478102e75d60bc1e99d3f0379bf23bb17524708781010"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·镜中景.asset",
+      "sha256": "9eaa2f398f88564cd345b416f01c9ba840d09193ab92b839dbbf87bf33f3fd60"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·镜中景.asset.meta",
+      "sha256": "98c41708e781cf23dca4276d8d828a48033438ea20c3de910e68c39ccd697925"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·镜灯与油彩.asset",
+      "sha256": "dae1fd78691057fdbbfa1f12fcd64c1fc432922bc24ef3c9f75e7734e57a5478"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左·镜灯与油彩.asset.meta",
+      "sha256": "f514a6518a5c29baa1a1e149fb630177937d9d5f84d9b73fed0f3a06c9a0f233"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左侧绒帘.asset",
+      "sha256": "74d8e8423e598e4f58e1129d4981ed0acbfb83657c39b6560798c483f2e25ef1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/左侧绒帘.asset.meta",
+      "sha256": "38b70444e2ad84ae1f9fec8e67da6b1b6b5e8d4ab5e3a00749d3bd1afffa9469"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/戏曲人物挂屏.asset",
+      "sha256": "5dd3e6e3384b0f251a06f1b0dadc304b4b3c4595336a668966c69a9c6e249bad"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/戏曲人物挂屏.asset.meta",
+      "sha256": "e9044d26e52281014d65f25c59b90d3a72d17023bac0b136c579c9bd3ef36c31"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/戏衣架.asset",
+      "sha256": "69f23661e781a4db5a924ee4e02da92c39c4391d459de8b6ff7b842fdea3daca"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/戏衣架.asset.meta",
+      "sha256": "38b5ca9e46fe8f45755d71cbcdb97ec372b5edca77fb3bc6fa170bbbb67c20b1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷吊灯.asset",
+      "sha256": "9c1758e1e6dda9c8f88a73637132d6530f0065caaa43c8507d4d87ada9588d84"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷吊灯.asset.meta",
+      "sha256": "26ce378ec1ad40f4583700cf37a37bfedb81d2d0d341b98f50736f42e4b2feb9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌01.asset",
+      "sha256": "ba5bfd3eaeec6ab72c863a5540e5572fe7a9b0bd34084195a25861572df53ae3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌01.asset.meta",
+      "sha256": "570b9354c8cd71b1628dae23c76cd05be4aaeb5641fc895bc5e67e4a4800292a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌02.asset",
+      "sha256": "9326dc67869da30f27b5314709898581f92e411c64b8aa563d428c1eccd80fec"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌02.asset.meta",
+      "sha256": "8df040fb4ca0a398ad5b4229dc76bebe87f689a910fffe7ca69b8787653835c4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌03.asset",
+      "sha256": "b2f9c65a7d8748aa7d42b6778bbd5d384de1f4f9947c4bc3db69ac88aab891e6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌03.asset.meta",
+      "sha256": "10ea2985066ce09e8b7cc6528a52026eb4e631e5322eb5156dc83fb80f3aef41"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌04.asset",
+      "sha256": "09b838446cfb9d6e4894e19584e69165add7494ffa264888bf0d068035642982"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌04.asset.meta",
+      "sha256": "15e098abd1c1911476c50b26c5a1a667a2370df84bff9c49412a0561d56c7c66"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌05.asset",
+      "sha256": "6ade3ca99f5603b6d9692163827a190e5265d3885047578a4d85c8ff54425fab"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌05.asset.meta",
+      "sha256": "1ee1106615a97a0d1d1afa85edf243fb551a88160956b83c6887d3c88424abdc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌06.asset",
+      "sha256": "a8754ec8256a748661a0fd1bb5bd89958ff1af283faf417d863bd838b8e267c0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/搪瓷牌06.asset.meta",
+      "sha256": "008f91e3877d81e260d416a185ad08e31485a7bddbc185d0fb929a8774966f2a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/旧橡木地板.mat",
+      "sha256": "6bb6dd0d796713996a50d28ffdb01d55e388831f32cf321c416ec11cb25ebe47"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/旧橡木地板.mat.meta",
+      "sha256": "3642eee9fb536f1afbcf661cb3c6491ccca29d998fb070f63c0b5e643580b373"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/旧灰泥.mat",
+      "sha256": "323f391da0f90a83bd71077756ac6f7e4454d8d94740e624c87b85236356ee6d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/旧灰泥.mat.meta",
+      "sha256": "7957d4b9e7ec3594b9e6e10bed38aac10d1c626b06a50b7f8c5eeaf11121c03a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/暖白炽灯.mat",
+      "sha256": "0cbcf3665bddae1541e2a497cd1202bc1801f554886c5616a1247f505fcf574e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/暖白炽灯.mat.meta",
+      "sha256": "cd5a39eda7c6544469a938f08c48d91014099a84bfe62fcd025d3541a2df7951"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/月白水袖.asset",
+      "sha256": "28ab25614e4dde8dc1d5fd6a79a87cedfc26a93cbe95543f9a2b1506e0caf443"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/月白水袖.asset.meta",
+      "sha256": "0545ac7db4db2a70bdabe207ae4f9d841cb1c125efa3d95f713fe670592b5756"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/月白水袖·挂钩.asset",
+      "sha256": "ef48b47a680d408398e442ad42072163c1ac062e0fdd298926338088188282ac"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/月白水袖·挂钩.asset.meta",
+      "sha256": "497758a5f4b62f7d24090aac8721f7f626903b95f2133e08f49c4df917e7d70d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/木地板与天花.asset",
+      "sha256": "00a9241ce63c71f851bc0cdb9874b3199dc1e175eae3065451029d6e86de6e0f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/木地板与天花.asset.meta",
+      "sha256": "0c40a9042ff8cf2f8ea3ba650f66e5749b97d03210c82b0accf9e02db1d6a804"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/松石绿护墙.mat",
+      "sha256": "19f3bc54fe0ccd81866405326306f8d9abb06363c07ae912cfaccf3601fc224b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/松石绿护墙.mat.meta",
+      "sha256": "3490a70e55e9d6a91db6eec7f9c73e9cffd47f46af77ad99a9dd8e2fffaadb25"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/板缝.mat",
+      "sha256": "f0a845382d23c263830043dc5f5499a7861ee83b85c42e9dedabd07609f50cad"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/板缝.mat.meta",
+      "sha256": "2ca15265813b987deb659cdb06e2e3b2cda90aaf4f35f5f185288e1abd670411"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/梳妆台.mat",
+      "sha256": "f49edcab7713d9912d4a7b75f8fb87eb2b1ae233cf97ffc0ad8bd1cd044b08c3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/梳妆台.mat.meta",
+      "sha256": "47a895fca295cb7f0d296cff8ad7ae4571a01820b379d085767eec3b5559316b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/椭圆镜面.asset",
+      "sha256": "5ecd97552ca5713a3aca1c2af303712e664bd2fe33f859baf328053d113ba5d0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/椭圆镜面.asset.meta",
+      "sha256": "288ac7e5c9f11f346849a88d5fe79b7294748592a45d19b446e696dd95888b16"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/石青长衫.asset",
+      "sha256": "9885be64b572937eab57252fa83ce086241312386bc693003df1c71666e1bc5f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/石青长衫.asset.meta",
+      "sha256": "40f65e57eed36952115be6c69a529731091c30363b6669ca7c89ddde1b8d0272"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/石青长衫·挂钩.asset",
+      "sha256": "d63a2d2a2afb5b57375012f7ae3447c89f58f0bb1900e4b9cb9ea9ebe064c150"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/石青长衫·挂钩.asset.meta",
+      "sha256": "3b4dfa98129c739cf7d88143ef2da4a203c45d364d3163b4f9e6bd81065189b9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/绛红戏衣.asset",
+      "sha256": "24c1950ea7b08874d1431a3152aeab31b7902a842eae9cdff1f3a21e91702d38"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/绛红戏衣.asset.meta",
+      "sha256": "6b80903c42acac8b3b530c6de130fc79c7b8b77674cdcf0e791ab50013a54365"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/绛红戏衣·挂钩.asset",
+      "sha256": "5ed354f550d1ceb5244b18916896636b2abe20d3540219fc3d67bc53ce3afc4c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/绛红戏衣·挂钩.asset.meta",
+      "sha256": "5b8f7947ab2edf5aa143413e77b317029e8503e42127f86068cee10c8b9bc923"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/良友一九三〇·剧照丙.mat",
+      "sha256": "8737d36e70e5a5a7deea369a5ecdc93f68a425f3dd8cec42dd5edc4406714b85"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/良友一九三〇·剧照丙.mat.meta",
+      "sha256": "5b947588ba10f0970bc020d620d2d6dc02c82fa4e5eb63c9e1f42f918177e797"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/良友一九三〇·剧照乙.mat",
+      "sha256": "2677793d4e950e338bf64eb2197edfeb50997ead7331896056ae7209331a0c46"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/良友一九三〇·剧照乙.mat.meta",
+      "sha256": "e9945091abf3214bdd98cd0dd61ec9cdb55212162c171abe1227703a80510ed7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/良友一九三〇·剧照甲.mat",
+      "sha256": "7cd5facece72450d250f31365e2158402b75ea6af5a2ff3a907a89fd7cf765b2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/良友一九三〇·剧照甲.mat.meta",
+      "sha256": "da7c2294a2cc916a4e30599f6aea4721250cd609cb7e37ad49e0c3906a53fe48"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/花格木门·铜把手.asset",
+      "sha256": "b2c0152d14f50f395f35a693608296a60f0ea0d8d96e85485fc9ca591525c557"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/花格木门·铜把手.asset.meta",
+      "sha256": "556522278e520c80c861531d59322f2f96543e29907b4f08bc9543c29261e917"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/落影渐变.asset",
+      "sha256": "674403686667fe629745fdfa64edf309a04d5402968e92bb4c75b3328a3412cd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/落影渐变.asset.meta",
+      "sha256": "958839991f1a8de8f6b6c4e0e113b7136481c79da4bb5c3c8f2ccd72553a8973"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/西墙·护墙.asset",
+      "sha256": "2c9a6120ca3a81f4c123b7e4d4d602d65296998ce5c366ec808203a68ae36b52"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/西墙·护墙.asset.meta",
+      "sha256": "8a6ad8d659f1afde4ca40e4ad4f57cba00b3bd721a5851462d92ffbdea99b036"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/西壁·镜间线脚与剧照.asset",
+      "sha256": "67b18f8ddfb1177c8f0de0504cf08e8625a014a1a0ae37caf1a6857ef7f39c5c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/西壁·镜间线脚与剧照.asset.meta",
+      "sha256": "900471bb85cc236ef8f4d62c2ba2a159df40622536c122b5a13c272695dab8f1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/象牙色顶板.mat",
+      "sha256": "6980545d9fde071aa783780a28cf97d0c03e60f1ca4b70b2e28370708edcfdda"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/象牙色顶板.mat.meta",
+      "sha256": "8b7e1e8da31ef9c51d315be5a610d37256a76012fab840098a5b312dc3265af4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/铜头帘杆.asset",
+      "sha256": "2648d8d3c6dc1752ecb785865308a5a2cc646380e7b8830cf8060795b5d5e174"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/铜头帘杆.asset.meta",
+      "sha256": "8548bea354cc03566b9d74516683cc0b089e712bd218ddcc317fbf8753d2167d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/铜边挂钟.asset",
+      "sha256": "a667ed273ba769afc619700e6e11342777f9e4198d3fa78e266eafcf08bd3083"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/铜边挂钟.asset.meta",
+      "sha256": "684df84c233d88335a62994e2b8154ad6ed5b2c6684dd91c455d6f4af35f2424"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜01.mat",
+      "sha256": "d69e780050585f1c2da29f734226a5d2c046b7c06d27df3a4ee193e0653613b8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜01.mat.meta",
+      "sha256": "b74967cc74baebd15b906d58cfa4d48fe7b301f41ddbc2e75e4e0d23094ca0a8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜01·倒影.asset",
+      "sha256": "29acc98d230771ba69daf6379b4a6dd230178dd3ac49990d089d2aca3822fba9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜01·倒影.asset.meta",
+      "sha256": "ea01f0d210ac6c50d831c50d2d7a45869f49787e1effd600815eb1dcd2d80f60"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜02.mat",
+      "sha256": "cc0aec3b858c422f3d520ee39f231ecc2f0748b75f2e23bc8d433e0a08f1bcdc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜02.mat.meta",
+      "sha256": "af7310d9bab02f73d9791977dc00f5172dc458a07bb5a321bd159c451c5c256d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜02·倒影.asset",
+      "sha256": "d374aa8c820688713c42ea001efa973af20f11c49dfe31961c65211e320e4fa5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜02·倒影.asset.meta",
+      "sha256": "4d51d8296a5cc788c9e721d36ca1c69c6f264904ba5d114aa4e3485fbc770e26"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜03.mat",
+      "sha256": "719496edcb23cfcbd54ff791d31a980fbec4883316fb74064ed888b2238c13f6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜03.mat.meta",
+      "sha256": "96a1535ee426528004b360d1dd9ecfdfceded2236897df7f2116e259969e0eda"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜03·倒影.asset",
+      "sha256": "e6e58b90796aeecc9931d5157a37635f7de6807f2be2ace5154efba063073834"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜03·倒影.asset.meta",
+      "sha256": "45423a0bb65d7cc8c76461f035ef4bca8ccaf7bfdc9091d04f94f34de04f0f04"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜04.mat",
+      "sha256": "bcb35205a48dde23921811e2c9df6d23ffd85770899642e1df02ab34d6b98e4f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜04.mat.meta",
+      "sha256": "5ed8928cab1f6624082f41f85956dd7d43182dd5d47b3912228671428f31b812"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜04·倒影.asset",
+      "sha256": "d846157c3210fbfee8b5fb08a9f986bd1de0a0a7d4915345a461d1fd4e4b8557"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/银镜04·倒影.asset.meta",
+      "sha256": "92e90eb67f39289eb4ed4d3b3bbdead58bf893117e9c02911a14ed16e4ed17c9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/门框·门匾与场务告示.asset",
+      "sha256": "57b5d65b734aa3e5ed80b3e8cfda09eaf655084fc257d03f09501ce112d01b29"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/门框·门匾与场务告示.asset.meta",
+      "sha256": "c63c09b46dec09a1ef017268278c3c4663132b6de9b932129a153491b1d57db2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/青衣.asset",
+      "sha256": "502fc753e8816cd6dd7fbf713466e40c9200f6a615fd7ae5f075dc2558d02ea4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/青衣.asset.meta",
+      "sha256": "29fde1786ef4b367c3e36f9f55cdfb1102e9551ce51f70641cc034f6979272fd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/青衣·挂钩.asset",
+      "sha256": "9f54c9f56ea6010d832e26a412d103d3dd4d9e79e6bcd639fb8e2c0b18c41212"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Backstage1992/青衣·挂钩.asset.meta",
+      "sha256": "9e19ed36c576eabfdc9da4fb2c7f04a5163a0f33415d882854f7c33007b95214"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰.meta",
+      "sha256": "f6369dad0bd0fe9dc3aea92e1bfeee3d56517f221ae1b35a6b693c5d94dae981"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具.meta",
+      "sha256": "730def38b2a4cd339db05fce0402ee2237c3cf23172c39479e8b8ff9b130cf35"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/剧照来源.txt",
+      "sha256": "8ef20d0fa04d35015d6e3a2b3dc915309fc9543194bf2aa85eac59a165786a43"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/剧照来源.txt.meta",
+      "sha256": "c818be9c8a4fa6a3889ca145215fadc056f0b556ecbbd511a76b028d89023a01"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case.mat",
+      "sha256": "fa891b77487769fa92cf6570aa509a5819b93b29d997c83ce5589d25727d48f2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case.mat.meta",
+      "sha256": "4c6445401c4c6384a8ccd650f898348cfca2505cd6741e2c2897f8f13ac44fbe"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp.mat",
+      "sha256": "d2c367b5547c8b1a9b6c06ed8938db7d860d6510f669d404e2e88b04c7f80b2f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp.mat.meta",
+      "sha256": "de001e19a31f6dd1d0fa811187c85a17225c5ebafaa22f63fdc70b6e8d55dbc2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_bulb.mat",
+      "sha256": "ba4ac48a17b15f15e383b115b9411b44d9bc2345a6bc3099f241adbe236f1a7c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_bulb.mat.meta",
+      "sha256": "f993471808846e135e37bae52087794aa84a60d1516bfc9e1d519f81b264b2c5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone.mat",
+      "sha256": "854bc1ed4dce789fcc927446957692b9c38a372e0718649a13250ed4c94fe432"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone.mat.meta",
+      "sha256": "d135500c89c54e090c309100c013976a3f62fe4f86004171bd317ebc0f03a7de"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/东壁·镜间线脚与剧照.asset",
+      "sha256": "cafbe04761e2973f73b7f1a8cbda792b6a389388587a0f2b5c652dd710c343a8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/东壁·镜间线脚与剧照.asset.meta",
+      "sha256": "6b2173e16cba2445c34bd8e6c637fa3d95272b4a0494fa598c1409409f99f3c8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/乌毫.mat",
+      "sha256": "04517ac6e7c9ca18e3898b2d7fb63fc8d798cabf56932063396b966a4a77765d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/乌毫.mat.meta",
+      "sha256": "8352e963c6288af286fd14210fa9bd5737f1922fba52c6965066f6fbea96f1c5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/右·镜灯.asset",
+      "sha256": "4c873b81aa1fde2ce4bf4f2b1eca2ca39a217d91b698a53993cf094ef03f68ab"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/右·镜灯.asset.meta",
+      "sha256": "4ba3b754ed8b75294836fca4792f72efdb344d8ab889c179082c6740aae9a71e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/号码牌.asset",
+      "sha256": "56004ba00ba909add0baa77ef5a069eeef2882bb62dbb2cae166cde6c35d24fe"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/号码牌.asset.meta",
+      "sha256": "c229605efaaba881b8dafa550c91accb922377ea26cf366b6a6086c116c51a4f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/墨绿瓷.mat",
+      "sha256": "742e8411174cf6ee78e995a8c6b112d49d9838f5e5d5d90727deb51fd8f39bb9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/墨绿瓷.mat.meta",
+      "sha256": "b18b63a17576cd4eb20e0be5046b2f8d5be9524bc1a5222a2f50cd126da0c698"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/大红绸.mat",
+      "sha256": "5f8a37f25c5667e0ec9f8db5b37a1b98d9a82b02d73ef74d6596f7cc4e2655fd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/大红绸.mat.meta",
+      "sha256": "7d0658d432d8d2a9148c7df50a337cf3c9b31a153c2c76c178bf037503319132"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/左·镜灯.asset",
+      "sha256": "a6e8856259acba727e46fb0639dc2c7b8a2c0f5afb487b1d377c938682ac2236"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/左·镜灯.asset.meta",
+      "sha256": "d45518410ec290427d9871ada357bb2c0ec88158a1f4089a9ded858eee354e53"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/拨盘与孔圈.asset",
+      "sha256": "36b3935fa770219f7e6d38a0ba2eac24cd25dee79a53bae56a832d91c5b51007"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/拨盘与孔圈.asset.meta",
+      "sha256": "d3f845a93d1ef35eff1c9cc2f711ddafa8dbbf42293b4b842f61492520d7cacf"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/拨盘止指.asset",
+      "sha256": "402a7178d06e9b368df310cf54939e9badd5c39a6930230f0c9b7fbe0d2c8fc6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/拨盘止指.asset.meta",
+      "sha256": "253d1f5f40ee49b02fa405f51c023a65a7615a393a1bc58664bc5c638972a95c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/拨盘铜圈.mat",
+      "sha256": "9b37729a4a45dd88569d702b18abe0751b52f42bafc63fae3a07c86b7e2e08b4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/拨盘铜圈.mat.meta",
+      "sha256": "475554b83aed143eecb9d90088aec1cd497821405b856767a5d088c957843a90"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘.meta",
+      "sha256": "ef1335ab6914d8e9a11f5339e0f3cf8a5a14abeac39848d5e9d7824261f8625a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/搪瓷号码.mat",
+      "sha256": "a32a6d82fa7fb04121dcdf805c64a6d89f40f4c10dbd257e97025101ed6e1170"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/搪瓷号码.mat.meta",
+      "sha256": "5af0b8814ad2f878893840f59c0dd7d29606dae527f9088190067f7d184600d6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/旧铜箍.mat",
+      "sha256": "5bc6f3d12098438acfd70af5d07b37adbde8ff021b1c07ea59db4dba3bf73bef"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/旧铜箍.mat.meta",
+      "sha256": "50481f8726c220d626e25d6729042f1e69ef9655cf15c4f5d717b0c0d0a77966"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/桃红.mat",
+      "sha256": "0251454995e12c7101c0d779b1e42c07d389ead602b55addce556922ee3fdd30"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/桃红.mat.meta",
+      "sha256": "8589bf8596adfb70628e21e840e990aa71c470d9f0f09a76d60011403148e3f4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/狼毫.mat",
+      "sha256": "6e205a0d643f98a38ec9c0f385b564f17ad2ac05efb86bf2ec637d914044a0b1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/狼毫.mat.meta",
+      "sha256": "132893c5aa05a96f3cafbfc35de5cd05a65a341dd5eb1483e71558cbeefcb7c8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/珠光.mat",
+      "sha256": "00a1630ac26c616f903f391c9dc3631340b2c5394cf414722c65df97198f5520"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/珠光.mat.meta",
+      "sha256": "e9cf074e001c9a1ca0f99585c697c9a6b4453cc791227389d3589e0375081d44"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绗缝坐垫.mat",
+      "sha256": "513718e3797d592f436b2f1d306773b4f1ee3050590443f7f16399af19f48a45"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绗缝坐垫.mat.meta",
+      "sha256": "9e0cdcdbc595e9a8c0ca4c02e85179d9f570ef5732f3fa5a3d05cbc427d90ec2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绛紫.mat",
+      "sha256": "cc54cfc589e6619b2fb77f12ad09537c188ac799ddd5e9eb97383852e15780f5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绛紫.mat.meta",
+      "sha256": "aee43e57ce1a76028a89201c4e34495edacb13b0fe749c25c14608c8ce7763cd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绣花鞋.asset",
+      "sha256": "bfa829c09fa3497222bb39844aea4d03f9c364f3b79ad484bd8d1b5459cbe03c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绣花鞋.asset.meta",
+      "sha256": "d3fbad4b01e865e3a5ac5afd5458ef4d83353cb427b42ebb505055c8b7c3b2fb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绣金.mat",
+      "sha256": "ee1f5fc9e561b843bbc96f6ab9465664de75630b83501ca8db7ccabecde11cfc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/绣金.mat.meta",
+      "sha256": "1a3815ba1364de0058d72eea3abc1783a9827afdca95969c4c899e21fdd6ba97"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/翡翠.mat",
+      "sha256": "d09289ae03e35d696c41e35e2a812070235f21cb20127bd0e02720bc6705c01b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/翡翠.mat.meta",
+      "sha256": "c6f3531b9f1b8343aa4c4805db9f9a0a29cf9c1514bf3f46af43c2dee02a6f80"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花梨戏妆笔·墨绿瓷筒.asset",
+      "sha256": "b239a00ecb19f099fc9cb304254f71742bc770348cb5632d3b37f3e3d89bfa0a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花梨戏妆笔·墨绿瓷筒.asset.meta",
+      "sha256": "4d39c8ea00c8dd9484edc09eebe2400b4dc6d4fa7535013fd3a0fefe0a572e38"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花梨笔杆.mat",
+      "sha256": "4a0590b407fda2515558ee76a35b9f65cd92329c05c2868808b6b1981fd40d51"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花梨笔杆.mat.meta",
+      "sha256": "f52c004a3694e47a5ef77132292800d622d9b0b48b7bce198ddeeb6a692c045e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花钿·胭脂瓷罐-1.asset",
+      "sha256": "6c96a47aaa5313823fad11245f2646d69264e320157b02cbbc69c81e4935154b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花钿·胭脂瓷罐-1.asset.meta",
+      "sha256": "0142603709b1b5fa2e4e674ec1d075371b6ef9701c4bcfbcfaed39c42f699400"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花钿·胭脂瓷罐1.asset",
+      "sha256": "b9dfe597a5ab14c4b8c4f447560c807c6882c202e7e22d5296a2b0b2964ebe83"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/花钿·胭脂瓷罐1.asset.meta",
+      "sha256": "7402d3cffab1860205f50a01e6bfbde832e2e1266f952029c12984d8ece15ef1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/西壁·镜间线脚与剧照.asset",
+      "sha256": "2b389d3d29b2e4bc35fa729c7d92a54d441c9b57751adee2ee6b55ae6d6d5ce5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/西壁·镜间线脚与剧照.asset.meta",
+      "sha256": "e541c5fafddbf7cfe58cea72ba7594f0d00e70564d68c40169383663a9de172e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/道具来源.txt",
+      "sha256": "20c19925359e488cf93d517d570d8d40e675a4c1c12aef228a68e1fa84837c03"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/道具来源.txt.meta",
+      "sha256": "b35f728f68190dcfd8e80dae7038aaf816fe91f6d7bafe79d4af323a45719478"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/金线包边凳垫.asset",
+      "sha256": "3ad6c3c66217d06636e0f6f1f82c5a48160d1771cf36b56fbdd1d95e6fb4613e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/金线包边凳垫.asset.meta",
+      "sha256": "4ae30f642ad90458810e6857d2949f78ce5785b0aaeb3e82ec8e39f9bd383276"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/右侧绒帘·细褶.asset",
+      "sha256": "36aafe412e186061c95a974664d713c128378ba524be6a1bbb4243f48949341a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/右侧绒帘·细褶.asset.meta",
+      "sha256": "6158b69f998299cb338112fca0ee67ea41565f3103c4ca253195a266338bf6ab"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/圆角黄铜排灯.asset",
+      "sha256": "a6adaf8374f9af40f1e2ae78fa37e5bd20a171990ec75b517b509a01f49271a3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/圆角黄铜排灯.asset.meta",
+      "sha256": "86f2d568db1a25d33a38f24c057529cfbe4720434fd2f06a5bece1c483c09522"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/左侧绒帘·细褶.asset",
+      "sha256": "c90e37bca8461290b28c48e945355cebed812603684da9c8e166935f47e4e1f1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/左侧绒帘·细褶.asset.meta",
+      "sha256": "3eb9fdd224ddba64ce9bcf66bd9137716e5dc63aea503563f4d87ce438401967"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·做旧铜.mat",
+      "sha256": "2fea7af8567137ab848e2b4e2b6b0e28fdf731242c74c8559fa32f83f8239a16"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·做旧铜.mat.meta",
+      "sha256": "386a0b405488e9861069a35d9123e83d4bf6aa27e8795ae9fe6f77333c32d930"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·暖色乳白玻璃.mat",
+      "sha256": "82e525bf0cd475174edfe2a343cb941e69f432a275a223fa179cbadb294bb6fa"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·暖色乳白玻璃.mat.meta",
+      "sha256": "21cf0ca87b513f16ca8bf127b81648559e9b8a5be553bef03ce4923909364515"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·暖黄铜.mat",
+      "sha256": "12e1a8d1ef782a03c692b08c890ed2c94d54ba62dc386d0615398e5b9070e199"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·暖黄铜.mat.meta",
+      "sha256": "e7300d1283a56f844fca01629ebb60416a549c99c729094e3b91bacd1b3a5acb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·花梨木座.mat",
+      "sha256": "e991ace8ba3ed9164e7a7ca1c93f38468ce6c557041aa053d5fd65f743500915"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·花梨木座.mat.meta",
+      "sha256": "e4c82a7ed8adbad524c04c21ef17d94005e03db60c772605dbb11057d5cae11c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·黑珐琅.mat",
+      "sha256": "047088f9b8ab8a4640018ce7549c9940356d3a6ed79873158b52895f67c9dc59"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/排灯·黑珐琅.mat.meta",
+      "sha256": "88f4dfd9cf775efded416d4874fcf7b95602a8c8285d47cdad9b0e9cb796902b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绛红滚边.mat",
+      "sha256": "a0f0f807d6b4719cec3c97f474e469714f857b1464ee85980bb34b11cd0d215f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绛红滚边.mat.meta",
+      "sha256": "412a03e9a48f248070c42a59a881d48646124c8bcc391dcf71c307128781d3f5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绛红绒面.mat",
+      "sha256": "b7129bde645e3c3c82bc18fb1637abbb23ed6916e532b98b15485c0731916005"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绛红绒面.mat.meta",
+      "sha256": "ecf404af333c23bc58e03804968bc8d948c034501172b1c5e4eae89fcfe7caa2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绛红辫绳.mat",
+      "sha256": "35b7da87b11515d4535ab2608affdba964f289f5dad2b4f47699827c474b7146"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绛红辫绳.mat.meta",
+      "sha256": "e01c9c64b70c94b38d8362710471655005e50bdc2308539cb395b758665276dc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绣线·古铜.mat",
+      "sha256": "2c0fff1e71b8823ca3bf0f61eb05ab98d6904d4322b91fd3b75d3be9c725eb90"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绣线·古铜.mat.meta",
+      "sha256": "dfb83e618de5e07d42a4987a6a69bd5990ab6c7727ab534c0f607eeb4dc8d616"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绣线·暗金.mat",
+      "sha256": "fddd7474ea1d5be288bf7a93bacd939fd3588049c30216c33d3e312f5e56ecd3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/绣线·暗金.mat.meta",
+      "sha256": "2fcfb5477db8ece2e0eabb5f2fcbcecf3ceeb1747c41f133985abdb17f82e8a5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/雕花凳·温润红木.mat",
+      "sha256": "34b6479741d4fa9067a14486245d46f94d1ff01fec5942a7cbe69f16a4a8d794"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/排灯与绒帘/雕花凳·温润红木.mat.meta",
+      "sha256": "b2b8f72c4c694d4146908b752ead5ffca6300b3dfdb046b762db3be7a82b00ae"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/东墙拆板碎屑.asset",
+      "sha256": "fee4c562158d987dbd97b45f5c5f27e7aec0e4cbf1cac3c197151c579735eefa"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/东墙拆板碎屑.asset.meta",
+      "sha256": "eafca25295c272c3112c875de7e3c428da68c77f5756c8d7a59a22a1a05265ab"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/东壁拆字.asset",
+      "sha256": "59359ea80dd649312bfb9e61fdb543f3e652a99fb6e6b96bbf8d4d116ef4e7ae"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/东壁拆字.asset.meta",
+      "sha256": "504379c98ba4ef6f66ea0d8bff4c23e0cae29a9ec64064fb785441e940ec9b37"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/东壁裸露板条.asset",
+      "sha256": "869fe5f9582e115727337b3a768e2ed799e29444b3e25b5211cc4940f110a2df"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/东壁裸露板条.asset.meta",
+      "sha256": "4e7f84e517a7e57d1f4afbbf0396d5330527d9a884ccd7e4c802b87f80be689d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/候场桌上待运清单.asset",
+      "sha256": "36c72054d52926038e68d68801d8e7431868bb391ba54d402198adeb640a6cbf"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/候场桌上待运清单.asset.meta",
+      "sha256": "0f155275f6f34373c2e6243d132309fc9b73868c5fa6d34ca3d8fef15e1b8440"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/半掀的防尘布.asset",
+      "sha256": "dc289c8ca51bd1bf749b4e0a9aba20a6de0853f5c8978153af62e2ebbea980de"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/半掀的防尘布.asset.meta",
+      "sha256": "2e990eafd0444b73d88ec30a070ae07de38389547ea80d2f2ab35b2dead3fa19"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/半片破绒帘.asset",
+      "sha256": "d830a01997f15349d60fb7a1b59946901d94c2b549423b6547b9ad30d4d78c7d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/半片破绒帘.asset.meta",
+      "sha256": "f318864e332aa20d250be729334dc82a0028c6680211165340ebdba9bd2c3ea4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/右墙·妆位02·剩余镜片.asset",
+      "sha256": "fdb735f9e12ca50e4c5659cf97a474e2716dae6be9cf5c285a773bcb98c85d90"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/右墙·妆位02·剩余镜片.asset.meta",
+      "sha256": "e4325e5706f92a406aeeea7c1e7f9acf8c8790af23b033358398d4de3968b30d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/右墙·妆位04·剩余镜片.asset",
+      "sha256": "67607e0ff1b5706b397157aca0594a228fe8a15f20101e71506be792cf1849ca"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/右墙·妆位04·剩余镜片.asset.meta",
+      "sha256": "d413699961ef8f7427fc30000898d353623c44e8a7769e22ac9c03c2edb47a5d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/后台化妆间·待拆.prefab",
+      "sha256": "f82757097e7379306e14667071d0b4b49a958bc1e014f3c27f3a39f7c75d0adf"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/后台化妆间·待拆.prefab.meta",
+      "sha256": "736375d503a9bb42bd3a197786767ec89781edb29e147fb054d0f84572d90ad2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/后墙帷幕落灰.asset",
+      "sha256": "963e5f720f271de3abba717b441035abfdc8dfdc6ff519a1f89736cc0b3f48c6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/后墙帷幕落灰.asset.meta",
+      "sha256": "06125419d65985df10919ac1c9ed5011332409013d81e2e29107c638c0d26189"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/后墙开裂.asset",
+      "sha256": "db27a80cfd325dbc340217ca8ca5f26de7afe674fefcbcfa7218cab0408143e3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/后墙开裂.asset.meta",
+      "sha256": "dca755459465b93e508b58aaabbde9985597db0b2397e465ab761fbc444cf1bd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/左墙·妆位01·剩余镜片.asset",
+      "sha256": "a6290e4a3503cc6e2d9445d19a1fea4092c1d179f90901ee33fa201f4489ba2e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/左墙·妆位01·剩余镜片.asset.meta",
+      "sha256": "89ae79d1dbf82e00c690ebf121c3b690cc20ad115842a50f5f8984247f0c77b9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/左墙·妆位05·剩余镜片.asset",
+      "sha256": "4e71b51efe349ff0699e280e670b1428de69e6c69eb5d92f3a408b15baab7cc8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/左墙·妆位05·剩余镜片.asset.meta",
+      "sha256": "090cb21c0a00622b94fee3748b31a2dd706391919e4849911447667c483c5d71"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/待运的拆件木箱.asset",
+      "sha256": "354c25240d8afb9c2ba12513c03535617da170eaf1c45700cf803dab99d322de"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/待运的拆件木箱.asset.meta",
+      "sha256": "a7e62d9df3c54907008056ae5a9fd9ca410215e00f2073b45b5b163dbb63e087"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/拆下一盏的吊灯.asset",
+      "sha256": "ce8a774ec2f02ebb61fed5b68d6baa9a4e4bd428b7a02d909faa4f86536208a0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/拆下一盏的吊灯.asset.meta",
+      "sha256": "59c0b3ccef03db510016c0f61b594eef9cb48602b2654a43f6084491171cbf93"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/拆下待运的护墙板.asset",
+      "sha256": "cee5690b68369a7dc2936942be31cd213808d369df9a3a474d7bdca9abf9da4d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/拆下待运的护墙板.asset.meta",
+      "sha256": "0a6d5bf73fa3211af0746bfe12d43736e9ddbc267c6f7ad9629860af878acfb2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/拆开后的黑底.mat",
+      "sha256": "f7774690dedc54fc59e7597dcbc0d8123e81c068ec22d69a5cf471e025cde75c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/拆开后的黑底.mat.meta",
+      "sha256": "b889496127765b6f48fde8a867bb4fda8e73a9b9bf44638a07d30121a07ec6b2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/断开的顶棚与旧电线.asset",
+      "sha256": "05254d316007bde43ddae05be5fd13f11bd05a6d58e5bfdd2f4ba03f69669a8c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/断开的顶棚与旧电线.asset.meta",
+      "sha256": "0703b21944970289110f2a6d687f7016fc46329d8ad639e5a1f4bd769289e3da"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·antique_standing_mirror_Mat_8861fd8.mat",
+      "sha256": "c9981997a5bc0d3440862678f46585602434b8424806347d07d88ccbcea41d1a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·antique_standing_mirror_Mat_8861fd8.mat.meta",
+      "sha256": "c942fa5993a92db334f17cbdbff94a7a27116466dbb7bd514fb780f4d7a2f147"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·Book_albedo_6d3c236.mat",
+      "sha256": "3ce0a81a77e9fcaa10024a4539ef949306ab7371948055e8772ae47d75f9de8a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·Book_albedo_6d3c236.mat.meta",
+      "sha256": "37e6d128524426ec97cdac3397c0c96ae10092b23d60d9a3616a88d6b3319a36"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·KZM_FINISH_OAK_DARK_4433899.mat",
+      "sha256": "6267446ca053a69ad5c8dadf8bc4dcbe206d52952dc1d96a2b2e3c51ebeb3599"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·KZM_FINISH_OAK_DARK_4433899.mat.meta",
+      "sha256": "7e77e82dfd9568f38d6675d8a8d610ef8dc4373fe50d9507c0c97bd4a8106f14"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·lamp_bulb_30e646c.mat",
+      "sha256": "86b32b062a4d6d45ca5f3e32364941b98fd55150557be2fe7d26d2287edd99b1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·lamp_bulb_30e646c.mat.meta",
+      "sha256": "4b6ffd98febdb37a3ead8e5898b20190da81db77e7d94076602155d8abfce3ca"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·lamp_e515120.mat",
+      "sha256": "e86bf10f4ce1ae3d512ccefd644969f83827e065fd3ae12ec327195c949a7bfd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·lamp_e515120.mat.meta",
+      "sha256": "2788acec59d4420aa7178494cc8f71e026685f7e4b7eec6e0b57565a2ab8cb6c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·MirrorSilver_f7205a0.mat",
+      "sha256": "e8cad0e4d21f358a8143b3bcae1610e39dc182a1175ace1e4ea92c151230aae2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·MirrorSilver_f7205a0.mat.meta",
+      "sha256": "0df4425a7fd8edb47ace31ec58a2b06068b4d55363e76d78779fcfca7cd32e38"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·phone_e26ff01.mat",
+      "sha256": "7ac1156f74038c0e9c59c9a80ba43785bc64bd648878f9ac63c24c20c2f80ea0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·phone_e26ff01.mat.meta",
+      "sha256": "3a2ee096514d6b88504c71d10dfc913bc464d0edb25aed4609b717a2c75f31a4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·tripo_material_d63e7162-3c93-4e36-bc1c-511bc54bbdb5_2bb9ba1.mat",
+      "sha256": "757f3813cbf8ae75147c27b592dbdf1afdf0757fb1b16da9bf75ce1e7fc3b984"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·tripo_material_d63e7162-3c93-4e36-bc1c-511bc54bbdb5_2bb9ba1.mat.meta",
+      "sha256": "8579db5d8d80d5448e970e79b16aa9516514dc92dab1913bc2efcdb6215f8b1a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·Urban_Office_Equipment_Envelope_Paper_Stacked_02_yghmaec_Mid_2K_BaseColor_bf2ad17.mat",
+      "sha256": "32ec42aa4c54820aeeaa45fb0981e90f5ec15a6fc026aede497ed9c4661425d8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·Urban_Office_Equipment_Envelope_Paper_Stacked_02_yghmaec_Mid_2K_BaseColor_bf2ad17.mat.meta",
+      "sha256": "90d5d3477381d204e163cdc6de7034e49c62222273dabd52b22f83373704b898"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·乌木·压边_2e5604d.mat",
+      "sha256": "89ed867fcc8d6b1ee8bb75492fddb47b1472d35cb1f4fe17192eade9d2cfb32b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·乌木·压边_2e5604d.mat.meta",
+      "sha256": "0cfba01d543eb93121e5b7e342bbafbebee340fcd6ba21052f056b656f8938bb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·乳白灯罩_59fde20.mat",
+      "sha256": "c8718b3259b6c325c227a5974147197cf282f80960551dbebc7922ac991d9572"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·乳白灯罩_59fde20.mat.meta",
+      "sha256": "4825a0e9202b6762888bd351e6d2127bc624fb2170535927e971b688b5657a53"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·候场须知_1418424.mat",
+      "sha256": "74b0d226052e9b41cf3504c04b60b7db96adbbfd1099616b3af56a7279c196d4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·候场须知_1418424.mat.meta",
+      "sha256": "89569d6602bab32f13c358d2ddc5892f8d8ec1f3f5b5a84089049ea5374d39b8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜1_0d1ad5d.mat",
+      "sha256": "f595cd70de185f2ae8880878a0899e6fad74f9a9d5ab9b7679bbee5e56bb4c70"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜1_0d1ad5d.mat.meta",
+      "sha256": "15bd22ab99fce8d6e1c63609bbc7e7b34795a014b4e174dc93ba6e4755060570"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜2（放置柜）_26b1a4f.mat",
+      "sha256": "faced1a0a48e5ca0b2113d4566cc84fbc0579a2bd00a85a7c230ba3fa0175f34"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜2（放置柜）_26b1a4f.mat.meta",
+      "sha256": "b7fdc4d2f0ed23c161de7e2a6ae732e4a2f59f655c1816a0d1a02346b976687f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜3_90cd7b8.mat",
+      "sha256": "01824b2b80be3f6c7374a9a74f847d7ed30353badf426cdf4941e0cafc58d1dc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜3_90cd7b8.mat.meta",
+      "sha256": "b4afa0167ed903af2c938c187a4c04b362ed089b1c19416d68acb480d5d675ba"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜5_da766d5.mat",
+      "sha256": "63c4e53277c580dc61e2c87a3907f0e4c216bd3106f3459d3e211b51b5611c90"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·储物柜5_da766d5.mat.meta",
+      "sha256": "0efb9604141a882605c56bd945662b8303be91120c696c996e397a2dd31b6d21"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·冰纹门玻璃_7f4d42d.mat",
+      "sha256": "c2a83b234f38498af4501493b61844bfb8aae8f9f9dd7747dfef77d60b949b51"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·冰纹门玻璃_7f4d42d.mat.meta",
+      "sha256": "08bdcf0e62d525060e6244fd72ee25215e6fd66671300451587381e98f7857ca"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·化妆间门匾_0c878c0.mat",
+      "sha256": "bd157730a4a583d27b194d452627aaeaeee5031e6ef7560a0bc45f22715313a8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·化妆间门匾_0c878c0.mat.meta",
+      "sha256": "4854be206207ad0444eae2a1925249647ebc602bc1aec8b49b578e2e3a30accf"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌01_961b3f6.mat",
+      "sha256": "aac7c70970b1a58d9808bb9dffe21c1e219946fcd2feef691cc264383a1d0f54"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌01_961b3f6.mat.meta",
+      "sha256": "8a6a335ddeba7b6a7c6c3e8665517824ea2fe5e41d742dc9350a21d5204f11cb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌02_cfac8e9.mat",
+      "sha256": "cf956fdb01b6ea3ad13709583e92e62d64cf4c783d44b68b26ad1ccbf68f9f93"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌02_cfac8e9.mat.meta",
+      "sha256": "fad71e7b39b47d85b07101770a24eecb8443cdbd61fbb097976dedf476cbd982"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌04_30340a1.mat",
+      "sha256": "8fce438ecb152c67a1800994e6ef5e65a66d7702f792f4668503aec003314b65"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌04_30340a1.mat.meta",
+      "sha256": "1529aea1cc8c16ef71e902139b5c66785a1be633644f9854bf49d2db54499d3c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌05_c6ea141.mat",
+      "sha256": "3157ae0ea1d2e89c9a660d0812ac1b6225b8333919f83fa482a16636a1a35a91"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·号牌05_c6ea141.mat.meta",
+      "sha256": "2b518909ec8618ae0dfdf87234398293ef596689953c0510c0228da8e1f2a393"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·大红绸_4fc243d.mat",
+      "sha256": "4bb5255fd765ff12c5e6a3a6176cc315a7c6872b5d589adc5c7d38397d39c5fe"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·大红绸_4fc243d.mat.meta",
+      "sha256": "bd131d62465b71a95d85f253e09c9d79f27f7bd7ea172ea4d865f1288382b2ab"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·天蟾舞台·抗金兵_c27b586.mat",
+      "sha256": "0a46e64a57534f4da5e71e1733afe2b00f04ce7aa1bb643b2519a802a1fc6b6d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·天蟾舞台·抗金兵_c27b586.mat.meta",
+      "sha256": "4ed28f819dbe47ca64a9c8cf57b30fe797b84583efa6c7e13b618186c4b32c60"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·密码箱_0e0024f.mat",
+      "sha256": "5e298b5d4d14ec4d741e58e6e70883d3ec3939c427dc6148d5aa0059df2e3426"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·密码箱_0e0024f.mat.meta",
+      "sha256": "485d81fa72a51bb87286518f645b72576a6eebdda280840d35f2eaeea7b8f15a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·左·银镜_39fc628.mat",
+      "sha256": "418b824af9ebbc2d8ccbccfc8c870df7bf8f35dd61ec0d0d4dafdd6c73881163"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·左·银镜_39fc628.mat.meta",
+      "sha256": "0a6facc54a53265b8e793e8ce87010a1be0ec834e5b224e311a0af238c02cf18"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·戏单·米纸_7cc9d1a.mat",
+      "sha256": "a757a6ab19d419b50ccb39c5057335c4579965b42d32c7cc77951452e887ba2f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·戏单·米纸_7cc9d1a.mat.meta",
+      "sha256": "5c1479b24c36122839ac2b8773b17147d4bf4c02aee26c9c438d2cd44e2b8808"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·做旧铜_5a08b34.mat",
+      "sha256": "12cf6a2e06a19cdf2fc9cf4c636f9bc557a709ecd1afe16b846d5a863bdcfe0f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·做旧铜_5a08b34.mat.meta",
+      "sha256": "f0f27ce6db542d23bf14828a7018f88a47772bd67c2ebef4f3133373a94c3a68"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·暖色乳白玻璃_18d4ec3.mat",
+      "sha256": "fbedc42e652b549791c462f068f6c9267be5294e4953068ce7878b818b39bf15"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·暖色乳白玻璃_18d4ec3.mat.meta",
+      "sha256": "f0add8f57dee9f9148bf855bef1d3486a42c8acccbb19d08b52a28abcfc74acd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·暖黄铜_ab9da29.mat",
+      "sha256": "135372716bd6b1e474a400f52f6e75a19257f39ddc495deccf1993701c9dca45"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·暖黄铜_ab9da29.mat.meta",
+      "sha256": "0ec8d06697dffa62ce21887c94409989a22aa722957b96d6c07cff6c053d62b1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·花梨木座_ea4474c.mat",
+      "sha256": "7382fb2e604616e93618a54bf19ca9d38b8b36800511191ad28205f2acc2908f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·花梨木座_ea4474c.mat.meta",
+      "sha256": "7458959129e81bc6034400f987ea075b2e3abc435652653875bc4c1c8d7c42c3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·黑珐琅_0d1ee3a.mat",
+      "sha256": "5ea135c12d84c548890a052743f7a076e32ebb4d2e1aee850ccbb8c34e728a7b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·排灯·黑珐琅_0d1ee3a.mat.meta",
+      "sha256": "879e8900800a97e5b31246840514b39a4a30260e2a3d32d8d3803de189f27da9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·旧橡木地板_7a07a3f.mat",
+      "sha256": "cb65e8818c16769d04b71a21b8bf9ca987cd569d5a9b1d447b15fd07740af623"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·旧橡木地板_7a07a3f.mat.meta",
+      "sha256": "1c99128b30be62e400866b339ba00fb36000e24ad81833e43c8a0f0b53424a05"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·旧灰泥_91ad389.mat",
+      "sha256": "b716a36f10994a79beff97c755108c5d65503321df3e29b68f85a88cb31de2b0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·旧灰泥_91ad389.mat.meta",
+      "sha256": "a6365a76db1a67caa85b1b06daee365fa4ec7f97ea14bea495d80f2ba4e6f6fd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·朱漆·抱柱_8d74fdc.mat",
+      "sha256": "e9cfbd3d7cc0c0554731411ce44c2fe8b70c2a02d5dc5a216d91038c42183303"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·朱漆·抱柱_8d74fdc.mat.meta",
+      "sha256": "0b87a760397ab5207c5027a05142c12ff72022905aebc87fb3109325efa3f6a9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·松月·双鹤_8c334e7.mat",
+      "sha256": "560dc744270aad88d2920e76d9e55eb9c62b1c07acea4335e998afc2c115ee51"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·松月·双鹤_8c334e7.mat.meta",
+      "sha256": "b77bad1ec12faeee5b2e0313fdc534184ef5eed543393cc927f0e8e1080fa5e3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·松石绿护墙_e86e261.mat",
+      "sha256": "68c4588a2eda536f4aa4dce22461ca04bd59bd94240a1b84ac8bf0da61cab5d3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·松石绿护墙_e86e261.mat.meta",
+      "sha256": "38966a0c4953762527e12ca1b3ba9ebf97d7c170250e1b39eb60e597160b8d3c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·板缝_fc9e7c0.mat",
+      "sha256": "016e159fdfb4f140a61acfea14721f123560188bd0643dcebb6d5708c43d85de"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·板缝_fc9e7c0.mat.meta",
+      "sha256": "6d409133e0b4328f8b883340c01963212fdcd1bc0301ea8659f8979f8a1c6b39"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·桃红_47b538d.mat",
+      "sha256": "19350a5f85b0e180f7484e32fdd2ae3a60d60079a680ca516a6b90bad4411352"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·桃红_47b538d.mat.meta",
+      "sha256": "3690803a4028116eb1b5d3ad69213ced47a5c5be098b5d1ae57a00d91bd02ffc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·梳妆台_c1a179d.mat",
+      "sha256": "c5ced3b601e0574d9f9e2c37b280497e9de5e364fdf7e696382d5707635e4514"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·梳妆台_c1a179d.mat.meta",
+      "sha256": "1d90cf9ae9e0bd3dca45b6e0bf132168e9b7aa24a878655dedc4fa21cf4c0c3f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·珠光_13efe62.mat",
+      "sha256": "917c2f9bbfd28c2b3be07598a8dfa166795903c7a90254b00ec2a8bbdaeef2db"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·珠光_13efe62.mat.meta",
+      "sha256": "81ceb078f3d0b52678d073d0cf5496a7445997aa9c39db150eb7197713f8c7bc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·米釉·茶瓷_be36c72.mat",
+      "sha256": "d71c92bc8ff9d3dec96fabc8c9b29804319e14f1421610fd308cd9e97f438fff"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·米釉·茶瓷_be36c72.mat.meta",
+      "sha256": "8cc3381372f98e4fbfb690c8f5f11e8585db9172622cee744892ff064b71c24e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绗缝坐垫_044ca63.mat",
+      "sha256": "2c285086aa25a27c719e10f837098800bd8716ad6c2ee8318f91a309fe8cb7b2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绗缝坐垫_044ca63.mat.meta",
+      "sha256": "47f12675a1ecf63e5625c2ea7bc3219e036f6796f3dccd184e06165584278d06"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛紫_25e74ef.mat",
+      "sha256": "7dc7c052a669372b97bf8d9bc6cb63e01dcf4f2c9d30b6ef9d07b55f9c1c72b8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛紫_25e74ef.mat.meta",
+      "sha256": "a06a52c9bd37afb5efc753c764be83b4856917379b8deb534f92942c08a040bb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛红滚边_18ca0e9.mat",
+      "sha256": "92f8a3a01b37073f599720b161ca37716aae4f80ce982ed5de0d33821868cf82"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛红滚边_18ca0e9.mat.meta",
+      "sha256": "403dfb40fa8d738ee91138c031a284a796b5021fe9ee7f1f762cebea8c78376a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛红绒面_1987473.mat",
+      "sha256": "73b3a26fac62aa956ed986393366a0bb10fe4e0fd842bd8236b29b21469be54b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛红绒面_1987473.mat.meta",
+      "sha256": "6a3304950ff55b8e0272f2aa65b9bcfc01e606287b2e670c4516e5305816df2a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛红辫绳_7dbca75.mat",
+      "sha256": "27c0319b249441fefd1846ba93301b8852327574bed590d5c3034f47ab1a3439"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绛红辫绳_7dbca75.mat.meta",
+      "sha256": "2ce73ccc3c4495af18a42c4f788632bfb4aca98181aa1c423c8e5ea44a5f4b61"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绣线·古铜_1ce0807.mat",
+      "sha256": "b3349622ef1cc7ad922b011d581712ae6c9aaf6a2b8dd70ac38121b78e6e8a5c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绣线·古铜_1ce0807.mat.meta",
+      "sha256": "00d480d0fd76e4744ff5167694168271028f55c366708b02f4f51885d3081a26"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绣线·暗金_ba04ae8.mat",
+      "sha256": "b59c39229cfbf48c076f827b66a69e7ef72e366588bfc17339fdcf728a0a26b0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绣线·暗金_ba04ae8.mat.meta",
+      "sha256": "71c3ee840bbc325a1a20caf8f672be2ef232b9a67db24c3402ccd72fbf6deb43"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绣金_3bc6d87.mat",
+      "sha256": "f0c54df02d5502055659fdf036fdbb330292a0b4999686d1cf51fe303e4bd40b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·绣金_3bc6d87.mat.meta",
+      "sha256": "627588f7e376b9b0e67e21b3cd3ed0974c7cab9d0ac4d027fcd8ee479d398ddd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·老榆·板壁_e2ec39b.mat",
+      "sha256": "73cf07671d9f6f1dc78ec54fa7fe1ac77632a641e140b04c62e473e90450a067"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·老榆·板壁_e2ec39b.mat.meta",
+      "sha256": "755648b481cbbdaa835c205850fbbdbd7de7633f9200ed581b855e8c2390efed"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·良友一九三〇·剧照丙_ba7c659.mat",
+      "sha256": "976539271bef210990f8c1dec41aee22e48e086689c6f9a385bb723081932f81"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·良友一九三〇·剧照丙_ba7c659.mat.meta",
+      "sha256": "36d1ddb096fb2861d31b25c1af774b41853de9538de8b9d40ba85f71680be04f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·良友一九三〇·剧照乙_c3dad79.mat",
+      "sha256": "f7f41cd6b3d9e74a62a3debc4485e2aeea17b3695fb0d21e6f5df024aafad3a7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·良友一九三〇·剧照乙_c3dad79.mat.meta",
+      "sha256": "b240633a50e40e0149346ea60916ff798eae12b9395fc7e2f601c30ec5b42b96"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·良友一九三〇·剧照甲_6ad52fb.mat",
+      "sha256": "3d6026756033041802f5895b0b8fc404c316dbe6014f9da9debd8545217733ce"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·良友一九三〇·剧照甲_6ad52fb.mat.meta",
+      "sha256": "625ca2341d4dba04be95e94b907de719a0afb0ce112b03dacaa61d3cc98e1933"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·行当·四屏_3bf79d0.mat",
+      "sha256": "1fe1cb4913d80f226d8069e253869c9f9f035fb2b060b4bc1ac728a4c5825fd1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·行当·四屏_3bf79d0.mat.meta",
+      "sha256": "fdb6c13c85c16db0e04859adeaaae49353a8386a2e0052d970cfde132b42aa07"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·象牙色顶板_ca2988a.mat",
+      "sha256": "74ec784d16acbe3627ee2e9eecf2ec97d094059d861af8ffa5b51db49aa3010c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·象牙色顶板_ca2988a.mat.meta",
+      "sha256": "eeb84a8ae75bfc52f177c36a35297730b3bb5fc4aadc020c7b39acbab6da7896"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·金铜·细线_0040dd0.mat",
+      "sha256": "72f386b605f2046e2d29f8c412bc903b13a20c85ce02262b33e1d10928e9de17"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·金铜·细线_0040dd0.mat.meta",
+      "sha256": "2fc4d216c85c56364210394f848e5901abb582d54c021888d18686be03979d6f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·铜包角_5edb80f.mat",
+      "sha256": "76b26e70a40bf50f435047c5c4eb2f542766f9ce665219c8f346d5c4027d9589"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·铜包角_5edb80f.mat.meta",
+      "sha256": "f4dfbc17621009da08774979fb2c1621742e8d1486b0c85f4c12eaf00fa0e429"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·银镜01_95985db.mat",
+      "sha256": "0c3cec9987dcc8dc64ef331f36a7ce6f60f94f56b35a37eaa9b3938dba1612ef"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·银镜01_95985db.mat.meta",
+      "sha256": "a1b05e2499866489b6d200fbaedee7febb28df7de1068723e49c69e9e7cabe5c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·银镜02_469cd81.mat",
+      "sha256": "24bb05d2a464caa43a84f0c9e88dc688a68402f2a1a009bee61d4edb7b23d2a3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·银镜02_469cd81.mat.meta",
+      "sha256": "0ddc696821e74ceae931dd9b4471582d8f522fd7b18db225dc9c43f04cc70f91"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·银镜04_39fb5da.mat",
+      "sha256": "7f4e57493a736c910b3ad563293f0d7fa7ddb1b8523290951645935e8116d611"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·银镜04_39fb5da.mat.meta",
+      "sha256": "2b0b6297f0cda44496f2fec64593f37c8d504618ae31a1226a4fe18259cc75f4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·雕花凳·温润红木_23ad313.mat",
+      "sha256": "6aac61ac8059eabad4747b659de9dfb217c8f4bd203540d077dad9c47ed638e1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·雕花凳·温润红木_23ad313.mat.meta",
+      "sha256": "6985577821e27cd9626d638e9c8795be830dc1eef97daaf30e367262a9ef09de"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·黑珐琅_5c4a9dc.mat",
+      "sha256": "a2a09809b41e9477dc63f6dbfd7fa6eac743d204a901ef2b4b1f6ddec7a21a46"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·黑珐琅_5c4a9dc.mat.meta",
+      "sha256": "8059eb08c02df8ac9006f0b240064a2f039e889531cfc96332c57b543853679c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·黛青漆_49f68cc.mat",
+      "sha256": "a591b8599caaf3f5aad6918be5af6d49d38fc989b69e05e1921f6e3a3dcff6e2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/旧·黛青漆_49f68cc.mat.meta",
+      "sha256": "3591bc57165754a6c8f524e98037b1030426c4684c4a3fdd47fd04d13f316bcb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/松散砂浆.mat",
+      "sha256": "1de9d318eed2306ea45d8f00bdee20ebc2cd90c18bfcbc9ee95e3601e8b2ab69"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/松散砂浆.mat.meta",
+      "sha256": "d064606586f513e59a44781a434332db233b493a545f37bc58e2485efdfac24a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/桌角清点表.asset",
+      "sha256": "8fbd8b6706bdab2ca6e565a78b7ee01797a2d63d1030c11b6e3ae52c89ad3b56"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/桌角清点表.asset.meta",
+      "sha256": "69d0f96aeecb385bd43db806e3073e70c2597220d361112cb42e6effb142f0d7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯1.asset",
+      "sha256": "df29fa1cc65a9a1f01c2857b17486d84b5e8c79d7c683bef0ed3457ed944ec75"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯1.asset.meta",
+      "sha256": "a47a9278ab8000c044c275fac7418edd5c5ae973102b22ab906db5f3b12a8550"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯2.asset",
+      "sha256": "23c9fbba81296ed351ddbe547d4d4a7126db56b345cf219831a47d49f9607bb0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯2.asset.meta",
+      "sha256": "6c9d6305593876c967666fba4c2a64d844087841cb933af4577712d893258e40"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯4.asset",
+      "sha256": "bd86ca3480e2dfa361d9af70bb125e625084a3a36df2e5f3de3e3ac7a8585a87"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯4.asset.meta",
+      "sha256": "550582c3110185d193b60ce7d7c438f2bb05408b8606a9e3eb9561b27647cf9e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯5.asset",
+      "sha256": "c16b6df5089703ce193538ee3d99d97f0cebc1e8a5f1e268ca1b459cf03a40f6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/残缺妆灯5.asset.meta",
+      "sha256": "ff5c57185d0e342c94f517b144a2064a0f939c6dda41c55f3da51ecdee85c8e1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/清场后西侧隔墙碰撞.asset",
+      "sha256": "566d4e2ac7b67abea1177c280bc808393dbbb39fce657d1f6fb3923bfa836e63"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/清场后西侧隔墙碰撞.asset.meta",
+      "sha256": "87eea8a9d256dc78549c37e0ce3bb9e2c5709e24e92f59efd851c4ba18e7eef8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/灰尘红砖.mat",
+      "sha256": "b3da0d100e63afa1eacbb544264b90f984efbe9e5deb88128af269c88f5d670e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/灰尘红砖.mat.meta",
+      "sha256": "af1501aee95c8642e8c0c0a29a5a24c3e123e4929524c16cb66cead18a940b43"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/灰泥断面.mat",
+      "sha256": "0aea7acd587e8d844e4647666144004047121cb85745da9aa7dc4c9ce6b0d95a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/灰泥断面.mat.meta",
+      "sha256": "e356284beb42c25b7d22b17d59cbb8f97acb1cf4634909243c1d4f1c03af0ddf"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/烧旧红砖.mat",
+      "sha256": "6f7ba69b47db9a3b9416f42e58eb6d638ea753439d2662226e3da70cfa7ba86c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/烧旧红砖.mat.meta",
+      "sha256": "b6f5cf3206eaa9240dd489a2c537b3691da9d981600f9cbe9cff9a8f2470b181"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/熏黑板条.mat",
+      "sha256": "2f64e2f5c862ea6023c9a36a4831e2a3e1312ca2638c5758dbb33691ef4d5b41"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/熏黑板条.mat.meta",
+      "sha256": "6ad3670f8881dae590a173f91dee17b14b73cdb089fa074d569fd436ebe22d31"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/缺角砖深口.mat",
+      "sha256": "89a665d14883997d11a72d636d6cb6bbf148a8e773f1bab84fcb31c4ffdff2ae"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/缺角砖深口.mat.meta",
+      "sha256": "42d4155b5904f0711354116f1d743b88c752508988dac1d9c5e8d0a12f7a0aa6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/西墙灰块与戏单.asset",
+      "sha256": "b63bd3af7f4625046994c4ca3ae1c260643533f41c6d191235364af9ac7bd284"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/西墙灰块与戏单.asset.meta",
+      "sha256": "c45c58633435d5f444d5f74aa51ae9863743542df493efcf6125233cd95ae7e4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/西壁露砖.asset",
+      "sha256": "cb046962a4369e4799c1d5df0895a3770f960bb398ba0163d59c55f3c18d4942"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/西壁露砖.asset.meta",
+      "sha256": "b878c854285a5d0f9c63a14742989175efdea484eea6d22c8b8d1d91db6e9720"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/银镜·蒙尘.mat",
+      "sha256": "31700983610ebd59156c6043e00ab16c5447ffe82cd604702e72d5a0d69f2346"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/银镜·蒙尘.mat.meta",
+      "sha256": "54a36bfd6f386ae0fb16dd628f591d7b5fcf8a1d7e2a9463d324195a2b45acec"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/镜片·断口暗影.mat",
+      "sha256": "829833589b14ea790379360a3f54a85d24e39df8bad25eb1761a9ef30f8d345f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/镜片·断口暗影.mat.meta",
+      "sha256": "b677067ea0ba9eb0efbf639cb04342fe52783f55676f4fb016ef2125fe3da984"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/门内脱灰.asset",
+      "sha256": "6adb5b46fa728e798344c491a2a09e28288528cdcede5bb5241118223a5f6c17"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/门内脱灰.asset.meta",
+      "sha256": "ec2d11313903b004bf61f2b4a7a5be5e0d33af72c902cb11dbdf9754a87fba72"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/门外清场告示.asset",
+      "sha256": "cf72770c5622b6f8840a36dc4ab4a77f32a253925e9fcedadfc23492f3307437"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/门外清场告示.asset.meta",
+      "sha256": "505380588068285c412e041ed4d65e45b4e79f7a0de0c2a37a596bc2d0ad9bc0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/门脚旧报纸.asset",
+      "sha256": "03123e23716753c50a412bfb4f27e1d4748e65775a4636f06c23e971d90536dc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/门脚旧报纸.asset.meta",
+      "sha256": "416d71993aa945f095e71469f5f99f70a930f57fdfc52cae85f2bc7262ca485e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/风化红砖.mat",
+      "sha256": "1a4a103a1bd6d8ddc1e7227402da780d3389d5e8f7b88e8967ebeaba9900cc4e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/2004破旧/化妆间·待拆/风化红砖.mat.meta",
+      "sha256": "e9ab9796e685fbbda06f8655f530d5ef98090a82e7708965230ca8f45c08fb10"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/1992辉煌.prefab",
+      "sha256": "b4dd5bd5cabb210581514544adbf5ec82606be0d7395d86521ca4b30d6a98d21"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/2004破旧.unity",
+      "sha256": "08c8aab13ff96adb71444e5eaea06ed8a9c641211dc1bad0cb9ce1f16df20ee3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience.meta",
+      "sha256": "0ce79cff3b9f47caf9524b8de0e419a764971fae8f6f23955a12c036b9d65c7d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources.meta",
+      "sha256": "6e2ad7831897912689af3281988ddab1320a83c5ae43668b40067df0ddf01b53"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience.meta",
+      "sha256": "8e3871ba57a66915eeefa20d3e8d13b58b292bb083974b08b0e68b6fc8ac7973"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures.meta",
+      "sha256": "447d198726f786427e5384dd8e7af795cfaa78318f081e1dc66449cdf2aad772"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/Wong.fbx",
+      "sha256": "9d0ddbfbfe09c56f21f89f94b7ee5e989096a809be4b7e5219597ce032c52ed1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/Wong.fbx.meta",
+      "sha256": "c22dd0f209f99f6a0aebbb0ef399eef676a4a40ad6613241f00b43de0b65eb51"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Diffuse.jpeg",
+      "sha256": "92240f2ade62136abeaa56068e59a6a9dcb9bf7c499c7b56a53bd876fcd4473a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Diffuse.jpeg.meta",
+      "sha256": "b99b24a535cc137458612a8bcef04a815c18c5152fedc6dc66b1556264927dad"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Normal.jpeg",
+      "sha256": "b9ef04551ab110a26a8da4b58469e7c387c2af10f26388d4ab2f44891ea66f9e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Flat_Cap_Normal.jpeg.meta",
+      "sha256": "601595e37f1bd42506918332b8c4239701dc85aeb2daee9fd67647b29d55cfff"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Diffuse.jpeg",
+      "sha256": "af8a25987d621c0be085b8151ebbb6e1c7c3a4f6db18207742a4ee9ebfd95e58"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Diffuse.jpeg.meta",
+      "sha256": "844055b7f1c65fa1b9769c1b2b90799fc7480aed78524af7bcd0a05088aa6abc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Normal.png",
+      "sha256": "0a4a2eeb33c4346430f9708d8fd99092d0a89805c3f0ff13a4676e86eb328994"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Normal.png.meta",
+      "sha256": "2b3a5cf859b252be54eb87930401665a580cd771b85feab308bcc8d99769b57b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Specular.jpeg",
+      "sha256": "85e39f7a1e6d33750e0a5592b440fc9c3835d8ea3197abefb40271090cdc53cb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Specular.jpeg.meta",
+      "sha256": "897a9169800b14633fc969bed15f3a828d74935b297cc0b9705ccb3eed81b4da"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Diffuse.jpeg",
+      "sha256": "eec7de723ae2659668b9c4118ec71dcfbfcfef16bb3eaf45bc230d961801dc08"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Diffuse.jpeg.meta",
+      "sha256": "64d24ec88a30a9cbb8b3cb2f22318fa77ba00cd64366127d82b0fb45ff8bc157"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Normal.png",
+      "sha256": "7137f036478be5811dc89a7d3bb2cf176cf935f2b7c3b8d428e85b9ee1df9845"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Normal.png.meta",
+      "sha256": "798ca90c715f306824d1578dc8316a4bcf61e9a5a368bc7fc96959657ade3025"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Specular.jpeg",
+      "sha256": "793523e2eaa1d9a7f3941e6b5ff63509be4cc89204580ed0df2ef15eb9c8d565"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Specular.jpeg.meta",
+      "sha256": "4ee75e708c0521de9bb372f812ee2324d883910b9f49a31a907a8615391664b3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Diffuse.jpeg",
+      "sha256": "03573bfee3b32d7065ad0f9610bfb1ee37a2da1b4522310cf2870b43f0a62743"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Diffuse.jpeg.meta",
+      "sha256": "34a4affe4a18962c820a6988bc3e7e3db6c2532dbc675d94fc57baf9fa1c2148"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Normal.png",
+      "sha256": "9ff3258e3a6473919a3ac50816d009e8f2f1cd1ed80b111c757812e3727f976e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Normal.png.meta",
+      "sha256": "d077d22c4225964f50cfeb2e7a384e51a3b5b920e4889451ab35ba6281776678"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Specular.jpeg",
+      "sha256": "aa9ce163f1c15dc3c282db1e888d1ed48fb654015552612b85ae91ad2c6c0d14"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Specular.jpeg.meta",
+      "sha256": "7d121bdb8843fcbef13dd4b75a8d15578d7f93bf9eab8d3a510eaed393e8f78b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Diffuse.png",
+      "sha256": "4c8b9fe172ad0e6f2c0c05e6a92ca41da9fcd487e7941aa3e4d9366a67ddda29"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Diffuse.png.meta",
+      "sha256": "82eb9d517e4b723d9bd535e4ab5d177e9521b47f147d5a8be192d63b0191cc9f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Opacity.jpeg",
+      "sha256": "b37d9a796a6b58c9b73f330832dfc84eea8443ddbfcd2b8879b271c33e6cd13d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Opacity.jpeg.meta",
+      "sha256": "cb6148c34e9e010758eb7cbb69e5c816ea8f29dd8bcede34e416c8de27079deb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Diffuse.png",
+      "sha256": "1cb07ba8c0bac47a14a99abe63f21ed42046e12c9875fe44b524ed8470899c55"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Diffuse.png.meta",
+      "sha256": "a1235744572c6e55497609eb929441756cd85542e64dc170ac59084caee43895"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Opacity.jpeg",
+      "sha256": "31c6c28999245f41ab757b13e48bdfc2ed1f5aaba3e36b0c25d42b01fd72f71a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Opacity.jpeg.meta",
+      "sha256": "f9dceac967815ff877448295f398efb7994c938e8aa8da6c111bd95374984fe6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Specular.png",
+      "sha256": "0ed369cfcde11991575faad6346f34aafaaa23a5eae401d89158ce479f97ad33"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Specular.png.meta",
+      "sha256": "574f8840e882d95f11fec60f77fa2bc867f2b5b42334034f64db921da7dfa027"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Diffuse.png",
+      "sha256": "9246956a93f8b0def458c41db4d336175a94f4649ced7b3190f6b0299a83f66c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Diffuse.png.meta",
+      "sha256": "929ed1fb9ff6a70bddc27e3ef90298004f9da7d36d1429d2c8df3c55b53b8fa2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Normal.png",
+      "sha256": "7dbd760ca9f2ffb00b968779b9d5b6bb1a3a293b15a079b71fbb95ecffece45d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Normal.png.meta",
+      "sha256": "6b309e63225f55f256f344a4f1df157f984d5d9e22e4238c92f7fec5bbbf893a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Opacity.png",
+      "sha256": "39d7335d9e8b3a3a711709950ccfb392dc7a5ba67b3be225cf43e515257ce151"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Opacity.png.meta",
+      "sha256": "95716f8edc3a970d80402599abe9459ce10a2f4144af08d7c3aeaefcdd7dd5d9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_L_Diffuse.png",
+      "sha256": "2118574a7975adb5e3f58f382e9266586f3f819a8ab6495f6d2bdbe6573f3aad"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_L_Diffuse.png.meta",
+      "sha256": "857de125b592563e170cb9fdf78c5f5e474ee6efa4441810875d0df72a7102ad"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_R_Diffuse.png",
+      "sha256": "2118574a7975adb5e3f58f382e9266586f3f819a8ab6495f6d2bdbe6573f3aad"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_R_Diffuse.png.meta",
+      "sha256": "b3a283ff9f11b56ba65f196676f2b9e7f0b121115f968e74f52e19b079420c29"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Diffuse.jpeg",
+      "sha256": "4ce1b17d89574e547f08ba008dc605bdffa4565126769579f85b2e7c65a55fbb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Diffuse.jpeg.meta",
+      "sha256": "521fdc5431366c844f0789d2e5bbc7c816bdaa78429203973109ea6fdb7050dc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Normal.png",
+      "sha256": "b6a43c07eb8c0e34a55d2114392be4f595b369b4f1e9710b56d7b223c408c06f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Normal.png.meta",
+      "sha256": "4191d8ddf078e97a4ee445236520406cc6bba5af0f546589bd573aac72697375"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Opacity.jpeg",
+      "sha256": "edd50b544fe9757cceaa3c4e6335e6c500d9a48e974f74330eabb34b4410b5a4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Opacity.jpeg.meta",
+      "sha256": "26ee7c91f38c6c031bda694d6c8789232e44797a6846967706505e8b1559f043"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Diffuse.jpeg",
+      "sha256": "b203a5db5779770f86c4bb881badf1eb3be7937d43fa1ea91ade6b91fa9d0f79"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Diffuse.jpeg.meta",
+      "sha256": "d6205a49d6ffed699661512db45d50d46b2f0f3a05b674b85e95089103bce1ed"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Normal.png",
+      "sha256": "fd3acd8806d9f66bc21fa74a545ca2aae2ea3a913efd3c7d8f405d8b53803531"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Normal.png.meta",
+      "sha256": "969f34735a32c0b5f8912735a4fa612dec42d0b96ce3d0f459de38c5057cdf87"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Diffuse.jpeg",
+      "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Diffuse.jpeg.meta",
+      "sha256": "26a7dbe09461ada8d92c1ee2097dea749f65c44d9bc42d148d8c267d3da1b387"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Opacity.jpeg",
+      "sha256": "ae720d682a3ccb743421a33aaca9e4ed940de729cbceeac8b462fd40a1d637a5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Opacity.jpeg.meta",
+      "sha256": "474be7de1b2ee0a9b1d19da8fcbc4fb157bc89f2384be888738be9419c750634"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Diffuse.jpeg",
+      "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Diffuse.jpeg.meta",
+      "sha256": "05952a2cb7494aaa1ffcde72d8f995e1ba064b168dd64c73d05ca159922cac8b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Opacity.jpeg",
+      "sha256": "ae720d682a3ccb743421a33aaca9e4ed940de729cbceeac8b462fd40a1d637a5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Opacity.jpeg.meta",
+      "sha256": "a95d9f3387e4217a0a63adadaa0697e6108c3380aefefd6d1d253e8ffd0d2e21"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Diffuse.jpeg",
+      "sha256": "3d54546ce0c57182acbe680feef62ff339f4ceec0461362cb25164c2def3224e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Diffuse.jpeg.meta",
+      "sha256": "2b30dd38021a7133858ad6a73c17fc11c42fb52bb7e746ccae16ed4e3e0a3945"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Normal.png",
+      "sha256": "c8bd12ac75653a36ad4401d9cbc0a808f300e4927354b97d323ba3b7b61916e6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Normal.png.meta",
+      "sha256": "3581f01d5afd15dc3c6b3dea78ebf6690c1fd8f9d54ee7281c841723c07323a7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Diffuse.png",
+      "sha256": "bfdaa5de3a080035f2dcd0cbee66012c85cd64881d47c56196bd04d71fb097e3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Diffuse.png.meta",
+      "sha256": "ebf4a9c1a25046ec7788ac19a57d554e878e0787e5228305819a4464e9a4173f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Normal.png",
+      "sha256": "0e876c69dbff6dc3eea4c123f8e9dfe8e7df1728ff853497a162394e607261de"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Normal.png.meta",
+      "sha256": "71125f08009b97cd44d508017a2ae146473cf5f8b9335b32861492457a2540b9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Diffuse.png",
+      "sha256": "7802a1f8ca6280a3eb7be928cd05248077f153f4f0f38f364b73ff840f96e1d2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Diffuse.png.meta",
+      "sha256": "464c57fafbbbab002fd703f18e1c7075379d90061950db688e35165332d6b670"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Normal.png",
+      "sha256": "fc9388eeec200fd12f2d9342901da8deb3fc5d14b4d1d6e4be0ad72267a54785"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Normal.png.meta",
+      "sha256": "8f69d6cdff1c6c9dcfef1373a1875b7591825ae4b2087ad31a225522ebf82694"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Diffuse.png",
+      "sha256": "13690e31a9981a45348de550d1e32e3f54d04ec6473da96b7e60e87c8bd0b260"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Diffuse.png.meta",
+      "sha256": "d5fc746ef3306e7dd34d0bd716253e0b4ab29d88f9bbf79debc1397969c8a4cb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Normal.png",
+      "sha256": "7a6a2894b20da855ac76852698066a6998b9d9a3aaa41887fe07194970ea206b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Normal.png.meta",
+      "sha256": "3c95377863fb1f9017cbea09a1763232f24d401c2b3d9258f6fe73878531ce77"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Diffuse.png",
+      "sha256": "b14fef8c57f7968d299a3e4370506974e9995de85dddb810003ae6e9e5f7c6d2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Diffuse.png.meta",
+      "sha256": "0f1b96cc0cbde067e0c5e1ea7fa148c826446ff0fbc1e5fce84b4f66f3687fa6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Normal.jpeg",
+      "sha256": "6a32457b02fb7f7a4d2a1a6f8661733a230ccd130d1ea71ea6618988f74b1319"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Normal.jpeg.meta",
+      "sha256": "8def53d443f8516fd51b2b600ef9d26255023a38e0a86a62aa41824d539a0384"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Diffuse.png",
+      "sha256": "3774fecab83ae45d63eec8a3f1d295c301d98b682998b6d80bac0832950a9423"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Diffuse.png.meta",
+      "sha256": "15d546ac31e354ebe19af11d805e1dab25d5a0973f389dac1a37c4a2c34cc75d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Normal.png",
+      "sha256": "b89841fc622f113c1d0e3b4098f2cc6a8ae0896332cdd4227f9002c7b242c70e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Normal.png.meta",
+      "sha256": "5045e261d6bca247095461679ffe0fb80b829435dfd519abb6cd3c1839c80686"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_L_Diffuse.jpeg",
+      "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_L_Diffuse.jpeg.meta",
+      "sha256": "53944745dbd497ec3ca23fbab5334aadf68cccf2035c6be245714a67d0874797"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Diffuse.jpeg",
+      "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Diffuse.jpeg.meta",
+      "sha256": "33fe294dfdd7ee5240356922c19979c8021ad40cc29d4a515fc88ebad96afd7f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Opacity.jpeg",
+      "sha256": "785f686759cc8a00cecb1b35caae87351b83dc986d1ee943b3bf2abdad64a698"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Opacity.jpeg.meta",
+      "sha256": "33e3aa82f5ad9eda4858391272ac1c267c242aff8739b1930b8d4688e627b7e7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Diffuse.png",
+      "sha256": "64a18d2aacf2eea4304c6f58ba01d1c5794772bfc36310d4146bcbdc873de357"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Diffuse.png.meta",
+      "sha256": "d4535b612732ca97d0d0ff44c4ea139a5f46ba841d2057e893335d1e27fdc60a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Normal.png",
+      "sha256": "b287187ff94728636083cae9f68e254a53f4fbb2e8d8bd5b969631ff14fa93d9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Normal.png.meta",
+      "sha256": "b25db013bfc125882f7bb37fe8eb74f99928f3ef05f591950efacc1f3b1de448"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Diffuse.jpeg",
+      "sha256": "e4029e3f76515bf32d0a150d403ec9eba361d8545bf3cf663f84cac430b3f550"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Diffuse.jpeg.meta",
+      "sha256": "ca13d87db162cdab8ff921584f721a5bc47a1efde85bfd9309282f1025e933f5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Normal.png",
+      "sha256": "206f2ea4e6b2bf93ae563696b1287fd1ba5b105d37ce2eef43fd6bde63e6c5f0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Normal.png.meta",
+      "sha256": "e3e0971c54f8fd5eb8243622a9b97f6567f5f11f5845eb282aed2b528d8ff8d1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Diffuse.jpeg",
+      "sha256": "c7d54669cfd95e15feec1530308937ea9913304394cb8a4e7b8d6241fcfb07b0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Diffuse.jpeg.meta",
+      "sha256": "88240403fc250c90011a7bcf16bd02c0c3d78fb4093d0ec756b6f275c259b0c4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Normal.png",
+      "sha256": "1eec9b39b7a021221b0d701b836dc981f0eb450d97dd0a3dd9973f76b3ae861a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Normal.png.meta",
+      "sha256": "aedaede97065abb9572b706dd8c3dcc5a038a639773361bf7ce5ce241fc6f163"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Specular.jpeg",
+      "sha256": "a2efdad39a7b3b63ad8304f8f427ddfc20e46e5e26bbc7e26b002be78df28634"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Specular.jpeg.meta",
+      "sha256": "7b67562302b7ce4abf671aee285f94bfb995381f25241ca3bd6fdb6b57df8c76"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Characters.meta",
+      "sha256": "c1b6309acf71513f51e00498e1e44056760570bdab5210d417049bf05b9fa9e8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials.meta",
+      "sha256": "0262898a5727dba6535778097e97344a899f6fbd0b721224ce3d60cdd89c5250"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources.meta",
+      "sha256": "89bf710258fcc43717a31d6b77dc2f78c58f435842b81c73d2c4ce229c2772f9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures.meta",
+      "sha256": "1df5332c73f4aef2be11bc9d39dd801fa4214b1eead48ddaa884cfed04769616"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Base_details_atlas.mat",
+      "sha256": "20c62b5b2523905d538af17b317652d0696a7c681df3c276ef691fe5095b986a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Base_details_atlas.mat.meta",
+      "sha256": "49c71e8f5c38e06cfdcbcc0835dcc76b310e502a8cec5e068129d1215f1a4f37"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Base_Transparency.mat",
+      "sha256": "69249928929d467768238e2697dccb193d36257cfdf818eac03cf5b9a98e5970"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Base_Transparency.mat.meta",
+      "sha256": "ab01242df6e238cdec76becb1ec8e4cede3f33fbae9b2466bbcbd3d17778f08c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Closures_muted_brass.mat",
+      "sha256": "f0ba611f82490026729d052247e876988f0dbdf0f7d6d79f090ff06efc61af3b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Closures_muted_brass.mat.meta",
+      "sha256": "ca5382bd003948d52e49181b19fdc5ab6d915fb928e0fd7c7612378095fc7bde"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Curls_Transparency.mat",
+      "sha256": "4e8a3b07a5241f554730566ce893e8c09f82f1aeb062df488699dc2900c675e4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Curls_Transparency.mat.meta",
+      "sha256": "9f149479897a82fb9e44cc56fd6555a4db6ce81d96fdfc668fcd3cd26e900423"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Hairpin_ivory_glaze.mat",
+      "sha256": "8424929fbd0aa5903a1b3caf3c3be91105108a7a9829c283e7056d3a64bcfa41"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Hairpin_ivory_glaze.mat.meta",
+      "sha256": "512f1e8da1f3acaf73e294491007cfe493f610e9699678c4a7c1f369f1b9d5bc"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Hairpin_rosewood.mat",
+      "sha256": "241474598986634ab006f06712f2abf609a9784fc40efe1af607f4aad4f8f952"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Hairpin_rosewood.mat.meta",
+      "sha256": "54858846b3644a1200bbd386ab9c3c65ce4fcde880d5bfdc502b65859ba9a63f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Hair_Transparency.mat",
+      "sha256": "6406ab4c4d89f39e8a4f736c9170de5241848cf5ce4c41081f2c9eb75ff6cd80"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Hair_Transparency.mat.meta",
+      "sha256": "df3f0d51e0db9153bc934838e756004075917ec6266c1acdc79754b6b9ee2360"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/IndigoBinding.mat",
+      "sha256": "f9d023144d302793d93877ce9a66c7c89c51ef875be68599d53d0f36f19eb08c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/IndigoBinding.mat.meta",
+      "sha256": "d2dd81981f78cb82f25bf374a37a4a584fb6928c9946c969cf2b8aef9c260767"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/QipaoPrint.mat",
+      "sha256": "0e93cbb92cb14ccae62a1a1d225d08378b1bd9cf30fdab1782f8bce879b2f2e7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/QipaoPrint.mat.meta",
+      "sha256": "4ed31b08c8eb13c4011351008883809f38e4900556d2a8af3c9dabf145f97aed"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/SeatKey.mat",
+      "sha256": "3fac244a110b66488602915b0629852e520d4fc3589b0c7c2001b68befd3a7cf"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/SeatKey.mat.meta",
+      "sha256": "3f67e44aac9094b798798e39c3805e57e42adc3513495f814db15af261dcecdd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Skin_legs.mat",
+      "sha256": "886e79697fa80d1d5bc3b3a2800478c6048fd39718e824cbd215bda5d755e91d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Skin_legs.mat.meta",
+      "sha256": "317143dd39c95be60e7a78e6a06aa15db3be7f1395db464fc589f09fee99ea8a"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Slippers_ink_satin.mat",
+      "sha256": "3a0dba08ebc23d9781b415a00b95b6c0122d48296a453edccffa37277eed76a2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Slippers_ink_satin.mat.meta",
+      "sha256": "eefc8847b3f372c2c7aaa067b2c3c794d9c40c132005f9242f057329a4b89caa"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Eyelash.mat",
+      "sha256": "60bc032e8ed9e4d560a24fc4a37d646bb358a000a4532337a48d9ae967d5f540"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Eyelash.mat.meta",
+      "sha256": "83332d55c70951439d93929f43aa9b3ce2d5d0651d5b2bcf063bf54ec9e27d6d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Eye_L.mat",
+      "sha256": "53c3cac846246e3bcb11b2cdd4e0b1b29451e92c19d50c22487eab29858c0bc5"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Eye_L.mat.meta",
+      "sha256": "bd8e38895b5d8d8cf881b6edf17615bfb1de48a072995c4f97c23323e2a49ca1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Eye_R.mat",
+      "sha256": "d801d23ef3a021ed27e6cb1f8f25bfab7c2d1891700f8d55625ff0f2e76db18f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Eye_R.mat.meta",
+      "sha256": "06cbe73cb94e1d0ace21ce715277c293517f52eb0defc27f707d2b4c9ab71de9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Lower_Teeth.mat",
+      "sha256": "659690d213fd78a50438ed2e8b6e917cb0c74fe53342d77c135fc7dc111ec193"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Lower_Teeth.mat.meta",
+      "sha256": "1f6376cf3c34980b32fe8c91f05f30d07bfdf46bb4900351f4385377e9998eac"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Skin_Body.mat",
+      "sha256": "f63373c796ab915c6ed439c53ddcf75f9918f777006c9d686e3f650350aef2cd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Skin_Body.mat.meta",
+      "sha256": "1d7798588b05ca122f7bb4693c8f7a46c5e14bd82e6da0f70fcff0fa05f069ae"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Skin_Head.mat",
+      "sha256": "372fd46d81886a10176438d749552bb8f1a843492e0c7c5013df9112a6d59a5c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Skin_Head.mat.meta",
+      "sha256": "94a96e16fd81ef3f05e8e26995b66c29a723c9a7f2b77edef539bd92e36c09f8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Tongue.mat",
+      "sha256": "6f74e06580d05cb82e44267ca4b11e0ff188370ad0c7a173e4c615e6ab9ebf29"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Tongue.mat.meta",
+      "sha256": "2caf4f50970670fd20d27a76ca9a1d565cc3c781b9c1fe5146ce62da7916deec"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Upper_Teeth.mat",
+      "sha256": "a3f2e42a451f2fe38d439c772f59bec9264d2894c81e0020950eb6178756d943"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/Std_Upper_Teeth.mat.meta",
+      "sha256": "e7dd9649fac5fa5ac6aa831601616603680ccd6765a915e4b0c6cc0d474ad3ea"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/TempleSilk.mat",
+      "sha256": "74964e4611202d89065a54c95b60d63ce1ffb5e112446e5e242a2dcd7b1a5781"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Materials/TempleSilk.mat.meta",
+      "sha256": "56aa3a23506c8f99ab0fc1c87b8c20ad9c24c52f50bb482cbbb1514e1e020b0e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun.meta",
+      "sha256": "8f887fa444c0068be6f4f2f79f3bc1bf2432047fa5e05f27ee7fc3a82e24669d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Base_Transparency_Opacity_Cards.png",
+      "sha256": "e59705669e548e011f9de4451a04215a86369b8405af0f62197df51e9d32d014"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Base_Transparency_Opacity_Cards.png.meta",
+      "sha256": "c601cf5ab050030e31513c25a0f5f12cd5a5faa5fb555cff898eb0d992cc1964"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Hair_Transparency_Opacity_Cards.png",
+      "sha256": "ff342d3b2fe07621b76f65d178f98e5d649624ea7a731a459b310dc3b0a4fda6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Hair_Transparency_Opacity_Cards.png.meta",
+      "sha256": "7c10790c66c8fb569c9e1695d69c61a3465528f364bd4213f8d7f2337ffe7e08"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Image_0.png",
+      "sha256": "e00045b87d10bcb2048ca6c95b5943797e7746554e9eb103fa13dee95841e91d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Image_0.png.meta",
+      "sha256": "4d950a31f01f9fbf535d6250d2c9c88b6a523159c76ab95c9e3c16f9a3493f1b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Silk_Botanical_png.png",
+      "sha256": "291510c36ad22b527fb213fa7bc1e8f2a0576509c0fd91eb7d86ba765ea5f7b2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Silk_Botanical_png.png.meta",
+      "sha256": "f4d71c88cadc216fff737cd8b4f5cd8661756354db15357dbeb38fcbf8bbac93"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eyelash_Opacity_Cards.png",
+      "sha256": "9c9493d60636637729196725268c77b8f988a1e37949f04595868244416161af"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eyelash_Opacity_Cards.png.meta",
+      "sha256": "4dd656c4399c1ff0a7c5d02e7114f91cda4a5a9069b46e9e94ea927f84d73471"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Diffuse.png",
+      "sha256": "b7034a275bcaa5a2fa8de34263be2f3b6e0223c9caa26258d5f9e6552e68fca9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Diffuse.png.meta",
+      "sha256": "1f4daa135a21d36f1a7177701e4e212784c2de2100d3bc221c191b55c5386676"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Normal.png",
+      "sha256": "fb3941535a12982ed5cda7e5829e9b547e724f803c4a386df97324e460b8e204"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Normal.png.meta",
+      "sha256": "99a0bb71fdb06899fb9cb523a213c6cda6fdb95ddd1ab341f228cd234faf4686"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Diffuse.png",
+      "sha256": "b7034a275bcaa5a2fa8de34263be2f3b6e0223c9caa26258d5f9e6552e68fca9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Diffuse.png.meta",
+      "sha256": "d509bd33dc654b27287d702dbad1b6d4e7046727742194f5020cbb036f69e272"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Normal.png",
+      "sha256": "f3bc729b75f578f6365cd01c8be38ee2d5bf3edcbf3b80d37d0b4f11d8165bc0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Normal.png.meta",
+      "sha256": "20ff8ab31c606bbc5c4b2384b66aa7e0e6987311e14a789b15c47111dbd157b6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Diffuse.png",
+      "sha256": "08cdb5d2e80429244d325d57fd8ec79b1d697dbe202ecfa1525a0ebf40692df6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Diffuse.png.meta",
+      "sha256": "10a9c31f99d595f47389bcab971163550407b0eb9ceaab746ac0d3fb6ac5af6d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Normal.png",
+      "sha256": "660fc2c2a12ca8c12c9d3bfd6e6880be876973535144f4a689ac01e32abd4f82"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Normal.png.meta",
+      "sha256": "8c19d2cc6fb356b78531fee9bfd72314c7be4346f5be787b2f1557f3bd0086b2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Diffuse.png",
+      "sha256": "846aad9347cedf449dccaa98a57c85cf92e70de47fe00fcbf1353951f6415635"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Diffuse.png.meta",
+      "sha256": "8155baa3a9b54f2ac74712b5e933d4e12b3cb7eb6dd0863b41e5c8ae0302b60d"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Normal.png",
+      "sha256": "0a31b253aab03df27659f75911a17541e1614a5a962ee69869e97827a69df2c2"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Normal.png.meta",
+      "sha256": "a16de832794aa30ddfe275a1be8f69cb2edb812006647180c9b51a1f2089598f"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Diffuse.png",
+      "sha256": "438b3048dea2dc3120955db20d3413806b535d438467ef95a30d859226a432f6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Diffuse.png.meta",
+      "sha256": "ffb7c87da5db39048a3fb9d016fbc5c1fb99a1ae088d72a866ec77683cd07fcd"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Normal.png",
+      "sha256": "32cbee16d7d07c393eb5500d6b7006d2fcd3192982c57e1b7476106e19e257c6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Normal.png.meta",
+      "sha256": "656cec44615f2e4cb4b9b2332829b267a04b4ea40615a29de000ef75b96b044c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Diffuse_jpeg.jpg",
+      "sha256": "7dc96d808b914f4e686916f4860c0a4c06fd954370321321589db3bdd38fcde6"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Diffuse_jpeg.jpg.meta",
+      "sha256": "720dc772d60e09fba09972a8e45a0d7e7c2d04f483de7d6f89f2d9e08bbe10e9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Normal_png.png",
+      "sha256": "0b8a77bc07a0fec087283a2513bec933e2588fbb984382a51ed2676e56ca2548"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Normal_png.png.meta",
+      "sha256": "788716a1510e6faf9bd4ec89e2c5f65a3ef77020031ea9628d4d029c5cb45375"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Diffuse.png",
+      "sha256": "6aaafb9b0a295ef012597d07bdb023605776e54f2e97ea8c7089fe108ba51088"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Diffuse.png.meta",
+      "sha256": "6e63200c0c77ddd3e58c2e50540aa6f414c1b0802185eddd0d015cfd9802f110"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Normal.png",
+      "sha256": "a304085cb1efdc7b4074d1b64f91ca2a6e8fb38b2b14a66b158295e533b161a3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Normal.png.meta",
+      "sha256": "e1d723fed44d67f45e20664a2b8527f7db5598e9b0979606b2cec40f4b9d732c"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Diffuse.png",
+      "sha256": "b069fe74872d78047a83fc4de2063c08dac23bc8b2b5b585200c433bec24a1b9"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Diffuse.png.meta",
+      "sha256": "fecaf42c311137e552a46777dc296d6ae7efc95d6c448c324df02970e79127b0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Normal.png",
+      "sha256": "b96b326823b800229519684b960b1240291c2477f0254aab610c860e402027be"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Normal.png.meta",
+      "sha256": "cbf8514d0b09922eedda0fba7a5e680a8dd0afdc0431fd3035e8594695617245"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/WovenLinen_Normal.png",
+      "sha256": "d9452cef48da498cebf0e1255bd565cac07d97a2a4a1370544587a513d039f57"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Textures/WovenLinen_Normal.png.meta",
+      "sha256": "60399403a2862d15042323d11b31d4667adce36539255870ad2a7257392a6d6e"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/KnockWood.wav",
+      "sha256": "7724bcdbca7b2a184aed22fee34bf6b6b3f8e71b34a44d429b80947d5fe92677"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/KnockWood.wav.meta",
+      "sha256": "7ff812b8e37e357c67f3246a52a1688118199af26769a9fb1280ede3402e0c82"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/OldKey.fbx",
+      "sha256": "4f62fbbb03f4b33cb55bf32b4be08ce8df1f209e999d1c53b9184c03e1188415"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/OldKey.fbx.meta",
+      "sha256": "0610feaf2b6b914d742937bb9174448fd269b50d1bbeded4c9f63b6be0b53896"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/ShenYun.fbx",
+      "sha256": "8d49dbb701f7a30ff4db87bb02a9a74d73cacda98231244b63ddf426026fa949"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/ShenYun.fbx.meta",
+      "sha256": "24e00e47a84f5c7719bb29aeb80b037b83f26b620b688af5c3656e6d8a8b2a15"
+    },
+    {
+      "path": "Assets/KongZuo/Art/ShenYun.meta",
+      "sha256": "63da6ac1cca9db9da5f7f2e92d579982e47870dba4972010727da4d4c0095d8b"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZAudienceFit.cs",
+      "sha256": "e9882389cbef3ae759e832fe9eead075d69e6e7ad415e18b23d1342fca021cdc"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZAudienceFit.cs.meta",
+      "sha256": "9d905ce09970394de8d13b7503ca4a3a98e19f9210c125a1fba9139d563082ff"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZShenYun.cs",
+      "sha256": "931ad17c005bfc80b48d55f647a1fd63adf715c6df3c5e3e9378b5fd61bd7de1"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZShenYun.cs.meta",
+      "sha256": "387ea4745c48d288d56a92fdcad03ec5789e6f7a36bf7ab67023d6d2ba707833"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZShenYunPreview.cs",
+      "sha256": "3576693fe718024ea5b136d277d4f1b2c7f405471ec2e2ae1361e75bd7b50379"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZShenYunPreview.cs.meta",
+      "sha256": "c005cda9e5fcc09cb6e04e58be4d66a1ee637aa3e77c9a0987bfdaef0c697130"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZShenYunSequence.cs",
+      "sha256": "1cf4856bd070d2a597338f6196c47ce8d8356ccc2bc97bd9e3a905bbee463220"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZShenYunSequence.cs.meta",
+      "sha256": "4e538db3d63b02c0aaf45969c024df6b7d4ea3499db571f5a648674d95a9a72e"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZStoryDirector.cs",
+      "sha256": "2b9b1c20952b9589fda95098e2413381de5cc73d891a8939e57190f5a7a0fcc9"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Chapters/KZChapter02Echo.cs",
+      "sha256": "5ac57bca405d9ccb3345d1f964195808b2619a8f5fc4a5c73602ab8102a9e48e"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/01_Prologue.unity",
+      "sha256": "541b9107c5767197a2df83af0fe1b424c8b81e0d77eeb3842664ccdfea46ec98"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/02_Chapter01.unity",
+      "sha256": "3221005e979c7f1df11394d0e840f04efb87c7bd9d27cfae3dc26e5b3d415149"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/ShenYun_Preview.unity",
+      "sha256": "93b029fff6b4b4d8b034707dca2d28c45b1711600e731d508acd9711d5b12ab3"
+    },
+    {
+      "path": "Assets/KongZuo/Scenes/ShenYun_Preview.unity.meta",
+      "sha256": "e6037b34d708855ea3c3a60dcd12362d69e964969cab8c27e2645d629b3c3ed4"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/候场须知.png",
+      "sha256": "db2cfa4d86982f1ab69c2d9a5011b96a809ea824dc2608c777bc5e8ef37b7197"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/化妆间门匾.png",
+      "sha256": "3ed33463b6776c02730f57376f281b359c6306a80eba5d07fd583ed1cf46e627"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/天蟾舞台·抗金兵.jpg",
+      "sha256": "ffdc4bc2a6bb24081c5591387962d24c216814ebc078021f6ef87540fdb7cd7b"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/妆位号牌.png",
+      "sha256": "5ffc3a30ea6eae1e824fe12af797ca077b21c366d2d82154dd7a564f075f1720"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照丙.jpg",
+      "sha256": "6dd2c7cf5167213d2b9073fcac13eeac9a03f79b9f41fcff8e66d15e6335ae06"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照乙.jpg",
+      "sha256": "3b5d90392e57611b7cfa694a2c20a8defd781a4e94e38f3f6dee0cb94853d163"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照甲.jpg",
+      "sha256": "7de326304cc7dccf76d9ed65c45dbeb4adeeb1196a9ef8aedf530cb2baf8eb08"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case.fbx",
+      "sha256": "7b336e5cd3d440ca32e369d2f7379eaf5394293eab1ad60be4ef1aa75a2a4459"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Albedo.jpg",
+      "sha256": "b412c014ff38c25eaf69a8303d4c19e9a722ab932b14338b8f13414adf2a2fa3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Metal.png",
+      "sha256": "6ffeeacf3ff7d0ea39a32ef9e125ace0e306e8d5bd1288644418dcfab7a732f1"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Normal.jpg",
+      "sha256": "c09cd8ec3d912158bd6462f41929910223f49c0087582a245c8bc827556a11c7"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp.fbx",
+      "sha256": "5242f172916927c1f69f9b19a26d103ae3109e6b806f8f16c0ae6c1d11f1a9eb"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Albedo.png",
+      "sha256": "31d47b2761036dee819452d9ee4a5b358d3b6e9ea57290c4f42a9c29ae19f840"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Metal.png",
+      "sha256": "c450ac1045e08df89b5d55efbb016943374a72ebadac8ef9354c9921291eca40"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Normal.png",
+      "sha256": "32f8f73ed970ab29efc8b5f6d5bc3f6578c4ef9b164f6e7a21b50d7dfe23a8e3"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone.fbx",
+      "sha256": "43f09f077231164e6a5840044eb5952dc2959fb407a59fd925bfb2fc59c04d84"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Albedo.jpg",
+      "sha256": "ec512c761a7ccce0284d14a097765320a3440bb3b3252eb1ab3920d1ca81af63"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Metal.png",
+      "sha256": "26486eb7e1048dc337ab52187c39d923bc33f8bbb716c019a517a6837b3cf5e8"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Normal.jpg",
+      "sha256": "2bcf9a25a022854fb302a016919b96af4178b6f80bb0ad647fbdcaceadeaa325"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/rosewood.jpg",
+      "sha256": "b4d36340d33b5bc8ff46864992d53ba3fbc92956ad3cc28d6b2acfa107801be0"
+    },
+    {
+      "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/后台号码盘.png",
+      "sha256": "a708ba2b18eb5b05537a6b3888349d493f024e96f15502eceaf41b4a74dc1053"
+    }
+  ],
+  "compile_exit": 0,
+  "full_asset_audit": "passed: Logs/ArtIntegration-CompleteAudit.log",
+  "playtest": "timeout at old bootstrap assumption",
+  "reach_test": "native Unity crash",
+  "progress_guard_restored": true,
+  "completion_backup": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-completion-20261220-131511"
+}

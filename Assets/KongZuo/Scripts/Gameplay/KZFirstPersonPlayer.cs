@@ -107,6 +107,8 @@ namespace KongZuo
         private void Start()
         {
             KZGameSession.EnsureExists();
+            if (KZMainlineTheatre.IsMainlineScene(gameObject.scene.name) && GetComponent<KZPauseMenu>() == null)
+                gameObject.AddComponent<KZPauseMenu>();
             SetCursor(true);
         }
 
@@ -125,7 +127,8 @@ namespace KongZuo
             if (KZHud.IsModal || KZHandInteraction.BlocksWorld || KZInventoryUI.IsOpen ||
                 KZHandInteraction.InputBlockedThisFrame) return;
 
-            if (!KZPhotoAlignmentPuzzle.IsAnyActive && KZInput.ConsumeEscape())
+            if (!KZMainlineTheatre.IsMainlineScene(gameObject.scene.name) &&
+                !KZPhotoAlignmentPuzzle.IsAnyActive && KZInput.ConsumeEscape())
                 SetCursor(Cursor.lockState != CursorLockMode.Locked);
             else if (Cursor.lockState != CursorLockMode.Locked && KZInput.Click()) SetCursor(true);
 
@@ -143,10 +146,11 @@ namespace KongZuo
                     lookSmoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
             smoothLook = look;
 
-            transform.Rotate(Vector3.up, look.x, Space.Self);
-            if(observing)transform.rotation=Quaternion.Euler(0,observationYaw+Mathf.Clamp(Mathf.DeltaAngle(observationYaw,transform.eulerAngles.y),-70,70),0);
-            pitch = Mathf.Clamp(pitch - look.y, -82f, 82f);
-            if (eye != null) eye.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            ApplyLook(look);
+
+            // Era changes can temporarily remove the floor under the player.
+            // Observation freezes the body and gravity as well as walking.
+            if (observing) { verticalSpeed = 0f; horizontalVelocity = Vector3.zero; return; }
 
             if (controller == null || !controller.enabled) return;
 
@@ -168,6 +172,14 @@ namespace KongZuo
             if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -1.5f;
             verticalSpeed += gravity * Time.deltaTime;
             controller.Move((horizontalVelocity + Vector3.up * verticalSpeed) * Time.deltaTime);
+        }
+
+        private void ApplyLook(Vector2 look)
+        {
+            // Horizontal observation look is unbounded; vertical pitch stays comfortable.
+            transform.Rotate(Vector3.up, look.x, Space.Self);
+            pitch = Mathf.Clamp(pitch - look.y, -82f, 82f);
+            if (eye != null) eye.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
         private static void SetCursor(bool locked)

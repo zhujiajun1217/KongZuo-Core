@@ -38,6 +38,12 @@ namespace KongZuo
             foreach (Collider collider in theatre.GetComponentsInChildren<Collider>(true))
             {
                 if (!collider.enabled) continue;
+                // The rebuilt dressing room and stage crates own physical collision in chapter two.
+                // Only the legacy shared theatre collision is replaced by the chapter-specific layout.
+                Transform stageCrates = realityRoot.Find("KZ_StageCrates");
+                Transform dressingRoom = realityRoot.Find("后台化妆间·待拆");
+                if ((dressingRoom != null && collider.transform.IsChildOf(dressingRoom)) ||
+                    (stageCrates != null && collider.transform.IsChildOf(stageCrates))) continue;
                 chapterTwoColliders.Add(collider);
                 collider.enabled = false;
             }
