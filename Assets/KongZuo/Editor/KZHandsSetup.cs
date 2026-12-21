@@ -62,7 +62,7 @@ public static class KZHandsSetup
                 var hands=player.GetComponentInChildren<KZFirstPersonHands>(true);
                 if(hands==null)hands=((GameObject)PrefabUtility.InstantiatePrefab(rig,camera.transform)).GetComponent<KZFirstPersonHands>();
                 hands.transform.localPosition=Vector3.zero;hands.transform.localRotation=Quaternion.identity;
-                hands.Show(false);
+                hands.Hide();
                 driver.view=camera;driver.hands=hands;driver.catalog=catalog;
                 if(player.GetComponent<KZInventoryUI>()==null)player.gameObject.AddComponent<KZInventoryUI>();
                 // Explicit profiles; the story actor and historical key never become collectible inventory.

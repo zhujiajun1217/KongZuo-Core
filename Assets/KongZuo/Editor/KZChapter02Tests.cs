@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -25,6 +25,9 @@ public static class KZChapter02Tests
     static KZFirstPersonPlayer player;
     static Vector3 savedPosition;static Quaternion savedView;
     static bool passed;
+    static GameObject mainlineTheatre;
+    static Transform chapterOneHistoricalModel;
+    static Transform stageCrates;
     static bool walkDone;static string walkError;
     static bool eastStartedSeen;
     static int eastNaturalAttempts;
@@ -137,6 +140,15 @@ public static class KZChapter02Tests
                     InteractLegacy(action);
                 }
                 return false;
+            }
+            if (action == KZActionKind.Phone)
+            {
+                var audio = KZAudioFeedback.Current;
+                Check(audio != null && new SerializedObject(audio).FindProperty("phone").objectReferenceValue is AudioClip,
+                    "prologue phone has its original ring sound assigned");
+                Check(KZHud.LastReadBody.StartsWith("\u4f60\u62ff\u8d77\u542c\u7b52\u3002") &&
+                    KZHud.LastReadBody.Contains("\u4f55\u6587\u658c") && !session.HasFlag(flag),
+                    "answering the phone shows the original dialogue before advancing progress");
             }
             Close();
             legacyReadStep = 2;
@@ -345,6 +357,11 @@ public static class KZChapter02Tests
                     Check(SceneManager.GetActiveScene().name == KZSceneNames.Prologue,
                         "fresh continuous play begins in the prologue through Bootstrap");
                     session = KZGameSession.EnsureExists();
+                    mainlineTheatre = GameObject.Find("KZ_MainlineTheatre");
+                    Check(mainlineTheatre != null, "prologue loads the shared theatre");
+                    stageCrates = mainlineTheatre.transform.Find("Reality2004/KZ_StageCrates");
+                    Check(stageCrates != null && stageCrates.childCount == 4 && stageCrates.gameObject.activeInHierarchy,
+                        "the four stage crates are visible from the prologue");
                     Check(KZHud.HasReadingPage && KZHud.LastReadBody.Contains("清点表"), "prologue introduction opens");
                     Close();
                     stage = 301;
@@ -441,7 +458,13 @@ public static class KZChapter02Tests
                     stage = 105;
                     break;
                 case 105:
-                    if (KZStoryDirector.Current.IsBusy) return;
+                    if (KZStoryDirector.Current.IsBusy)
+                    {
+                        var model = mainlineTheatre.transform.Find("Echo1992/1992辉煌");
+                        if (model != null && model.gameObject.activeInHierarchy) chapterOneHistoricalModel = model;
+                        return;
+                    }
+                    Check(chapterOneHistoricalModel != null, "chapter one echo uses the original historical theatre");
                     Check(session.HasFlag(KZFlags.EchoFinished) && session.HasFlag(KZFlags.ChapterOneDone),
                         "actual chapter one echo writes both completion flags");
                     Check(KZHud.HasReadingPage && KZHud.LastReadBody.Contains("木梯顶部") &&
@@ -471,6 +494,15 @@ public static class KZChapter02Tests
                     d=Object.FindFirstObjectByType<KZChapter02Director>();if(d==null)return;
                     if (KZTitleTransition.IsPlaying) return;
                     Check(SceneManager.GetActiveScene().name==KZSceneNames.ChapterTwo,"actual chapter1 backstage E -> chapter2 scene transition");
+                    Check(mainlineTheatre != null && GameObject.Find("KZ_MainlineTheatre") == mainlineTheatre &&
+                        mainlineTheatre.transform.Find("Reality2004").gameObject.activeInHierarchy,
+                        "the 2004 theatre persists from prologue to chapter two");
+                    Check(!SceneManager.GetActiveScene().GetRootGameObjects().Any(root =>
+                        root.name.StartsWith("chinese_yoke-back_armchair", StringComparison.Ordinal) &&
+                        root.GetComponentsInChildren<Renderer>().Any(renderer => renderer.enabled)),
+                        "chapter two draws the shared seats without its old seat renderers");
+                    Check(mainlineTheatre.transform.Find("Reality2004/KZ_StageCrates") == stageCrates &&
+                        stageCrates.gameObject.activeInHierarchy, "chapter two retains the original four stage crates");
                     hands=KZHandInteraction.Current;player=d.player;d.photoFile="Chapter02-automated-test.png";
                     Check(Vector3.ProjectOnPlane(player.transform.position-d.entry.position,Vector3.up).magnitude<.08f,
                         "transition leaves the player at the chapter two spawn");
@@ -517,6 +549,8 @@ public static class KZChapter02Tests
                     Near("redThread");savedPosition=hands.view.transform.position;savedView=hands.view.transform.rotation;player.GetComponent<KZInteractor>().ResolveTarget(out _,out _).Interact();stage++;break;
                 case 17:
                     Check(d.IsEcho,"argument starts through real director");
+                    Check(chapterOneHistoricalModel.gameObject.activeInHierarchy && !stageCrates.gameObject.activeInHierarchy,
+                        "argument shows the same historical model that chapter one used");
                     Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)>90f,
                         "chapter entry gate closes during argument echo");
                     d.TogglePause();Check(d.Paused,"first play pause supported");d.Interrupt();
@@ -563,7 +597,8 @@ public static class KZChapter02Tests
                 case 211:
                     if(!d.IsEcho)return;
                     if(!ViewAtVantage())return;
-                    Check(true,"east echo pulls the view to the serialized vantage");
+                    Check(GameObject.Find("KZ_MainlineTheatre").transform.Find("Echo1992/1992辉煌").gameObject.activeInHierarchy,
+                        "east-door echo after resume shows the original chapter one theatre");
                     Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)>90f,
                         "chapter entry gate closes during east-door echo");
                     Check(FramingOk(),"east echo vantage frames the run, latch, knock and door without occlusion");
@@ -572,6 +607,8 @@ public static class KZChapter02Tests
                         "focus-loss interrupt restores the saved viewpoint and keeps the controller clear");
                     Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)<.1f,
                         "focus loss restores entry gate progress");
+                    Check(GameObject.Find("KZ_MainlineTheatre").transform.Find("Reality2004").gameObject.activeInHierarchy,
+                        "interrupting the east-door echo restores the 2004 theatre");
                     stage=212;break;
                 case 212:
                     d.BeginEcho(true);
@@ -614,6 +651,8 @@ public static class KZChapter02Tests
                     Check(Quaternion.Angle(d.gatePivot.localRotation,openEntryGate)<.1f,
                         "completed east-door echo restores entry gate progress");
                     Check(ViewRestored(),"east echo ends back at the saved viewpoint");
+                    Check(GameObject.Find("KZ_MainlineTheatre").transform.Find("Reality2004").gameObject.activeInHierarchy,
+                        "completing the east-door echo restores the 2004 theatre");
                     Check(CapsuleClear(),"east echo keeps the controller clear after the performance");
                     Close();stage=23;break;
                 case 23:

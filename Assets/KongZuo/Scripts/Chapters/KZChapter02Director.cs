@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using UnityEngine;
@@ -17,11 +18,13 @@ namespace KongZuo
         public Transform entryFocus;
         public KZChapter02Echo actors;
         public Light echoLight, hintLight;
+        [SerializeField] private Transform[] realityScenery;
         public AudioSource echoAudio;
         public ParticleSystem smoke;
         public KZChapter02Evidence eastLock;
         public KZChapter02Evidence[] evidence;
-        public string photoFile = "Chapter02-east-lock.png";
+        internal const string DefaultPhotoFile = "Chapter02-east-lock.png";
+        public string photoFile = DefaultPhotoFile;
         public bool IsBusy => busy;
         public bool IsReplay => busy && replay;
         public bool IsEcho => busy && echoRunning;
@@ -35,10 +38,21 @@ namespace KongZuo
         KZGameSession session;
         KZChapter02Progress progress;
         Quaternion gateClosed;
+        public Vector3 drawerOpenOffset = Vector3.back * .2f;
+        public Vector3 latchOpenOffset = Vector3.right * .045f;
         Vector3 drawerClosed, latchClosed;
+        Quaternion cacheClosed;
+        public Vector3 cacheSlideOffset;
+        Vector3 cacheClosedPosition;
+        Vector3 drawerTarget, cacheTarget;
+        bool mechanismsReady;
         Coroutine sequence;
         bool busy, replay, echoRunning, eastEcho, endingScheduled;
         bool gateClosedForEcho;
+        bool echoTheatreActive, fogBeforeEcho;
+        Color ambientBeforeEcho;
+        readonly List<Renderer> hiddenRealityRenderers = new();
+        readonly List<Light> hiddenRealityLights = new();
         bool requiresChapterOne;
         float idleSeconds;
         int hintStage;
@@ -51,17 +65,21 @@ namespace KongZuo
         Vector2 echoLook;
         float echoViewT;
         bool echoViewActive;
-        public string PhotoPath => Path.Combine(Application.persistentDataPath, photoFile);
+        public string PhotoPath => Path.Combine(Application.persistentDataPath,
+            KZGameSession.EnsureExists().GetPhotoFileName(photoFile));
         bool Has(string f) => session.HasFlag(f);
         void Mark(string f) => session.TryAddFlag(f);
         public bool HasProgress(string f) => session != null && Has(f);
         void Awake()
         {
+            KZMainlineTheatre.EnsureLoaded(gameObject.scene);
+            KZMainlineTheatre.SetEcho(false);
             Current=this; session=KZGameSession.EnsureExists();
             progress=new KZChapter02Progress(session.HasFlag,Mark);
             if(gatePivot!=null)gateClosed=gatePivot.localRotation;
             if(drawer!=null)drawerClosed=drawer.localPosition;
             if(latch!=null)latchClosed=latch.localPosition;
+            if(cachePanel!=null){cacheClosed=cachePanel.localRotation;cacheClosedPosition=cachePanel.localPosition;}
         }
         void OnEnable()
         {
@@ -128,7 +146,7 @@ namespace KongZuo
         }
         void Update()
         {
-            if (requiresChapterOne) return;
+            if (requiresChapterOne || KZPauseMenu.BlocksInput) return;
             Reconcile();
             if(IsEcho)
             {
@@ -248,9 +266,19 @@ namespace KongZuo
         void RestoreProps()
         {
             RestoreGatePose();
-            if(drawer!=null)drawer.localPosition=drawerClosed+(Has(KZChapter02Flags.Drawer)?Vector3.back*.2f:Vector3.zero);
-            if(latch!=null)latch.localPosition=latchClosed+(Has(KZChapter02Flags.Latch)?Vector3.right*.045f:Vector3.zero);
-            if(cachePanel!=null)cachePanel.localRotation=Quaternion.Euler(0,Has(KZChapter02Flags.Cache)?100:0,0);
+            if(drawer!=null)drawerTarget=drawerClosed+(Has(KZChapter02Flags.Drawer)?drawerOpenOffset:Vector3.zero);
+            if(latch!=null)latch.localPosition=latchClosed+(Has(KZChapter02Flags.Latch)?latchOpenOffset:Vector3.zero);
+            if(cachePanel!=null)
+            {
+                cacheTarget=cacheClosedPosition+(Has(KZChapter02Flags.Cache)?cacheSlideOffset:Vector3.zero);
+                cachePanel.localRotation=cacheSlideOffset.sqrMagnitude>.000001f?cacheClosed:cacheClosed*Quaternion.Euler(0,Has(KZChapter02Flags.Cache)?100:0,0);
+            }
+            if(!mechanismsReady)
+            {
+                if(drawer!=null)drawer.localPosition=drawerTarget;
+                if(cachePanel!=null)cachePanel.localPosition=cacheTarget;
+                mechanismsReady=true;
+            }
             foreach(var e in evidence)
             {
                 if(e==null)continue;
@@ -281,6 +309,11 @@ namespace KongZuo
         }
         void LateUpdate()
         {
+            if(mechanismsReady)
+            {
+                if(drawer!=null)drawer.localPosition=Vector3.MoveTowards(drawer.localPosition,drawerTarget,Time.deltaTime*.7f);
+                if(cachePanel!=null)cachePanel.localPosition=Vector3.MoveTowards(cachePanel.localPosition,cacheTarget,Time.deltaTime*.7f);
+            }
             if(!echoViewActive)return;
             if(!IsEcho||echoCamera==null||doorView==null){echoViewActive=false;return;}
             if(echoViewT<1f)echoViewT=Mathf.Min(1f,echoViewT+Time.deltaTime/Mathf.Max(.1f,echoViewBlend));
@@ -302,26 +335,80 @@ namespace KongZuo
             gateClosedForEcho = true;
             RestoreGatePose();
             Mark(east?KZChapter02Flags.EastStarted:KZChapter02Flags.ArgumentStarted);
-            player.BeginObservation();actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
-            echoLight.enabled=true;if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
             bool complete=false;
             try
             {
+                // Capture/freeze the player before switching off the current era floor.
+                player.BeginObservation();
+                EnterEchoTheatre();
+                actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
+                echoLight.enabled=true;if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {
                     Subtitle=string.IsNullOrEmpty(beat.speaker)?beat.subtitle:beat.speaker+"："+beat.subtitle;
                     Transcript+=Subtitle+"\n";actors.BeginBeat(beat.motion);
                     if(beat.audio!=null&&echoAudio!=null)echoAudio.PlayOneShot(beat.audio);
                     for(float t=0;t<Mathf.Max(.1f,beat.seconds);)
-                    {if(!Paused){t+=Time.deltaTime;actors.Animate(beat.motion,Mathf.Clamp01(t/beat.seconds));}yield return null;}
+                    {if(!Paused){t+=Time.deltaTime;actors.Animate(beat.motion,Mathf.Clamp01(t/Mathf.Max(.1f,beat.seconds)),Mathf.Max(.1f,beat.seconds));}yield return null;}
                 }
                 complete=true;
             }
             finally{CleanupEcho();}
             if(complete)EchoSummary(east);
         }
+        void EnterEchoTheatre()
+        {
+            if (KZMainlineTheatre.Instance == null) return;
+
+            fogBeforeEcho = RenderSettings.fog;
+            ambientBeforeEcho = RenderSettings.ambientLight;
+            echoTheatreActive = true;
+            KZMainlineTheatre.SetEcho(true);
+            RenderSettings.fog = false;
+            RenderSettings.ambientLight = KZMainlineTheatre.EchoAmbientLight;
+
+            // Scene-local dressing overlaps the shared 1992 model. Keep the chapter's colliders
+            // and leave performance objects such as the actors and east door outside these groups.
+            foreach (var sceneRoot in gameObject.scene.GetRootGameObjects())
+                if (sceneRoot.name == KZMainlineTheatre.BuildingName) HideRealityScenery(sceneRoot.transform);
+            foreach (var root in realityScenery) HideRealityScenery(root);
+        }
+
+        void HideRealityScenery(Transform root)
+        {
+            if (root == null) return;
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer.forceRenderingOff) continue;
+                renderer.forceRenderingOff = true;
+                hiddenRealityRenderers.Add(renderer);
+            }
+            foreach (var light in root.GetComponentsInChildren<Light>(true))
+            {
+                if (!light.enabled) continue;
+                light.enabled = false;
+                hiddenRealityLights.Add(light);
+            }
+        }
+
+        void RestoreEchoTheatre()
+        {
+            if (!echoTheatreActive) return;
+            echoTheatreActive = false;
+            KZMainlineTheatre.SetEcho(false);
+            RenderSettings.fog = fogBeforeEcho;
+            RenderSettings.ambientLight = ambientBeforeEcho;
+            foreach (var renderer in hiddenRealityRenderers)
+                if (renderer != null) renderer.forceRenderingOff = false;
+            hiddenRealityRenderers.Clear();
+            foreach (var light in hiddenRealityLights)
+                if (light != null) light.enabled = true;
+            hiddenRealityLights.Clear();
+        }
+
         void CleanupEcho()
         {
+            RestoreEchoTheatre();
             gateClosedForEcho = false;
             if (session != null) RestoreGatePose();
             echoViewActive=false;

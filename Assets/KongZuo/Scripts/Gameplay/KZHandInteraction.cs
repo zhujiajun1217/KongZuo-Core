@@ -67,7 +67,7 @@ namespace KongZuo
             NormalizeModel(visual.GetComponentsInChildren<Renderer>(true));
             inspectRotation=Quaternion.Euler(definition.inspectEuler);
             visual.localRotation=inspectRotation;visual.localPosition=new Vector3(-.18f,-.28f,.45f);
-            alignmentFade=0;State=KZHandState.Aligning;hands.Show(true);hands.Play("Inspect");
+            alignmentFade=0;State=KZHandState.Aligning;hands.Play("Inspect");
             hands.poseWeight=1;hands.curl=definition.fingerCurl;
         }
         public void EndPhotoReference(){if(State==KZHandState.Aligning)CleanHands();}
@@ -176,7 +176,7 @@ namespace KongZuo
                     visual.SetPositionAndRotation(worldPosition,worldRotation);
                     foreach(var r in renderers)r.enabled=false;
                 }
-                hands.Show(true);hands.Play("Reach");hands.poseWeight=0;
+                hands.Play("Reach");hands.poseWeight=0;
                 float reach=fromBag?.2f:definition.reachSeconds;
                 for(float t=0;t<reach;t+=Time.deltaTime)
                 {hands.poseWeight=Mathf.SmoothStep(0,1,t/reach);SetHands();yield return null;}
@@ -269,7 +269,7 @@ namespace KongZuo
         void CleanHands()
         {
             if(held!=null)Destroy(held);held=null;visual=null;
-            if(hands!=null){hands.Show(false);hands.Play("Idle");hands.poseWeight=0;}
+            if(hands!=null){hands.Play("Idle");hands.poseWeight=0;}
             State=KZHandState.Idle;blockedFrame=Time.frameCount+1;
             if(!KZInventoryUI.IsOpen){Cursor.lockState=Application.isFocused?oldLock:CursorLockMode.None;Cursor.visible=Application.isFocused?oldVisible:true;}
             source=null;definition=null;record=null;

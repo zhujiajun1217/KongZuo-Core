@@ -19,9 +19,10 @@ namespace KongZuo
         Vector3 leftPosition,rightPosition;
         Quaternion leftRotation,rightRotation;
         bool hasTargets;
-        public void Show(bool show)
+        public void Hide()
         {
-            foreach(var renderer in skins)if(renderer!=null)renderer.enabled=show;
+            foreach (var renderer in skins)
+                if (renderer != null) renderer.enabled = false;
         }
         public void Play(string state) { if(animator!=null&&animator.isActiveAndEnabled&&animator.runtimeAnimatorController!=null)animator.CrossFadeInFixedTime(state,.08f); }
         public void Target(Vector3 left,Quaternion lr,Vector3 right,Quaternion rr,KZGripStyle style)
@@ -30,7 +31,7 @@ namespace KongZuo
         {
             fingerBasesLeft=System.Array.ConvertAll(leftFingers,t=>t.localRotation);
             fingerBasesRight=System.Array.ConvertAll(rightFingers,t=>t.localRotation);
-            Show(false);
+            Hide();
         }
         void LateUpdate()
         {

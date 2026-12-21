@@ -50,6 +50,7 @@ namespace KongZuo
 
         void Update()
         {
+            if (KZPauseMenu.BlocksInput) return;
             if (IsOpen)
             {
                 if (KZInput.ConsumeEscape()) Close();

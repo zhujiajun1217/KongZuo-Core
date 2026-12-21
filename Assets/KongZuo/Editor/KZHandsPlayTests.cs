@@ -118,7 +118,7 @@ public static class KZHandsPlayTests
                     if(!driver.IsInspecting)return;
                     Check(KZHud.HasReadingPage&&driver.HeldModel!=null,"held scene model and reading UI coexist");
                     Check(borrowed.Visuals.All(r=>!r.enabled),"world source hidden while held");
-                    Check(driver.hands.skins.Any(s=>s.enabled),"visible arms during inspection");
+                    Check(driver.hands.skins.All(s=>!s.enabled),"hidden arms during inspection");
                     foreach(var skin in driver.hands.skins)report.AppendLine("SKIN "+skin.name+" materials="+string.Join(",",skin.sharedMaterials.Select(m=>m.name)));
                     Check(driver.HeldModel.GetComponentsInChildren<KZInteractable>(true).Length==0&&driver.HeldModel.GetComponentsInChildren<Collider>(true).Length==0,"visual clone cannot duplicate story triggers or colliders");
                     Check(driver.view.GetUniversalAdditionalCameraData().cameraStack.Any(c=>c!=null&&c.name=="第一人称手部摄像机"),"URP hand overlay avoids world surface clipping");
