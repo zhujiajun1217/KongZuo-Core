@@ -2,13 +2,15 @@ using UnityEngine;
 
 namespace KongZuo
 {
-    // Explicit temporary actors. Animation can be replaced without changing story flags.
+    // The story director owns time, pauses, skip and replay. Keep the original fallback slots.
     public sealed class KZChapter02Echo : MonoBehaviour
     {
         public Transform shen, xu, shenWrist, xuHand, bag;
         public Transform argumentOrigin, eastOrigin;
         Vector3 fromShen, fromXu, wristLocal, handLocal;
         bool atDoor;
+        KZArgument61 pair;
+        bool playingPair;
         KZShenYun eastPerformer;
         Vector3 eastStart, eastStop;
         Quaternion eastFacing;
@@ -17,6 +19,8 @@ namespace KongZuo
         public void Prepare(bool east)
         {
             atDoor = east;
+            playingPair = false;
+            pair?.Hide();
             if (eastPerformer) eastPerformer.gameObject.SetActive(false);
             shen.gameObject.SetActive(true);
             transform.SetPositionAndRotation((east ? eastOrigin : argumentOrigin).position,
@@ -30,6 +34,22 @@ namespace KongZuo
             shenWrist.localPosition = wristLocal; xuHand.localPosition = handLocal;
             bag.gameObject.SetActive(!east);
             if (east) PrepareEastPerformer();
+            else
+            {
+                if (pair == null) pair = new KZArgument61();
+                try { playingPair = pair.Prepare(transform, bag); }
+                catch (System.Exception e)
+                {
+                    pair.Hide();
+                    Debug.LogException(e, this);
+                }
+                if (playingPair)
+                {
+                    shen.gameObject.SetActive(false);
+                    xu.gameObject.SetActive(false);
+                }
+                else Debug.LogWarning("[空座] 双人资源未就绪，继续使用原争执占位。", this);
+            }
         }
 
         void PrepareEastPerformer()
@@ -110,9 +130,17 @@ namespace KongZuo
         }
 
         public void BeginBeat(KZChapter02Motion motion)
-        { fromShen = shen.localPosition; fromXu = xu.localPosition; }
+        {
+            if (playingPair) { pair.Begin(motion); return; }
+            fromShen = shen.localPosition; fromXu = xu.localPosition;
+        }
         public void Animate(KZChapter02Motion motion, float t, float duration = 1f)
         {
+            if (playingPair)
+            {
+                pair.Animate(motion, Mathf.Clamp01(t), Mathf.Max(.1f, duration));
+                return;
+            }
             if (atDoor && eastPerformer && eastPerformer.gameObject.activeSelf)
             {
                 AnimateEast(motion, t, Mathf.Max(.1f, duration));
@@ -146,6 +174,8 @@ namespace KongZuo
         }
         public void Hide()
         {
+            playingPair = false;
+            pair?.Hide();
             if (eastPerformer) eastPerformer.gameObject.SetActive(false);
             gameObject.SetActive(false);
         }

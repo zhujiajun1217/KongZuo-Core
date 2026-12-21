@@ -1,17 +1,16 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Animations;
-using UnityEngine.Playables;
 
 namespace KongZuo
 {
     [DisallowMultipleComponent]
     public sealed class KZShenYun : MonoBehaviour
     {
-        const string ModelPath = "ShenYun/ShenYun";
-        internal const float Scale = 1.076f;
-        internal const float SeatStart = .46002f;
+        const string ModelPath = "KZCast61/Solo";
+        // World scale is set once. The pose, not renderer bounds, determines height.
+        internal const float Scale = KZCastFit61.SoloScale;
+        internal const float SeatStart = .42753f * Scale;
         internal const float Stride = .955f * Scale;
         internal const float DoorDistance = .478f * Scale;
 
@@ -30,9 +29,8 @@ namespace KongZuo
         SkinnedMeshRenderer face;
         SkinnedMeshRenderer dress;
         int drape = -1;
-        PlayableGraph graph;
-        AnimationClipPlayable sample;
-        AnimationClip active;
+        GameObject instance;
+        KZCastFit61.SeatSolver seated;
         Transform finger;
         Transform cuff;
         Transform key;
@@ -43,14 +41,6 @@ namespace KongZuo
         Vector3 gripOffset;
         Quaternion gripRotation;
         bool ready;
-        Transform seatedModel, seatedPelvis;
-        Vector3 normalScale, normalPosition;
-        internal void FitLargeSeat(float weight) {
-            if (!seatedModel || !seatedPelvis) return;
-            Vector3 pivot=seatedPelvis.position;
-            seatedModel.localScale=normalScale*Mathf.Lerp(1f,1.43f,weight);
-            seatedModel.position+=pivot-seatedPelvis.position;
-        }
         float shadowTime;
 
         public void SetPrologue() => prologue = true;
@@ -58,9 +48,11 @@ namespace KongZuo
         internal bool Prepare()
         {
             if (ready) return true;
-            var source = Resources.Load<GameObject>(ModelPath);
+            string path = ModelPath;
+            var source = Resources.Load<GameObject>(path);
+            if (!source) { path = "ShenYun/ShenYun"; source = Resources.Load<GameObject>(path); }
             if (source == null) return Missing("角色 FBX");
-            AnimationClip[] imported = Resources.LoadAll<AnimationClip>(ModelPath);
+            AnimationClip[] imported = Resources.LoadAll<AnimationClip>(path);
             foreach (var clip in imported)
             {
                 if (clip.name.StartsWith("__preview__", StringComparison.Ordinal)) continue;
@@ -81,19 +73,15 @@ namespace KongZuo
                 }
             }
             if (clips.Count != 4) return Missing("动作片段");
-            var model = Instantiate(source, transform, false);
-            model.name = "ExternalModel";
-            model.transform.localPosition = Vector3.zero;
-            model.transform.localScale *= Scale;
-            var bounds = new Bounds();
-            bool first = true;
-            foreach (var r in model.GetComponentsInChildren<Renderer>(true))
-            { if (first) { bounds = r.bounds; first = false; } else bounds.Encapsulate(r.bounds); }
-            if (!first && bounds.size.y > .1f) model.transform.localScale *= 1.72f / bounds.size.y;
+            var anchor = new GameObject("ExternalModel").transform;
+            anchor.SetParent(transform, false);
+            anchor.localScale = Vector3.one * Scale;
+            var model = Instantiate(source, anchor, false);
+            instance = model;
             animator = model.GetComponent<Animator>();
-            if (!animator) animator = model.AddComponent<Animator>();
-            animator.applyRootMotion = false;
-            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            if (animator) animator.enabled = false;
+            if (path == ModelPath) KZCastFit61.Dress(model);
+            clips["Idle"].SampleAnimation(instance, 0f);
 
             Transform origin = null, front = null;
             foreach (Transform part in model.GetComponentsInChildren<Transform>(true))
@@ -119,12 +107,20 @@ namespace KongZuo
             if (!front || !origin || !face || !dress || drape < 0 || !finger || !cuff)
             {
                 model.SetActive(false);
-                Destroy(model);
+                Destroy(anchor.gameObject);
                 return Missing("骨骼、朝向标记或蒙皮");
             }
             Vector3 forward = transform.InverseTransformVector(front.position - origin.position);
-            model.transform.localRotation = Quaternion.FromToRotation(forward.normalized, Vector3.forward)
-                                            * model.transform.localRotation;
+            anchor.localRotation = Quaternion.FromToRotation(forward.normalized, Vector3.forward);
+            anchor.localPosition -= transform.InverseTransformPoint(origin.position);
+            seated = new KZCastFit61.SeatSolver(model.transform);
+            if (!seated.Ready)
+            {
+                anchor.gameObject.SetActive(false);
+                Destroy(anchor.gameObject);
+                return Missing("腿部关节");
+            }
+
             for (int i = 0; i < face.sharedMesh.blendShapeCount; i++)
             {
                 string name = face.sharedMesh.GetBlendShapeName(i);
@@ -132,13 +128,7 @@ namespace KongZuo
             }
 
             foreach (Transform child in transform)
-                if (child != model.transform) child.gameObject.SetActive(false);
-            seatedModel=model.transform;
-            normalScale=seatedModel.localScale;
-            normalPosition=seatedModel.localPosition;
-            foreach(var part in model.GetComponentsInChildren<Transform>(true))
-                if(part.name.EndsWith("Hips",StringComparison.OrdinalIgnoreCase) ||
-                   part.name.EndsWith("Pelvis",StringComparison.OrdinalIgnoreCase)) { seatedPelvis=part; break; }
+                if (child != anchor) child.gameObject.SetActive(false);
             ready = true;
             if (prologue) transform.position += SeatOffset;
             return true;
@@ -146,7 +136,7 @@ namespace KongZuo
 
         bool Missing(string part)
         {
-            Debug.LogError("[空座] 沈芸缺少" + part + "，请检查 ShenYun.fbx 的导入结果。", this);
+            Debug.LogError("[空座] 沈芸缺少" + part + "，请检查 Cast61 的 Solo.fbx 导入设置。", this);
             return false;
         }
 
@@ -162,12 +152,6 @@ namespace KongZuo
             if (!ready || !prologue) return;
             shadowTime += Time.deltaTime;
             Pose("Seat07", SeatFrame + .22f * (1f - Mathf.Cos(shadowTime * 1.6f)));
-        }
-
-        void OnDisable()
-        {
-            if (graph.IsValid()) graph.Destroy();
-            active = null;
         }
 
         internal void BindKey(Transform slot, Vector3 anchor)
@@ -218,31 +202,19 @@ namespace KongZuo
         internal void Pose(string take, float time)
         {
             if (!ready || !isActiveAndEnabled) return;
-            if(seatedModel) {
-                seatedModel.localScale=normalScale;
-                seatedModel.localPosition=normalPosition;
-            }
             AnimationClip clip = clips[take];
-            if (active != clip)
-            {
-                if (graph.IsValid()) graph.Destroy();
-                graph = PlayableGraph.Create("KZ / ShenYun");
-                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
-                sample = AnimationClipPlayable.Create(graph, clip);
-                sample.SetApplyFootIK(false);
-                var output = AnimationPlayableOutput.Create(graph, "Performance", animator);
-                output.SetSourcePlayable(sample);
-                graph.Play();
-                active = clip;
-            }
+            seated.Restore();
             float t = take == "Walk" || take == "Idle" ? Mathf.Repeat(time, clip.length) :
                 Mathf.Clamp(time, 0, clip.length);
-            sample.SetTime(t);
-            graph.Evaluate(0);
+            clip.SampleAnimation(instance, t);
             bool sitting = take == "Seat07";
             if (drape >= 0)
                 dress.SetBlendShapeWeight(drape, sitting ? 100f * DrapeAt(t) : 0);
-            if (sitting) MoveKey(t);
+            if (sitting)
+            {
+                seated.Place(t);
+                MoveKey(t);
+            }
 
             bool panic = take == "EastKnock";
             float blink = Mathf.Clamp01(1f - Mathf.Abs(Mathf.Repeat(time, 3.3f) - 1.08f) / .078f);
