@@ -408,18 +408,19 @@ namespace KongZuo.EditorTools
                 new Vector3(0f, .02f, 6.8f), redMat);
             director.anomalyShadow = shadow;
             shadow.SetActive(false);
+            shadow.AddComponent<KZShenYun>().SetPrologue();
 
             GameObject program = Prop("新出现的旧节目单", KZActionKind.Program,
-                "一九九二年七月十七日\n长明戏楼\n周明生留座戏\n\n" +
-                "纸张像是刚刚被谁放在这张椅子上的。",
+                "长明戏楼 · 周明生留座戏\n1992年7月17日\n\n留座　第一排七座\n散场三声锣之前，请勿占座或取物。",
                 new Vector3(.14f, .66f, 6.94f), new Vector3(.65f, .06f, .43f), paperMat);
+            program.GetComponent<KZInteractable>().displayName = "七号座上的纸条 · 旧节目单";
             director.programProp = program;
             program.SetActive(false);
 
             Trigger("观众厅出入检测", KZZone.Audience,
                 new Vector3(0f, 1.4f, 0f), new Vector3(17f, 3.4f, 16f));
             Trigger("靠近第一排的人影消失", KZZone.ApproachSeat,
-                new Vector3(0f, 1.4f, 5.0f), new Vector3(17f, 3.4f, 5.7f));
+                new Vector3(0f, 1.4f, 8.4f), new Vector3(17f, 3.4f, 2.4f));
         }
 
         private static void BuildChapter01()
@@ -478,6 +479,7 @@ namespace KongZuo.EditorTools
             GameObject actress = ShadowFigure("沈芸_演出占位_可替换Timeline",
                 group.transform, new Vector3(5.9f, .8f, 12f), redMat);
             director.echoActress = actress.transform;
+            actress.AddComponent<KZShenYun>();
 
             GameObject keys = Block("周明生的钥匙_残响", new Vector3(0f, .68f, 6.98f),
                 new Vector3(.24f, .12f, .12f), goldMat);

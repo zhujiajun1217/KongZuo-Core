@@ -17,7 +17,7 @@ namespace KongZuo
             var d=KZChapter02Director.Current;if(d==null)return;
             if(d.EndingVisible)
             {
-                Fill(new Rect(0,0,w,h),new Color(.015f,.018f,.017f,1));
+                KZUiTheme.DrawBackdrop(new Rect(0,0,w,h));
                 var style=new GUIStyle(titleStyle){alignment=TextAnchor.MiddleCenter};
                 GUI.Label(new Rect(80,h*.40f,w-160,80),d.data.endingLine,style);
                 GUI.Label(new Rect(80,h*.57f,w-160,80),d.data.endingTitle,style);return;
@@ -25,13 +25,13 @@ namespace KongZuo
             if(!d.IsEcho)return;
             if(!string.IsNullOrEmpty(d.Subtitle))
             {
-                Rect r=new Rect(w*.5f-490,h-185,980,94);Fill(r,new Color(.015f,.018f,.017f,.93f));
+                Rect r=new Rect(w*.5f-490,h-185,980,94);Fill(r,KZUiTheme.Panel);
                 GUI.Label(new Rect(r.x+22,r.y+15,r.width-44,r.height-20),d.Subtitle,bodyStyle);
             }
             GUI.Label(new Rect(28,h-72,1000,40),"1992年残响 · 临时人物演出，正式动作与配音待制作 · Esc 暂停／重播退出",smallStyle);
             if(d.Paused)
             {
-                Fill(new Rect(0,0,w,h),new Color(.01f,.015f,.012f,.92f));
+                KZUiTheme.DrawBackdrop(new Rect(0,0,w,h));
                 var area=new Rect(w*.5f-470,90,940,h-180);Sheet(area);
                 GUI.Label(new Rect(area.x+30,area.y+30,880,40),d.SkipConfirmation?"确认跳过这段残响？":"残响已暂停 · 字幕回看",titleStyle);
                 TextBody(new Rect(area.x+30,area.y+100,880,area.height-230),d.SkipConfirmation?"跳过后将展示关键动作摘要。阅读摘要并返回2004年后，才记录残响完成。":d.Transcript);

@@ -157,16 +157,12 @@ namespace KongZuo
             }
             if(busy||EndingVisible||KZHud.IsModal||KZHandInteraction.BlocksWorld||KZInventoryUI.IsOpen||Cursor.lockState!=CursorLockMode.Locked)return;
             idleSeconds+=Time.deltaTime;
-            if(idleSeconds>=45&&hintStage<1)
-            {
-                hintStage=1;if(hintLight!=null){var target=HintTarget();if(target!=null){hintLight.transform.position=target.position+Vector3.up*.2f;hintLight.enabled=true;}}
-            }
-            if(idleSeconds>=data.gentleHintSeconds&&hintStage<2){hintStage=2;KZHud.ShowToast(PreciseHint(),7);}
+            // Automatic exploration hints are handled by KZExplorationHints.
             if(progress.CoreReady&&eastLock!=null)
             {
                 var cam=player.GetComponentInChildren<Camera>();
                 if(!Has(KZChapter02Flags.Sound)&&Vector3.Distance(player.transform.position,eastLock.transform.position)<data.doorSoundDistance)
-                {Mark(KZChapter02Flags.Sound);KZAudioFeedback.PlayCue(KZSoundCue.Door);KZHud.ShowToast("[东端工作门内侧：门闩轻响，通廊声音骤然变远]",6);}
+                {Mark(KZChapter02Flags.Sound);KZAudioFeedback.PlayCue(KZSoundCue.Latch);KZHud.ShowToast("[东端工作门内侧：门闩轻响，通廊声音骤然变远]",6);}
                 if(Has(KZChapter02Flags.East)&&Has(KZChapter02Flags.Lock)&&!Has(KZChapter02Flags.Photo)&&KZInput.Photo())
                 {
                     if(LookingAtLock(cam))sequence=StartCoroutine(RecordPhoto());
@@ -225,18 +221,25 @@ namespace KongZuo
             string id=item.evidenceId;
             if(id=="gate")
             {
-                if(!Has(KZChapter02Flags.Key)){KZHud.ShowToast("普通维修锁。临时维修钥匙在舞台右侧通道工具箱，找到后返回这扇门。");return;}
+                if(!Has(KZChapter02Flags.Key)){KZAudioFeedback.PlayCue(KZSoundCue.Latch);KZHud.ShowToast("普通维修锁。临时维修钥匙在舞台右侧通道工具箱，找到后返回这扇门。");return;}
                 if(Has(KZChapter02Flags.Open)){KZHud.ShowToast("普通工作区已开放。档案室、配电室和地下楼梯仍然关闭。");return;}
                 sequence=StartCoroutine(OpenGate());return;
             }
             if(id=="drawer")
-            {Mark(KZChapter02Flags.Drawer);RestoreProps();KZAudioFeedback.PlayCue(KZSoundCue.Door);KZHud.ShowToast("[木轨摩擦] 右抽屉里露出一张便签，可以拿起翻面。");return;}
+            {
+                if(session.TryAddFlag(KZChapter02Flags.Drawer)) KZAudioFeedback.PlayCue(KZSoundCue.Drawer);
+                RestoreProps();
+                KZHud.ShowToast("[木轨摩擦] 右抽屉里露出一张便签，可以拿起翻面。");return;}
             if(id=="latch")
-            {Mark(KZChapter02Flags.Latch);RestoreProps();KZAudioFeedback.PlayCue(KZSoundCue.Key);KZHud.ShowToast("[铜扣轻响] 铜扣已经向右拨开。现在可以打开镜背小背板。");return;}
+            {
+                if(session.TryAddFlag(KZChapter02Flags.Latch)) KZAudioFeedback.PlayCue(KZSoundCue.Latch);
+                RestoreProps();
+                KZHud.ShowToast("[铜扣轻响] 铜扣已经向右拨开。现在可以打开镜背小背板。");return;}
             if(id=="cache")
             {
                 if(!Has(KZChapter02Flags.Latch)){KZHud.ShowToast("背板被右侧铜扣扣住，铜扣右边有擦亮的弧痕。");return;}
-                Mark(KZChapter02Flags.Cache);RestoreProps();KZHud.ShowToast(Has(KZChapter02Flags.Program)?"这里只剩节目册留下的灰印。":"小背板打开，旧节目册在镜后的浅储物槽里。");return;
+                if(session.TryAddFlag(KZChapter02Flags.Cache)) KZAudioFeedback.PlayCue(KZSoundCue.Drawer);
+                RestoreProps();KZHud.ShowToast(Has(KZChapter02Flags.Program)?"这里只剩节目册留下的灰印。":"小背板打开，旧节目册在镜后的浅储物槽里。");return;
             }
             if(id=="redThread")
             {if(!progress.CanArgument)KZHud.ShowToast("先阅读购票凭证和未寄信的正面，记下沈芸的离镇计划。");else BeginEcho(false);return;}
@@ -248,7 +251,7 @@ namespace KongZuo
                 return;
             }
             var doc=data.Find(id);if(doc==null){KZHud.ShowToast("此处资料未配置。");return;}
-            KZAudioFeedback.PlayCue(id=="maintenance"?KZSoundCue.Key:KZSoundCue.Paper);
+            if(!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(id=="maintenance"?KZSoundCue.Key:KZSoundCue.Paper);
             KZHud.ShowPage(doc.title,doc.front);
         }
         IEnumerator OpenGate()
@@ -346,7 +349,7 @@ namespace KongZuo
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {
                     Subtitle=string.IsNullOrEmpty(beat.speaker)?beat.subtitle:beat.speaker+"："+beat.subtitle;
-                    Transcript+=Subtitle+"\n";actors.BeginBeat(beat.motion);
+                    Transcript+=Subtitle+"\n";actors.BeginBeat(beat.motion, beat.audio == null || echoAudio == null);
                     if(beat.audio!=null&&echoAudio!=null)echoAudio.PlayOneShot(beat.audio);
                     for(float t=0;t<Mathf.Max(.1f,beat.seconds);)
                     {if(!Paused){t+=Time.deltaTime;actors.Animate(beat.motion,Mathf.Clamp01(t/Mathf.Max(.1f,beat.seconds)),Mathf.Max(.1f,beat.seconds));}yield return null;}

@@ -33,6 +33,9 @@ namespace KongZuo
         private KZGameSession session;
         private bool busy;
         private bool echoInProgress;
+        private bool dimming;
+        private float lampBeforeDim;
+        public float AuditoriumDarkness { get; private set; }
         private KZShenYun performer;
         private bool originalFog;
         private float originalLampIntensity;
@@ -47,29 +50,35 @@ namespace KongZuo
         {
             get
             {
-                if (session == null) return "载入剧情中";
-                if (isPrologue)
+                if(session==null)return "等待调查开始";
+                if(isPrologue)
                 {
-                    if (!Has(KZFlags.Worksheet)) return "查看拆楼前资产清点表";
-                    if (!Has(KZFlags.Door)) return "打开正门，进入长明戏楼";
-                    if (!Has(KZFlags.Phone)) return "到办公室接听电话";
-                    if (!Has(KZFlags.Seat)) return "调查观众厅的第一排七座";
-                    if (!Has(KZFlags.Register)) return "前往售票口核对1992年的座位登记表";
-                    if (!Has(KZFlags.AnomalyStarted)) return "离开观众厅后，从前厅重新进入";
-                    if (!Has(KZFlags.AnomalyResolved)) return "靠近第一排，确认刚才的人影";
-                    if (!Has(KZFlags.Program)) return "查看新出现的1992年节目单";
-                    return "序章完成，准备进入第一章";
+                    if(!Has(KZFlags.Worksheet))return "查看戏楼前资产清点表";
+                    if(!Has(KZFlags.Phone))return DelayedExplorationObjective("自由探索戏楼","p.phone","推开戏楼正门，到前厅办公室接听正在响的电话。");
+                    if(!Has(KZFlags.Seat))return DelayedExplorationObjective("自由探索戏楼","p.seat","到观众厅探索第一排七号座位。");
+                    if(!Has(KZFlags.Register))return DelayedExplorationObjective("自由探索戏楼","p.register","去售票口核对1992年的座位登记表。");
+                    if(!Has(KZFlags.AnomalyStarted))
+                        return DelayedExplorationObjective("自由探索戏楼",Has(KZFlags.AudienceLeft)?"p.return":"p.foyer",
+                            Has(KZFlags.AudienceLeft)?"从前厅重新进入观众厅，留意第一排。":"回到前厅继续清点资料。");
+                    if(!Has(KZFlags.AnomalyResolved))return "走到舞台前，靠近第一排的人影";
+                    if(!Has(KZFlags.Program))return DelayedExplorationObjective("自由探索戏楼","p.program","检阅第一排七座上的纸条。");
+                    return "本章调查已完成，准备进入下一章";
                 }
-
-                if (!Has(KZFlags.Ritual)) return "在前厅阅读留座戏宣传册";
-                if (!Has(KZFlags.Photo)) return "查看旧合照及背面文字";
-                if (!Has(KZFlags.Ticket)) return "前往售票口调查残缺票根";
-                if (!Has(KZFlags.PhotoAligned)) return "回到观众厅，按 F 对照旧照片与舞台立柱";
-                if (!Has(KZFlags.WorkRecord)) return "到售票资料台前沿，阅读周明生的场务物品记录";
-                if (!Has(KZFlags.RelicIdentified)) return "结合照片和记录判断七号座留下的遗物";
-                if (!Has(KZFlags.EchoFinished)) return "返回第一排七座，调查钥匙曾放置的位置";
-                return "从戏台左侧通路前往后台，开始第二章";
+                if(!Has(KZFlags.Ritual))return DelayedExplorationObjective("自由探索戏楼","c1.ritual","到前厅查看《留座戏》宣传册。");
+                if(!Has(KZFlags.Photo))return DelayedExplorationObjective("自由探索戏楼","c1.photo","查看前厅的旧照片，留意照片正反面。");
+                if(!Has(KZFlags.Ticket))return DelayedExplorationObjective("自由探索戏楼","c1.ticket","到售票口查看同一晚留下的旧票根。");
+                if(!Has(KZFlags.PhotoAligned))return DelayedExplorationObjective("自由探索戏楼","c1.align","回到观众厅，按 F 将旧照片与舞台对位。");
+                if(!Has(KZFlags.WorkRecord))return DelayedExplorationObjective("自由探索戏楼","c1.record","查看前厅的场务物品记录，和旧照片核对。");
+                if(!Has(KZFlags.RelicIdentified))return DelayedExplorationObjective("自由探索戏楼","c1.relic","查看七号座遗物推理记录，核对照片与场务记录。");
+                if(!Has(KZFlags.EchoFinished))return DelayedExplorationObjective("自由探索戏楼","c1.echo","回到第一排七座，再次查看椅面。");
+                return DelayedExplorationObjective(ChapterOneExitHint,"c1.backstage","沿舞台侧边通路到左侧木梯，查看后台工作门。");
             }
+        }
+
+        private static string DelayedExplorationObjective(string fallback,string step,string prompt)
+        {
+            var timer=KZExplorationHints.Current;
+            return timer!=null&&timer.Timer.Step.Id==step&&!string.IsNullOrEmpty(timer.Text)?timer.Text:fallback;
         }
 
         private void OnEnable()
@@ -101,10 +110,13 @@ namespace KongZuo
             if (isPrologue)
             {
                 SetFrontDoorState(Has(KZFlags.Door));
-                if (anomalyShadow != null)
-                    anomalyShadow.SetActive(Has(KZFlags.AnomalyStarted) &&
-                                            !Has(KZFlags.AnomalyResolved));
-                if (programProp != null) programProp.SetActive(Has(KZFlags.AnomalyResolved));
+                RefreshAnomaly();
+                // A save made while the title shot was playing already owns the paper.
+                if (Has(KZFlags.Program) && !Has(KZFlags.PrologueDone))
+                {
+                    StartCoroutine(EnterFirstChapter());
+                    return;
+                }
 
                 if (!Has(KZFlags.Worksheet))
                     KZHud.ShowPage("临槐县文化馆 · 拆除前资产清点表",
@@ -132,7 +144,11 @@ namespace KongZuo
         }
 
         private bool Has(string flag) { return session.HasFlag(flag); }
-        private void Mark(string flag) { session.TryAddFlag(flag); }
+        private void Mark(string flag)
+        {
+            session.TryAddFlag(flag);
+            if(isPrologue&&flag==KZFlags.Worksheet)KZExplorationHints.Current?.RefreshPhone();
+        }
 
         private bool ReadyForAnomaly()
         {
@@ -145,7 +161,7 @@ namespace KongZuo
             switch (item.action)
             {
                 case KZActionKind.Worksheet:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                    if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
                     KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Worksheet));
                     break;
                 case KZActionKind.FrontDoor:
@@ -153,16 +169,18 @@ namespace KongZuo
                         KZHud.ShowToast("先查看手中的清点表。");
                     else
                     {
-                        if (session.TryAddFlag(KZFlags.Door))
-                            StartCoroutine(OpenFrontDoor());
+                        if (!session.TryAddFlag(KZFlags.Door)) break;
                         KZAudioFeedback.PlayCue(KZSoundCue.Door);
+                        StartCoroutine(OpenFrontDoor());
                         KZHud.ShowToast("门轴发出一声沉闷的摩擦声。你进入了戏楼。");
                     }
                     break;
                 case KZActionKind.Phone:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Phone);
+                    KZExplorationHints.Current?.PhonePickedUp();
+                    KZAudioFeedback.PlayCue(KZSoundCue.ReceiverUp);
                     KZHud.ShowPage(item.DisplayName, "你拿起听筒。\n\n" + item.body, () =>
                     {
+                        KZAudioFeedback.PlayCue(KZSoundCue.ReceiverDown);
                         Mark(KZFlags.Phone);
                         KZHud.ShowToast("何文斌挂断了电话。", 2.5f);
                     });
@@ -178,41 +196,43 @@ namespace KongZuo
                     }
                     else if (Has(KZFlags.AnomalyResolved) && !Has(KZFlags.Program))
                     {
-                        ShowFoundProgram();
+                        // Aiming at the chair must still reach for and stow the paper.
+                        if (programProp != null && programProp.TryGetComponent(out KZInteractable paper))
+                            paper.Interact();
                     }
                     else
                     {
-                        KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                        KZAudioFeedback.PlayCue(KZSoundCue.BumpWood);
                         KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Seat));
                     }
                     break;
                 case KZActionKind.Register:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                    if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
                     KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Register));
                     break;
                 case KZActionKind.Program:
                     if (!Has(KZFlags.AnomalyResolved))
                         KZHud.ShowToast("这里暂时还没有节目单。");
-                    else ShowFoundProgram();
+                    else ShowFoundProgram(item);
                     break;
                 case KZActionKind.Ritual:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                    if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
                     KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Ritual));
                     break;
                 case KZActionKind.OldPhoto:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                    if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
                     KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Photo));
                     break;
                 case KZActionKind.Ticket:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                    if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
                     KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Ticket));
                     break;
                 case KZActionKind.SeatRecord:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                    if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
                     KZHud.ShowPage(item.DisplayName, item.body);
                     break;
                 case KZActionKind.WorkRecord:
-                    KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                    if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
                     KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.WorkRecord));
                     break;
                 case KZActionKind.RelicDecision:
@@ -246,34 +266,30 @@ namespace KongZuo
             }
         }
 
-        private void ShowFoundProgram()
+        private void ShowFoundProgram(KZInteractable paper)
         {
-            const string contents = "一九九二年七月十七日\n长明戏楼\n周明生留座戏\n\n" +
-                "纸张像是刚刚被谁放在椅子上的。";
-            KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-            if (Has(KZFlags.PrologueDone))
+            if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+            KZHud.ShowPage(paper.DisplayName, paper.body, () =>
             {
-                KZHud.ShowPage("新出现的旧节目单", contents);
-                return;
-            }
-            KZHud.ShowPage("新出现的旧节目单", contents, () =>
-            {
+                // The held-reading callback runs after the stow animation has committed the item.
+                if (Has(KZFlags.PrologueDone)) return;
                 Mark(KZFlags.Program);
                 StartCoroutine(EnterFirstChapter());
             });
         }
 
+        private void RefreshAnomaly()
+        {
+            bool resolved = Has(KZFlags.AnomalyResolved);
+            if (anomalyShadow != null) anomalyShadow.SetActive(Has(KZFlags.AnomalyStarted) && !resolved);
+            if (programProp != null) programProp.SetActive(resolved && !Has(KZFlags.Program));
+        }
+
         public void AudienceEntered()
         {
-            if (!isPrologue || Has(KZFlags.AnomalyStarted)) return;
+            if (!isPrologue || busy || Has(KZFlags.AnomalyStarted)) return;
             if (Has(KZFlags.AudienceVisited) && Has(KZFlags.AudienceLeft) && ReadyForAnomaly())
-            {
-                if (session.TryAddFlag(KZFlags.AnomalyStarted))
-                {
-                    if (anomalyShadow != null) anomalyShadow.SetActive(true);
-                    KZHud.ShowToast("观众厅暗了一瞬。第一排七座上，似乎坐着一个人……", 6f);
-                }
-            }
+                StartCoroutine(PlayAnomaly(false));
             Mark(KZFlags.AudienceVisited);
         }
 
@@ -287,23 +303,51 @@ namespace KongZuo
         {
             if (!isPrologue || busy || !Has(KZFlags.AnomalyStarted)
                 || Has(KZFlags.AnomalyResolved)) return;
-            StartCoroutine(ResolveAnomaly());
+            StartCoroutine(PlayAnomaly(true));
         }
 
-        private IEnumerator ResolveAnomaly()
+        private IEnumerator PlayAnomaly(bool resolving)
         {
-            busy = true;
-            KZHud.ShowToast("舞台上的灯突然闪亮，又迅速熄灭……", 2f);
-            if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 3f;
-            yield return new WaitForSeconds(0.30f);
-            if (stageLamp != null) stageLamp.intensity = 0f;
-            yield return new WaitForSeconds(0.45f);
-            if (anomalyShadow != null) anomalyShadow.SetActive(false);
-            if (programProp != null) programProp.SetActive(true);
-            if (stageLamp != null) stageLamp.intensity = originalLampIntensity;
-            Mark(KZFlags.AnomalyResolved);
-            busy = false;
-            KZHud.ShowToast("人影消失了。座椅上多出一张节目单。", 6f);
+            busy = dimming = true;
+            if (player != null) player.SetFreezeWalking(true);
+            lampBeforeDim = stageLamp == null ? 0f : stageLamp.intensity;
+            try
+            {
+                yield return FadeAuditorium(0f, 1f, .12f);
+                // Present at least one dark frame before swapping the two world objects.
+                yield return null;
+                Mark(resolving ? KZFlags.AnomalyResolved : KZFlags.AnomalyStarted);
+                RefreshAnomaly();
+                yield return new WaitForSecondsRealtime(.22f);
+                yield return FadeAuditorium(1f, 0f, .32f);
+            }
+            finally
+            {
+                EndDimming();
+            }
+            KZHud.ShowToast(resolving
+                ? "人影不见了。七号座上留下了一张纸条。"
+                : "观众厅暗了一瞬。第一排七座上，似乎坐着一个人……", 5f);
+        }
+
+        private IEnumerator FadeAuditorium(float from, float to, float seconds)
+        {
+            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            {
+                AuditoriumDarkness = Mathf.SmoothStep(from, to, elapsed / seconds);
+                if (stageLamp != null) stageLamp.intensity = lampBeforeDim * (1f - AuditoriumDarkness);
+                yield return null;
+            }
+            AuditoriumDarkness = to;
+            if (stageLamp != null) stageLamp.intensity = lampBeforeDim * (1f - to);
+        }
+
+        private void EndDimming()
+        {
+            AuditoriumDarkness = 0f;
+            if (stageLamp != null) stageLamp.intensity = lampBeforeDim;
+            if (player != null) player.SetFreezeWalking(false);
+            busy = dimming = false;
         }
 
         private IEnumerator EnterSecondChapter()
@@ -318,6 +362,7 @@ namespace KongZuo
             if (player != null) player.SetFreezeWalking(true);
             try
             {
+                KZAudioFeedback.PlayCue(KZSoundCue.Door);
                 yield return KZTitleTransition.PlayChapterCard(KZSceneNames.ChapterTwo, "第二章 · 人");
             }
             finally
@@ -515,6 +560,11 @@ namespace KongZuo
         private void OnDisable()
         {
             // 场景切换、禁用或意外中断时不要遗留锁定的玩家控制。
+            if (dimming)
+            {
+                StopAllCoroutines();
+                EndDimming();
+            }
             if (echoInProgress)
             {
                 StopAllCoroutines();

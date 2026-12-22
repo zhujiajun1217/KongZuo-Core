@@ -16,6 +16,11 @@ namespace KongZuo
         [SerializeField] private float gravity = -19.6f;
 
         private CharacterController controller;
+        private float distanceToStep = .35f;
+        private float lastContact = float.NegativeInfinity;
+        private int lastContactFrame = -2;
+        private float nextImpact;
+        private bool movingController;
         private float pitch;
         private float verticalSpeed;
         private bool freezeWalking, observing, beforeObservationFrozen;
@@ -62,6 +67,10 @@ namespace KongZuo
             if(wasEnabled)
                 foreach(var item in FindObjectsByType<KZInteractable>(FindObjectsInactive.Include,FindObjectsSortMode.None))
                     if(!item.blocksWalking)item.RefreshCollisionPolicy();
+            distanceToStep = .35f;
+            lastContact = float.NegativeInfinity;
+            lastContactFrame = -2;
+            nextImpact = 0f;
             pitch = 0f;
             verticalSpeed = 0f;
             horizontalVelocity = Vector3.zero;
@@ -107,8 +116,17 @@ namespace KongZuo
         private void Start()
         {
             KZGameSession.EnsureExists();
-            if (KZMainlineTheatre.IsMainlineScene(gameObject.scene.name) && GetComponent<KZPauseMenu>() == null)
-                gameObject.AddComponent<KZPauseMenu>();
+            if (KZMainlineTheatre.IsMainlineScene(gameObject.scene.name))
+            {
+                if (GetComponent<KZPauseMenu>() == null) gameObject.AddComponent<KZPauseMenu>();
+                // All scene Awake calls have run. Chapter one has no authored audio component.
+                if (!KZAudioFeedback.Current)
+                {
+                    var host = new GameObject("KZ_AudioFeedback");
+                    host.transform.SetParent(transform, false);
+                    host.AddComponent<KZAudioFeedback>();
+                }
+            }
             SetCursor(true);
         }
 
@@ -171,7 +189,59 @@ namespace KongZuo
             // Still apply gravity while walking is locked so actors cannot float.
             if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -1.5f;
             verticalSpeed += gravity * Time.deltaTime;
-            controller.Move((horizontalVelocity + Vector3.up * verticalSpeed) * Time.deltaTime);
+            MoveWithFeedback(Time.deltaTime);
+        }
+
+        private void MoveWithFeedback(float deltaTime)
+        {
+            if (deltaTime <= 0f) return;
+            Vector3 before = transform.position;
+            movingController = !freezeWalking && horizontalVelocity.sqrMagnitude > .01f;
+            controller.Move((horizontalVelocity + Vector3.up * verticalSpeed) * deltaTime);
+            movingController = false;
+
+            Vector3 travel = transform.position - before;
+            travel.y = 0f;
+            if (!controller.isGrounded || horizontalVelocity.sqrMagnitude < .01f ||
+                travel.magnitude < .15f * deltaTime)
+            {
+                distanceToStep = .35f;
+                return;
+            }
+            distanceToStep -= travel.magnitude;
+            if (distanceToStep > 0f) return;
+            distanceToStep = 1.52f;
+            var story = KZStoryDirector.Current;
+            // The courtyard and hall share one floor collider. The front door slides along X.
+            bool outside = story && story.isPrologue && story.frontDoor &&
+                           transform.position.z < story.frontDoor.transform.position.z;
+            if (KZAudioFeedback.Current)
+                KZAudioFeedback.Current.PlayStep(outside, horizontalVelocity.magnitude > walkSpeed + .1f);
+        }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (!movingController || !KZAudioFeedback.Current || Mathf.Abs(hit.normal.y) > .45f ||
+                Vector3.Dot(horizontalVelocity, hit.normal) > -.75f) return;
+
+            // Move reports the same surface every frame, sometimes through adjacent colliders.
+            float now = Time.time;
+            bool newContact = Time.frameCount > lastContactFrame + 1 && now - lastContact > .16f;
+            lastContactFrame = Time.frameCount;
+            lastContact = now;
+            if (!newContact || now < nextImpact) return;
+            nextImpact = now + .42f;
+
+            string label = hit.collider.name;
+            if (hit.transform.parent) label += hit.transform.parent.name;
+            var cue = KZSoundCue.BumpSolid;
+            if (label.Contains("铁") || label.Contains("金属") || label.Contains("铜") || label.Contains("Metal"))
+                cue = KZSoundCue.BumpMetal;
+            else if (label.Contains("木") || label.Contains("桌") || label.Contains("椅") ||
+                     label.Contains("座") || label.Contains("门") || label.Contains("柜") ||
+                     label.Contains("箱") || label.Contains("Wood"))
+                cue = KZSoundCue.BumpWood;
+            KZAudioFeedback.PlayCue(cue);
         }
 
         private void ApplyLook(Vector2 look)

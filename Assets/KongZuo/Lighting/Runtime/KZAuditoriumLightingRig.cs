@@ -476,11 +476,12 @@ namespace KongZuo
             focus = Spot("Seat07_Focus_V4", pos, target, 5f, 52f, 32f);
         }
 
-        private static void Apply(Light l, Color color, float intensity)
+        private void Apply(Light l, Color color, float intensity)
         {
             if (l == null) return;
             l.color = color;
-            l.intensity = Mathf.Max(0f, intensity);
+            float darkness = director != null ? director.AuditoriumDarkness : 0f;
+            l.intensity = Mathf.Max(0f, intensity) * (1f - darkness);
             l.enabled = l.intensity > 0.001f;
         }
 

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -30,6 +31,43 @@ namespace KongZuo
         private Page page;
         private int selectedSlot;
         private string error;
+        private AsyncOperation sceneLoad;
+        private Text loadingMessage;
+        private string loadingScene;
+        private string loadingError;
+        private float loadingStarted, nextLoadLog;
+        private bool slowLoadReported;
+
+        private void OnEnable() => Application.logMessageReceived += OnLoadMessage;
+        private void OnDisable() => Application.logMessageReceived -= OnLoadMessage;
+
+        private void OnLoadMessage(string condition,string trace,LogType type)
+        {
+            if(page==Page.Loading&&(type==LogType.Error||type==LogType.Exception||type==LogType.Assert))
+                loadingError=condition;
+        }
+
+        private void Update()
+        {
+            if(page!=Page.Loading||sceneLoad==null)return;
+            float seconds=Time.realtimeSinceStartup-loadingStarted;
+            string status=sceneLoad.progress<.9f
+                ? $"正在读取场景资源  {Mathf.FloorToInt(sceneLoad.progress*100)}%"
+                : "正在初始化序章与场景物件…";
+            if(loadingScene!=KZSceneNames.Prologue&&sceneLoad.progress>=.9f)status="正在初始化场景物件…";
+            if(loadingMessage!=null)loadingMessage.text=status+$"\n已等待 {Mathf.FloorToInt(seconds)} 秒"+
+                (!string.IsNullOrEmpty(loadingError)?"\n载入时发生错误，请查看 Console 第一条红色报错。":seconds>=30?"\n首次导入可能较慢；如一直不变，请查看 Console。":"");
+            if(Time.realtimeSinceStartup>=nextLoadLog)
+            {
+                nextLoadLog=Time.realtimeSinceStartup+10;
+                Debug.Log($"[空座载入] scene={loadingScene} progress={sceneLoad.progress:F3} done={sceneLoad.isDone} activation={sceneLoad.allowSceneActivation} elapsed={seconds:F1}s error={loadingError}");
+            }
+            if(seconds>=30&&!slowLoadReported)
+            {
+                slowLoadReported=true;
+                Debug.LogWarning($"[空座载入] {loadingScene} 已等待30秒。请记录此后的 progress，以及 Console 第一条红色报错；不要删除存档。");
+            }
+        }
 
         private void Start()
         {
@@ -109,6 +147,9 @@ namespace KongZuo
 
             switch (next)
             {
+                case Page.Loading:
+                    loadingMessage=Label(panel,"准备读取场景…",new Rect(46,72,430,190),20,Paper);
+                    break;
                 case Page.NewGame:
                 case Page.LoadGame:
                     DrawSlots(panel, next == Page.NewGame);
@@ -247,9 +288,37 @@ namespace KongZuo
 
             PlayerPrefs.Save();
             error = null;
+            loadingError=null;
+            loadingScene=scene;
+            loadingStarted=Time.realtimeSinceStartup;
+            nextLoadLog=loadingStarted+10;
+            slowLoadReported=false;
             Show(Page.Loading);
-            if (menuListener != null) menuListener.enabled = false;
-            SceneManager.LoadSceneAsync(scene);
+            StartCoroutine(LoadSelectedScene(scene));
+        }
+
+        private IEnumerator LoadSelectedScene(string scene)
+        {
+            // Let the loading panel render before starting asset deserialization.
+            yield return null;
+            Debug.Log($"[空座载入] 请求 scene={scene} slot={selectedSlot+1}，开始异步加载。");
+            try
+            {
+                sceneLoad=SceneManager.LoadSceneAsync(scene,LoadSceneMode.Single);
+                if(sceneLoad==null)throw new System.InvalidOperationException("Unity 未返回场景加载操作。");
+                sceneLoad.allowSceneActivation=true;
+                if(menuListener!=null)menuListener.enabled=false;
+            }
+            catch(System.Exception exception)
+            {
+                sceneLoad=null;
+                error="章节载入失败，请查看 Console 错误后重试。";
+                if(menuListener!=null)menuListener.enabled=true;
+                Debug.LogException(exception,this);
+                Show(Page.NewGame);
+            }
+            if(sceneLoad==null)yield break;
+            yield return sceneLoad;
         }
 
         private void DrawSettings(RectTransform parent)
