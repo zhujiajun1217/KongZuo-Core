@@ -1,0 +1,29 @@
+长明戏楼 · 一九九二年服装间和台口木作
+
+Wardrobe1992.prefab 与 1992辉煌 的局部原点对齐。地板、门洞、衣架、行头、衣箱、屋面、画屏背板及收边分别成组。旧有灰盒通过 1992辉煌 内的渲染器覆盖停用。原碰撞、场景线索和表演组件保留，服装间的布景为静态模型。
+材质引用同工程 House1992 的木、漆、灰泥和绢灯，戏服复用 Stage1992 的 Crepe Satin 细节法线和粗糙度，见相应目录 Sources.txt。
+
+衣柜
+Kirill Sannikov / Poly Haven · Chinese Cabinet
+https://polyhaven.com/a/chinese_cabinet
+https://api.polyhaven.com/files/chinese_cabinet
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+原始 glTF 柜体、两门、两抽屉合并为静态网格，使用原有 UV 与 2K 颜色、法线、ARM 材质。柜内陈设按层板高度制作。
+
+刺绣取样
+The Metropolitan Museum of Art · Open Access · Public Domain
+https://www.metmuseum.org/policies/image-resources
+以下四件馆藏的公开图像作为服装表面纹样。按戏楼衣架尺寸另制衣身、挂袖和装饰，视觉改编不代表原件复原。
+68994 · Theatrical robe with phoenix and floral patterns
+https://www.metmuseum.org/art/collection/search/68994
+https://images.metmuseum.org/CRDImages/as/original/DP-516-001.jpg
+70503 · Theatrical Robe for the Role of a Princess
+https://www.metmuseum.org/art/collection/search/70503
+https://images.metmuseum.org/CRDImages/as/original/DP-25301-001.jpg
+69014 · Theatrical armor with dragons
+https://www.metmuseum.org/art/collection/search/69014
+https://images.metmuseum.org/CRDImages/as/original/30_76_32_F.JPG
+68991 · Theatrical robe for a female Daoist priest
+https://www.metmuseum.org/art/collection/search/68991
+https://images.metmuseum.org/CRDImages/as/original/30_76_8_F.JPG
+

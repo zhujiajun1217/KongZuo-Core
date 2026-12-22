@@ -1,0 +1,23 @@
+长明戏楼 · 1992 池座、侧台、后台
+
+外部素材
+
+Chinese Armchair · Kirill Sannikov / Poly Haven
+https://polyhaven.com/a/chinese_armchair
+https://api.polyhaven.com/files/chinese_armchair
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/license
+
+使用官方 glTF 原始网格和 2K diffuse、normal GL、ARM 贴图。转换坐标与纹理方向，按原座面、椅宽、排距适配，重算切线。117 个原有座位下分别保留原模型并停用其纯渲染子树。雕花扶手椅共用网格和材质。
+
+场景与材质
+
+House1992.prefab 的原点对齐 1992辉煌。以分区静态网格制作木地板、铜收口、地毯、踏步、门楼、内开花格门、双扇封门、灯廊、护墙和候场家具。House.shader 用物件空间计算木面反光及固定灯位的暖色照明，灯位随整组移动。地板的座位阴影按本次座位分布写入顶点。
+服装间保留开口，门洞碰撞在本预制体内单独引用。档案室与配电间的固定门有独立 BoxCollider。第二章使用章节自身的通行布局。
+
+复用本工程资源
+Foyer1992 的 wood_table 和 white_plaster_02，Stage1992 的 wood_floor_worn、ThousandLi、Sparrows，Gallery1992 的《京剧一百人物像》选页。来源与授权见相应目录的 Sources.txt。
+https://polyhaven.com/a/wood_floor_worn
+https://www.metmuseum.org/art/collection/search/51581
+https://www.metmuseum.org/art/collection/search/40063
+
