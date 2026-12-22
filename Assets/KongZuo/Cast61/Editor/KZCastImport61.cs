@@ -45,7 +45,6 @@ namespace KongZuo.Cast61Editor
                 .Cast<Match>().ToArray();
         }
         static string TrimLines(string v) => Regex.Replace(v.Replace("\r",""),@"(?m)[ \t]+$","").TrimEnd();
-        [MenuItem(Menu+"Repair Duplicate Prologue Binding")]
         public static void RepairDuplicate()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || SceneManager.GetSceneByPath(ScenePath).isLoaded)
@@ -129,7 +128,6 @@ namespace KongZuo.Cast61Editor
                 Require(start>.28f && close>.025f && close<.13f && end>.42f,"两人手腕轨迹异常，请检查动画导入");
             }
         }
-        [MenuItem(Menu+"Check V6.1")]
         public static void Check()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请先停止播放。");

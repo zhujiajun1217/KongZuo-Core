@@ -3,53 +3,73 @@ using UnityEngine;
 namespace KongZuo
 {
     // The story director owns time, pauses, skip and replay. Keep the original fallback slots.
+    [DefaultExecutionOrder(15800)]
     public sealed class KZChapter02Echo : MonoBehaviour
     {
         public Transform shen, xu, shenWrist, xuHand, bag;
         public Transform argumentOrigin, eastOrigin;
-        Vector3 fromShen, fromXu, wristLocal, handLocal;
+        public const string ArgumentRevision = "6.3-Pair-349";
+        Vector3 fromShen;
         bool atDoor;
-        KZArgument61 pair;
-        bool playingPair;
+        KZArgument63 stage;
+        string argumentError;
         KZShenYun eastPerformer;
         Vector3 eastStart, eastStop;
         Quaternion eastFacing;
         const float EastTakeSeconds = 2.52f;
         const float EastRepeatAt = 3.24f;
+        void CloseArgument()
+        {
+            var old=stage;
+            stage=null;
+            old?.Dispose();
+        }
+        void Report(System.Exception problem)
+        {
+            CloseArgument();
+            argumentError="[空座 6.3] 争执无法播放。"+problem.Message;
+            Debug.LogError(argumentError+"\n"+problem,this);
+        }
+        void OnDisable() { CloseArgument(); }
+        void LateUpdate()
+        {
+            if (stage==null) return;
+            try { stage.Frame(); }
+            catch(System.Exception e) { Report(e); }
+        }
+#if UNITY_EDITOR
+        void OnGUI()
+        {
+            if(!atDoor && !string.IsNullOrEmpty(argumentError))
+                GUI.Box(new Rect(12,12,Mathf.Min(860,Screen.width-24),62),argumentError);
+        }
+#endif
         public void Prepare(bool east)
         {
-            atDoor = east;
-            playingPair = false;
-            pair?.Hide();
+            CloseArgument();
+            argumentError=null;
+            atDoor=east;
             if (eastPerformer) eastPerformer.gameObject.SetActive(false);
-            shen.gameObject.SetActive(true);
-            transform.SetPositionAndRotation((east ? eastOrigin : argumentOrigin).position,
-                (east ? eastOrigin : argumentOrigin).rotation);
+            var origin=east ? eastOrigin : argumentOrigin;
+            transform.SetPositionAndRotation(origin.position,origin.rotation);
             gameObject.SetActive(true);
-            shen.localPosition = east ? new Vector3(-3, 0, 0) : new Vector3(-.7f, 0, 0);
-            xu.localPosition = new Vector3(1.2f, 0, -1.4f);
-            xu.gameObject.SetActive(!east);
-            wristLocal = new Vector3(.32f, 1.05f, 0);
-            handLocal = new Vector3(-.32f, 1.05f, 0);
-            shenWrist.localPosition = wristLocal; xuHand.localPosition = handLocal;
-            bag.gameObject.SetActive(!east);
-            if (east) PrepareEastPerformer();
-            else
+            // The old scene cube is never passed into a second animation driver.
+            if(bag) bag.gameObject.SetActive(false);
+            if(xu) xu.gameObject.SetActive(false);
+            if(shen) shen.gameObject.SetActive(east);
+            if(!east)
             {
-                if (pair == null) pair = new KZArgument61();
-                try { playingPair = pair.Prepare(transform, bag); }
-                catch (System.Exception e)
+                try
                 {
-                    pair.Hide();
-                    Debug.LogException(e, this);
+                    stage=new KZArgument63(this);
+                    stage.Load();
                 }
-                if (playingPair)
-                {
-                    shen.gameObject.SetActive(false);
-                    xu.gameObject.SetActive(false);
-                }
-                else Debug.LogWarning("[空座] 双人资源未就绪，继续使用原争执占位。", this);
+                catch(System.Exception e) { Report(e); }
+                return;
             }
+            shen.localPosition=new Vector3(-3,0,0);
+            if(shenWrist) shenWrist.localPosition=new Vector3(.32f,1.05f,0);
+            PrepareEastPerformer();
         }
 
         void PrepareEastPerformer()
@@ -131,39 +151,25 @@ namespace KongZuo
 
         public void BeginBeat(KZChapter02Motion motion)
         {
-            if (playingPair) { pair.Begin(motion); return; }
-            fromShen = shen.localPosition; fromXu = xu.localPosition;
+            if(!atDoor) { stage?.Begin(motion); return; }
+            fromShen=shen.localPosition;
         }
-        public void Animate(KZChapter02Motion motion, float t, float duration = 1f)
+        public void Animate(KZChapter02Motion motion,float t,float duration=1f)
         {
-            if (playingPair)
+            if(!atDoor)
             {
-                pair.Animate(motion, Mathf.Clamp01(t), Mathf.Max(.1f, duration));
+                try { stage?.Sample(Mathf.Clamp01(t)); }
+                catch(System.Exception e) { Report(e); }
                 return;
             }
-            if (atDoor && eastPerformer && eastPerformer.gameObject.activeSelf)
+            if(eastPerformer && eastPerformer.gameObject.activeSelf)
             {
-                AnimateEast(motion, t, Mathf.Max(.1f, duration));
+                AnimateEast(motion,t,Mathf.Max(.1f,duration));
                 return;
             }
-            float u = Mathf.SmoothStep(0, 1, t);
-            switch (motion)
+            float u=Mathf.SmoothStep(0,1,t);
+            switch(motion)
             {
-                case KZChapter02Motion.Pack:
-                    bag.position = shen.position + transform.forward * (.2f + Mathf.Sin(t * Mathf.PI) * .05f) + Vector3.up * .9f;
-                    break;
-                case KZChapter02Motion.Enter:
-                case KZChapter02Motion.Approach:
-                    xu.localPosition = Vector3.Lerp(fromXu, new Vector3(-.05f, 0, -.1f), u); break;
-                case KZChapter02Motion.GrabWrist:
-                    xu.localPosition = Vector3.Lerp(fromXu, new Vector3(-.05f, 0, -.1f), u);
-                    xuHand.position = Vector3.Lerp(xu.TransformPoint(handLocal), shenWrist.position, u); break;
-                case KZChapter02Motion.PullAway:
-                    shen.localPosition = Vector3.Lerp(fromShen, new Vector3(-1.05f, 0, .15f), u);
-                    shenWrist.localPosition = Vector3.Lerp(wristLocal, new Vector3(-.12f, 1.2f, .08f), u);
-                    xuHand.localPosition = Vector3.Lerp(xuHand.localPosition, handLocal, u); break;
-                case KZChapter02Motion.BlockDoor:
-                    xu.localPosition = Vector3.Lerp(fromXu, new Vector3(.2f, 0, -1.25f), u); break;
                 case KZChapter02Motion.RunToDoor:
                     shen.localPosition = Vector3.Lerp(fromShen, new Vector3(-.55f, 0, 0), u); break;
                 case KZChapter02Motion.TurnLatch:
@@ -174,9 +180,8 @@ namespace KongZuo
         }
         public void Hide()
         {
-            playingPair = false;
-            pair?.Hide();
-            if (eastPerformer) eastPerformer.gameObject.SetActive(false);
+            CloseArgument();
+            if(eastPerformer) eastPerformer.gameObject.SetActive(false);
             gameObject.SetActive(false);
         }
     }
