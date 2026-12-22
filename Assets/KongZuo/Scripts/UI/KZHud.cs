@@ -92,6 +92,20 @@ namespace KongZuo
             current.toastStart = Time.unscaledTime;
             current.toastUntil = Time.unscaledTime + Mathf.Max(.6f, seconds);
         }
+        // The 2004 scene uses direct investigation without the hand rig's pickup component.
+        private KZItemDefinition pageEvidence;
+        private bool showReverse;
+
+        public static void ShowEvidence(KZInteractable source, Action onClose = null)
+        {
+            ShowPage(source.DisplayName, source.body, onClose);
+            if (current == null || current.heldReading) return;
+            var catalog = Resources.Load<KZItemCatalog>("KZHands/全局物品目录");
+            if (catalog == null) return;
+            current.pageEvidence = catalog.Find("evidence." + source.action.ToString().ToLowerInvariant());
+            current.showReverse = source.action == KZActionKind.Ritual;
+        }
+
         public static void ShowPage(string title, string body, Action onClose = null)
         {
             if (current == null)
@@ -105,6 +119,7 @@ namespace KongZuo
             LastReadBody=safeBody;
             current.heldReading=IsHeldReading;
             current.journalOpen = current.relicOpen = false;
+            current.pageEvidence = null;
             current.pageTitle = safeTitle;
             current.pageClosed = () =>
             {

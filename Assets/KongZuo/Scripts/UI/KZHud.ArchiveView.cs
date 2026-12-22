@@ -153,6 +153,19 @@ namespace KongZuo
             float a=reducedMotion?1:Ease(contentAge/.24f);
             Color old=GUI.color;GUI.color*=new Color(1,1,1,a);
             GUI.Label(new Rect(area.x+38,area.y+140,area.width-76,64),renderedTitle,titleStyle);
+            if (!heldReading && pageEvidence != null && pageEvidence.frontImage != null)
+            {
+                bool paired = pageEvidence.backImage != null;
+                var print = paired && showReverse ? pageEvidence.backImage : pageEvidence.frontImage;
+                float split = area.width * .57f;
+                var paper = new Rect(area.x+38, area.y+201, split-56, area.height-282);
+                GUI.DrawTexture(paper, print, ScaleMode.ScaleToFit);
+                if (paired && Button(new Rect(area.xMax-158, area.y+143, 120, 36), showReverse ? "查看正面" : "查看背面"))
+                    showReverse = !showReverse;
+                TextBody(new Rect(area.x+split+10, paper.y, area.width-split-48, paper.height), renderedBody);
+                GUI.color=old;
+                return;
+            }
             var item=IsHeldReading?KZHandInteraction.Current.ActiveDefinition:null;
             string displayed=item!=null?item.frontText:renderedBody;
             if(item!=null&&KZHandInteraction.Current.ShowingBack&&!string.IsNullOrWhiteSpace(item.backText))displayed=item.backText;

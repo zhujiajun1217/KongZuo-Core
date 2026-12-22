@@ -29,8 +29,8 @@ MonoBehaviour:
   reachSeconds: 0.45
   liftSeconds: 0.55
   stowSeconds: 0.5
-  frontImage: {fileID: 0}
-  backImage: {fileID: 0}
+  frontImage: {fileID: 2800000, guid: 40fa27caa0c60ad4aa071c0fffd14494, type: 3}
+  backImage: {fileID: 2800000, guid: b8e2ea91f8016c743a1118bedc36ab0a, type: 3}
   frontText: "\u82E5\u73ED\u4E2D\u6709\u4EBA\u6A2A\u6B7B\uFF0C\u5934\u4E03\u524D\u53EF\u4EE5\u4E3A\u4EA1\u8005\u7559\u5EA7\u5531\u620F\u3002\n\u7B2C\u4E00\u6392\u6B63\u4E2D\u4E0D\u5F97\u5750\u4EBA\uFF1B\u620F\u6563\u4E4B\u524D\uFF0C\u4E0D\u5F97\u53D6\u4EA1\u8005\u9057\u7269\u3002\n\n\u94C5\u7B14\u6279\u6CE8\uFF1A\u6D3B\u4EBA\u5360\u5EA7\uFF0C\u6B7B\u4EBA\u5E26\u8D70\u3002"
   backText: 
   allowRotate: 1

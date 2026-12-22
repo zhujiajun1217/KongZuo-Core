@@ -18852,7 +18852,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: ae4e3038718675447b0b01cb09a14f76, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 596738c3410f1904792b43d3bab3b3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 4900cfe4a1a64fae852b04c3887afc53, type: 2}
     - target: {fileID: 919132149155446097, guid: ae4e3038718675447b0b01cb09a14f76, type: 3}
       propertyPath: m_Name
       value: Urban_Office_Equipment_Notebook_Leather_Old_02_yfnhdbj_Mid
@@ -20211,7 +20211,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: a6d76c7c3cafac745acd730ae064748d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bf2ad17174f00cf4abc09913a7d00d6a, type: 2}
+      objectReference: {fileID: 2100000, guid: 5fae8cdfcda1414daad305e51c2cc5b1, type: 2}
     - target: {fileID: 919132149155446097, guid: a6d76c7c3cafac745acd730ae064748d, type: 3}
       propertyPath: m_Name
       value: Urban_Office_Equipment_Envelope_Paper_Stacked_02_yghmaec_Mid

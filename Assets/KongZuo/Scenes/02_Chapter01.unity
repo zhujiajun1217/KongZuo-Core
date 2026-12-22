@@ -1715,7 +1715,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 6cc6ab1b02521564a800e13510bcc65e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6d3c236a32dd96f41a0453e82f89f9ef, type: 2}
+      objectReference: {fileID: 2100000, guid: 11acf04f19c9407690828595b8ab0e69, type: 2}
     - target: {fileID: 919132149155446097, guid: 6cc6ab1b02521564a800e13510bcc65e, type: 3}
       propertyPath: m_Name
       value: Book_low
@@ -5218,7 +5218,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: ae4e3038718675447b0b01cb09a14f76, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 596738c3410f1904792b43d3bab3b3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 234e76709bb442098d0543af6000c05f, type: 2}
     - target: {fileID: 919132149155446097, guid: ae4e3038718675447b0b01cb09a14f76, type: 3}
       propertyPath: m_Name
       value: Urban_Office_Equipment_Notebook_Leather_Old_02_yfnhdbj_Mid
@@ -8554,7 +8554,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 33bfca5d7f881724dacb9ae2a3c54889, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 369cddb0a7028fc4ea6210e50d9e9afe, type: 2}
+      objectReference: {fileID: 2100000, guid: 093bd720589a4aae915dc699214baebd, type: 2}
     - target: {fileID: 919132149155446097, guid: 33bfca5d7f881724dacb9ae2a3c54889, type: 3}
       propertyPath: m_Name
       value: PickUpPack_Part_1_Envelope
@@ -23668,7 +23668,7 @@ PrefabInstance:
     - target: {fileID: -6464803264356666156, guid: 3f795ff922949dd4c8ef7d29bbde2859, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 7c70013427903ce45b96b78d8b83911c, type: 2}
+      objectReference: {fileID: 2100000, guid: 23a008b4d09c4747927c051cffa52749, type: 2}
     - target: {fileID: 919132149155446097, guid: 3f795ff922949dd4c8ef7d29bbde2859, type: 3}
       propertyPath: m_Name
       value: Untitled
@@ -38784,7 +38784,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: a6d76c7c3cafac745acd730ae064748d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bf2ad17174f00cf4abc09913a7d00d6a, type: 2}
+      objectReference: {fileID: 2100000, guid: 53043295c0724a73a9e93d7dca4b2eb3, type: 2}
     - target: {fileID: 919132149155446097, guid: a6d76c7c3cafac745acd730ae064748d, type: 3}
       propertyPath: m_Name
       value: Urban_Office_Equipment_Envelope_Paper_Stacked_02_yghmaec_Mid
@@ -45379,9 +45379,100 @@ Transform:
   m_LocalScale: {x: 0.47667277, y: 0.47667277, z: 0.47667277}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2015367101}
   - {fileID: 1147753773}
   m_Father: {fileID: 410294374}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2015367100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2015367101}
+  - component: {fileID: 2015367102}
+  - component: {fileID: 2015367103}
+  m_Layer: 0
+  m_Name: PhotoPrint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2015367101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015367100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -0.000117, y: -0.000009, z: 0.016}
+  m_LocalScale: {x: 0.79, y: 0.54, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2145441836}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &2015367102
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015367100}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &2015367103
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015367100}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 2abcb3aca9d14b97a429a763c26c19fb, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2145560826
 GameObject:
   m_ObjectHideFlags: 0

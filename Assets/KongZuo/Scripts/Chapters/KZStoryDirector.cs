@@ -146,7 +146,7 @@ namespace KongZuo
             {
                 case KZActionKind.Worksheet:
                     KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Worksheet));
+                    KZHud.ShowEvidence(item, () => Mark(KZFlags.Worksheet));
                     break;
                 case KZActionKind.FrontDoor:
                     if (!Has(KZFlags.Worksheet))
@@ -188,7 +188,7 @@ namespace KongZuo
                     break;
                 case KZActionKind.Register:
                     KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Register));
+                    KZHud.ShowEvidence(item, () => Mark(KZFlags.Register));
                     break;
                 case KZActionKind.Program:
                     if (!Has(KZFlags.AnomalyResolved))
@@ -197,23 +197,23 @@ namespace KongZuo
                     break;
                 case KZActionKind.Ritual:
                     KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Ritual));
+                    KZHud.ShowEvidence(item, () => Mark(KZFlags.Ritual));
                     break;
                 case KZActionKind.OldPhoto:
                     KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Photo));
+                    KZHud.ShowEvidence(item, () => Mark(KZFlags.Photo));
                     break;
                 case KZActionKind.Ticket:
                     KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Ticket));
+                    KZHud.ShowEvidence(item, () => Mark(KZFlags.Ticket));
                     break;
                 case KZActionKind.SeatRecord:
                     KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowPage(item.DisplayName, item.body);
+                    KZHud.ShowEvidence(item);
                     break;
                 case KZActionKind.WorkRecord:
                     KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.WorkRecord));
+                    KZHud.ShowEvidence(item, () => Mark(KZFlags.WorkRecord));
                     break;
                 case KZActionKind.RelicDecision:
                     if (!Has(KZFlags.PhotoAligned) || !Has(KZFlags.WorkRecord))

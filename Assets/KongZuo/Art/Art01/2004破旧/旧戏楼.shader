@@ -100,7 +100,16 @@ Shader "KongZuo/2004/Weathered Theatre"
     if(k==9) { alb=baseCol;emission*=baseCol; }
     if(k==10){ alb=baseCol*.95; }
     if(k==11){ alb=lerp(baseCol*half3(.56,.51,.42),grime*.17,.32); }
-    if(k==12){ alb=lerp(baseCol,baseCol*half3(.68,.83,.96),.57);dust*=.46; }
+    if(k==12){
+     alb=lerp(baseCol,baseCol*half3(.68,.83,.96),.57);
+     dust*=.46;
+     // The upper tea room shares this wood. Fade only the ground-floor seats.
+     if(p.y<=7.95){
+      half fade=_Age*(.20+.10*saturate(l)+.075*saturate(n.y));
+      half3 wornOak=grey(alb)*half3(1.32,1.15,.94)+half3(.024,.021,.017);
+      alb=lerp(alb,wornOak,fade);
+     }
+    }
     alb*=lerp(1.0,.43+.68*mask,_Age);
     alb*=lerp(1.0,saturate(.38+l*1.34),_Age*.74);
     alb=lerp(alb,half3(.205,.199,.173)*(.27+1.05*l),_Age*dust*.52);
