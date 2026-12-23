@@ -17,10 +17,10 @@ MonoBehaviour:
   category: 0
   grip: 2
   disposition: 1
-  inspectionModel: {fileID: 2469837594024049185, guid: 7f2cf893cb415a84bb9206e5eca3820b, type: 3}
+  inspectionModel: {fileID: 1733144943010347808, guid: 45bd0c694114cb44f82b81d60aaca603, type: 3}
   longestSide: 0.28
   inspectPosition: {x: -0.14, y: -0.08, z: 0.48}
-  inspectEuler: {x: 65, y: 0, z: 0}
+  inspectEuler: {x: 0, y: 0, z: 0}
   leftGrip: {x: -0.0952, y: -0.0784, z: -0.025}
   rightGrip: {x: 0.0952, y: -0.0784, z: -0.025}
   leftHandEuler: {x: 0, y: 0, z: -12}
@@ -29,8 +29,8 @@ MonoBehaviour:
   reachSeconds: 0.45
   liftSeconds: 0.55
   stowSeconds: 0.5
-  frontImage: {fileID: 2800000, guid: 319ab6983067d40449c65cd34fb55c5c, type: 3}
-  backImage: {fileID: 2800000, guid: 6866c610a26d3f941b1d485ee8648808, type: 3}
+  frontImage: {fileID: 2800000, guid: 268f6cd042868bd488e3add8349cf7dc, type: 3}
+  backImage: {fileID: 2800000, guid: 9881e5b4bf2729740a716b110d7e7b2e, type: 3}
   frontText: "长明戏楼 · 周明生留座戏\n1992年7月17日\n\n留座　第一排七座\n散场三声锣之前，请勿占座或取物。"
   backText: "纸背右下角，潦草地写着一个数字——17。"
   allowRotate: 1

@@ -69,6 +69,12 @@ namespace KongZuo
             {
                 // Cover baked light, emissive materials and the sky during the swap.
                 var story = KZStoryDirector.Current;
+                if (story != null && story.WalkingToEntrance)
+                {
+                    if (story.OpeningShade > 0f)
+                        Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.OpeningShade));
+                    return;
+                }
                 if (story != null && story.AuditoriumDarkness > 0f)
                     Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.AuditoriumDarkness));
                 if(visibility<.05f && !KZHandInteraction.BlocksWorld && !KZInventoryUI.IsOpen && !ChapterModal)
@@ -132,6 +138,12 @@ namespace KongZuo
                     Fill(new Rect(r.x,r.y,3,r.height),Red);
                     GUI.Label(new Rect(r.x+18,r.y+8,r.width-36,r.height-10),toast,sectionStyle);
                 }
+                var chapter = KZChapter02Director.Current;
+                if (chapter != null && chapter.EchoBlackout > 0f && !chapter.Paused)
+                {
+                    GUI.color = Color.white;
+                    Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, chapter.EchoBlackout));
+                }
             }
             finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
         }
@@ -145,8 +157,21 @@ namespace KongZuo
             float a=reducedMotion?1:Ease(contentAge/.24f);
             Color old=GUI.color;GUI.color*=new Color(1,1,1,a);
             GUI.Label(new Rect(area.x+38,area.y+140,area.width-76,64),renderedTitle,titleStyle);
+            if (!heldReading && pageEvidence != null && pageEvidence.frontImage != null)
+            {
+                bool paired = pageEvidence.backImage != null;
+                var print = paired && showReverse ? pageEvidence.backImage : pageEvidence.frontImage;
+                float split = area.width * .57f;
+                var paper = new Rect(area.x+38, area.y+201, split-56, area.height-282);
+                GUI.DrawTexture(paper, print, ScaleMode.ScaleToFit);
+                if (paired && Button(new Rect(area.xMax-158, area.y+143, 120, 36), showReverse ? "查看正面" : "查看背面"))
+                    showReverse = !showReverse;
+                TextBody(new Rect(area.x+split+10, paper.y, area.width-split-48, paper.height), renderedBody);
+                GUI.color=old;
+                return;
+            }
             var item=IsHeldReading?KZHandInteraction.Current.ActiveDefinition:null;
-            string displayed=item!=null?item.frontText:renderedBody;
+            string displayed=item!=null && !KZHandInteraction.Current.PresentingWorksheet ? item.frontText : renderedBody;
             if(item!=null&&KZHandInteraction.Current.ShowingBack&&!string.IsNullOrWhiteSpace(item.backText))displayed=item.backText;
             Texture2D image=item==null?null:KZHandInteraction.Current.ShowingBack?item.backImage:item.frontImage;
             float imageHeight=image!=null?Mathf.Min(180,area.height*.25f):0;

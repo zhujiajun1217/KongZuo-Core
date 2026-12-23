@@ -45,6 +45,6 @@ Material:
     - _Shine: 0.29
     - _Strength: 0.21
     m_Colors:
-    - _BaseColor: {r: 0.4745098, g: 0.30588236, b: 0.2627451, a: 1}
+    - _BaseColor: {r: 0.41568627, g: 0.36078431, b: 0.43921569, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -23,6 +23,7 @@ namespace KongZuo
         KZStep63 feet;
         AnimationClip clip;
         Renderer[] xuParts;
+        readonly List<Material> refinedMaterials=new List<Material>();
         Camera cam;
         KZEarly62 early;
         Light lamp;
@@ -132,6 +133,7 @@ namespace KongZuo
         void ApplyLooks()
         {
             var looks=new Dictionary<string,Material>(StringComparer.OrdinalIgnoreCase);
+            var refined=new Dictionary<Material,Material>();
             foreach(var mat in Resources.LoadAll<Material>("KZCast61/Looks")) if(mat) looks[mat.name]=mat;
             int restored=0;
             var man=new List<Renderer>();
@@ -141,6 +143,8 @@ namespace KongZuo
                 if(skin) skin.updateWhenOffscreen=true;
                 bool his=r.transform.IsChildOf(xu) || (skin && skin.rootBone && skin.rootBone.IsChildOf(xu))
                     || r.name.StartsWith("Xu",StringComparison.OrdinalIgnoreCase);
+                bool isShen=r.transform.IsChildOf(shen) || (skin && skin.rootBone && skin.rootBone.IsChildOf(shen))
+                    || r.name.StartsWith("ShenYun",StringComparison.OrdinalIgnoreCase);
                 if(his) man.Add(r);
                 var mats=r.sharedMaterials;
                 for(int k=0;k<mats.Length;k++)
@@ -152,7 +156,43 @@ namespace KongZuo
                     if(!actual) actual=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(
                         "Assets/KongZuo/Cast61/Resources/KZCast61/Looks/"+key+".mat");
 #endif
-                    if(actual) { mats[k]=actual; restored++; }
+                    if(actual)
+                    {
+                        if(isShen)
+                        {
+                            if(!refined.TryGetValue(actual,out Material copy))
+                            {
+                                copy=new Material(actual) { name=actual.name+" (Refined)" };
+                                if(actual.name.StartsWith("Std_Skin_",StringComparison.Ordinal) || actual.name=="Skin_legs")
+                                {
+                                    if(copy.HasProperty("_BaseColor")) copy.SetColor("_BaseColor",new Color(1f,.93f,.89f,1));
+                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.2f);
+                                    if(copy.HasProperty("_BumpScale")) copy.SetFloat("_BumpScale",.34f);
+                                }
+                                else if(actual.name.StartsWith("Std_Eye_",StringComparison.Ordinal))
+                                {
+                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.71f);
+                                }
+                                else if(actual.name=="QipaoPrint" || actual.name=="IndigoBinding")
+                                {
+                                    if(actual.name=="QipaoPrint" && copy.HasProperty("_BaseColor"))
+                                        copy.SetColor("_BaseColor",new Color(.79f,.85f,.89f,1));
+                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.2f);
+                                    if(copy.HasProperty("_BumpScale")) copy.SetFloat("_BumpScale",.52f);
+                                }
+                                else if(actual.name.Contains("Transparency") || actual.name=="TempleSilk")
+                                {
+                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.22f);
+                                    if(copy.HasProperty("_Cutoff")) copy.SetFloat("_Cutoff",.2f);
+                                }
+                                refined.Add(actual,copy);
+                                refinedMaterials.Add(copy);
+                            }
+                            mats[k]=copy;
+                        }
+                        else mats[k]=actual;
+                        restored++;
+                    }
                 }
                 r.sharedMaterials=mats;
             }
@@ -373,6 +413,8 @@ namespace KongZuo
             if(movedLamp && lamp) lamp.transform.position=originalLamp;
             hands?.Close();
             if(stage) { stage.gameObject.SetActive(false); Object.Destroy(stage.gameObject); }
+            foreach(var material in refinedMaterials) if(material) Object.Destroy(material);
+            refinedMaterials.Clear();
 #if UNITY_EDITOR
             if(baked) Object.Destroy(baked);
             if(sampled>0)

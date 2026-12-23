@@ -27,6 +27,8 @@ namespace KongZuo
         public string photoFile = DefaultPhotoFile;
         public bool IsBusy => busy;
         public bool IsReplay => busy && replay;
+        public float EchoBlackout { get; private set; }
+        public float EastFireTime { get; private set; }
         public bool IsEcho => busy && echoRunning;
         public bool Paused { get; private set; }
         public bool SkipConfirmation { get; private set; }
@@ -317,7 +319,7 @@ namespace KongZuo
                 if(drawer!=null)drawer.localPosition=Vector3.MoveTowards(drawer.localPosition,drawerTarget,Time.deltaTime*.7f);
                 if(cachePanel!=null)cachePanel.localPosition=Vector3.MoveTowards(cachePanel.localPosition,cacheTarget,Time.deltaTime*.7f);
             }
-            if(!echoViewActive)return;
+            if(!echoViewActive || !echoTheatreActive || Paused)return;
             if(!IsEcho||echoCamera==null||doorView==null){echoViewActive=false;return;}
             if(echoViewT<1f)echoViewT=Mathf.Min(1f,echoViewT+Time.deltaTime/Mathf.Max(.1f,echoViewBlend));
             float ease=echoViewT*echoViewT*(3f-2f*echoViewT);
@@ -335,25 +337,41 @@ namespace KongZuo
         IEnumerator PlayEcho(bool east)
         {
             busy=echoRunning=true;Paused=SkipConfirmation=false;Transcript="";
-            gateClosedForEcho = true;
-            RestoreGatePose();
             Mark(east?KZChapter02Flags.EastStarted:KZChapter02Flags.ArgumentStarted);
             bool complete=false;
             try
             {
                 // Capture/freeze the player before switching off the current era floor.
                 player.BeginObservation();
+                yield return FadeEcho(1f);
+                gateClosedForEcho = true;
+                RestoreGatePose();
                 EnterEchoTheatre();
                 actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
-                echoLight.enabled=true;if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
+                echoLight.enabled=true;
+                yield return FadeEcho(0f);
+                if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {
                     Subtitle=string.IsNullOrEmpty(beat.speaker)?beat.subtitle:beat.speaker+"："+beat.subtitle;
                     Transcript+=Subtitle+"\n";actors.BeginBeat(beat.motion, beat.audio == null || echoAudio == null);
                     if(beat.audio!=null&&echoAudio!=null)echoAudio.PlayOneShot(beat.audio);
-                    for(float t=0;t<Mathf.Max(.1f,beat.seconds);)
-                    {if(!Paused){t+=Time.deltaTime;actors.Animate(beat.motion,Mathf.Clamp01(t/Mathf.Max(.1f,beat.seconds)),Mathf.Max(.1f,beat.seconds));}yield return null;}
+                    float duration = Mathf.Max(.1f, beat.seconds);
+                    for (float t = 0; t < duration;)
+                    {
+                        if (!Paused)
+                        {
+                            t += Time.deltaTime;
+                            if (east) EastFireTime += Time.deltaTime;
+                            actors.Animate(beat.motion, Mathf.Clamp01(t / duration), duration);
+                        }
+                        yield return null;
+                    }
                 }
+                yield return FadeEcho(1f);
+                RestoreEchoView();
+                player.RestoreObservationPose();
+                yield return FadeEcho(0f);
                 complete=true;
             }
             finally{CleanupEcho();}
@@ -409,14 +427,36 @@ namespace KongZuo
             hiddenRealityLights.Clear();
         }
 
-        void CleanupEcho()
+        IEnumerator FadeEcho(float target)
         {
+            float start = EchoBlackout;
+            for (float t = 0; t < 1f;)
+            {
+                if (!Paused)
+                {
+                    t += Time.unscaledDeltaTime / .32f;
+                    EchoBlackout = Mathf.SmoothStep(start, target, t);
+                }
+                yield return null;
+            }
+        }
+
+        void RestoreEchoView()
+        {
+            EastFireTime = 0f;
             RestoreEchoTheatre();
             gateClosedForEcho = false;
             if (session != null) RestoreGatePose();
             echoViewActive=false;
             if(actors!=null)actors.Hide();if(echoLight!=null)echoLight.enabled=false;
             if(echoAudio!=null)echoAudio.Stop();if(smoke!=null)smoke.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            Subtitle = "";
+        }
+
+        void CleanupEcho()
+        {
+            EchoBlackout = 0f;
+            RestoreEchoView();
             if(player!=null)player.EndObservation();
             Cursor.lockState=Application.isFocused?CursorLockMode.Locked:CursorLockMode.None;
             Cursor.visible=!Application.isFocused;
@@ -424,7 +464,7 @@ namespace KongZuo
             Subtitle="";busy=echoRunning=Paused=SkipConfirmation=false;sequence=null;idleSeconds=0;
         }
         public void TogglePause(){if(!IsEcho)return;Paused=!Paused;SkipConfirmation=false;SetPauseAudio();}
-        void SetPauseAudio(){if(echoAudio!=null){if(Paused)echoAudio.Pause();else echoAudio.UnPause();}if(smoke!=null){if(Paused)smoke.Pause();else if(eastEcho)smoke.Play();}Cursor.lockState=Paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=Paused;}
+        void SetPauseAudio(){if(echoAudio!=null){if(Paused)echoAudio.Pause();else echoAudio.UnPause();}if(smoke!=null){if(Paused)smoke.Pause();else if(eastEcho && echoTheatreActive && EastFireTime > 0f)smoke.Play();}Cursor.lockState=Paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=Paused;}
         public void RequestSkip(){if(!IsEcho)return;Paused=SkipConfirmation=true;SetPauseAudio();}
         public void ConfirmSkip()
         {

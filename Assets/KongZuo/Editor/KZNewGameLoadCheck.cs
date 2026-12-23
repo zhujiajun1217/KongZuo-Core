@@ -58,6 +58,7 @@ public static class KZNewGameLoadCheck
     var scene=SceneManager.GetActiveScene();
     log.AppendLine("LOAD_PROGRESS elapsed="+(EditorApplication.timeSinceStartup-started).ToString("F2")+" scene="+scene.name);Flush();
     if(scene.name!=KZSceneNames.Prologue)return;
+    if(KZStoryDirector.Current && KZStoryDirector.Current.IsBusy)return;
     Check(KZStoryDirector.Current&&KZStoryDirector.Current.isPrologue,"new slot opens playable prologue");
     Check(KZHud.HasReadingPage,"worksheet introduction visible");
     Check(UnityEngine.Object.FindFirstObjectByType<KZFirstPersonPlayer>(),"player exists");

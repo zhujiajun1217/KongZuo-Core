@@ -20,7 +20,6 @@ namespace KongZuo.EditorTools
         private static Material floorMat, wallMat, woodMat, redMat, paperMat, darkMat, goldMat;
         private static KZFirstPersonPlayer player;
         private static Light stageLamp;
-        private static GameObject frontDoor;
         private static GameObject seat07;
 
         [MenuItem("空座/01 生成主线P0灰盒场景")]
@@ -191,7 +190,6 @@ namespace KongZuo.EditorTools
         private static void BuildBase(bool prologue, string chapter)
         {
             player = null;
-            frontDoor = null;
             seat07 = null;
 
             RenderSettings.ambientMode = AmbientMode.Flat;
@@ -212,9 +210,6 @@ namespace KongZuo.EditorTools
                 new Vector3(8.3f, 5f, .4f), wallMat);
             Block("门楣", new Vector3(0f, 3.57f, -15.1f),
                 new Vector3(3f, 2.85f, .4f), darkMat);
-            if (prologue)
-                frontDoor = Prop("长明戏楼旧木门", KZActionKind.FrontDoor, "",
-                    new Vector3(0f, 1.08f, -15.13f), new Vector3(2.65f, 2.16f, .22f), woodMat);
             Block("室外石阶限位", new Vector3(0f, .28f, -20.1f),
                 new Vector3(20f, .56f, .25f), darkMat);
 
@@ -339,7 +334,6 @@ namespace KongZuo.EditorTools
             director.isPrologue = isPrologue;
             director.player = player;
             director.stageLamp = stageLamp;
-            director.frontDoor = frontDoor;
             return director;
         }
 
@@ -438,8 +432,7 @@ namespace KongZuo.EditorTools
             Stand(new Vector3(1.7f, 0f, -12f));
             Prop("周明生旧合照", KZActionKind.OldPhoto,
                 "一张1992年的旧合照，年轻场务被红笔圈了出来。\n\n" +
-                "翻看背面：周明生，1972—1992。\n\n" +
-                "灰盒阶段用文字代表照片正反面翻转；正式检视组件可由UI同学替换。",
+                "翻看背面：周明生，1972—1992。",
                 new Vector3(1.7f, 1.0f, -12f), new Vector3(.9f, .06f, .65f), paperMat);
 
             Stand(new Vector3(6.4f, 0f, -11.2f));

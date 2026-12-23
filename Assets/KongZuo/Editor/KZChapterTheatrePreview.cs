@@ -49,8 +49,15 @@ internal static class KZChapterTheatrePreview
         preview.name = "KZ_MainlineTheatre (Editor Preview)";
         preview.hideFlags = HideFlags.DontSaveInEditor | HideFlags.NotEditable;
         if (chapter.name == KZSceneNames.ChapterTwo)
+        {
+            // The chapter supplies its own shell with open backstage doorways.
+            var building = preview.transform.Find("Reality2004/KZ_OperaHouse_P0_V03_From11_Integrated");
+            if (building != null)
+                foreach (var collider in building.GetComponentsInChildren<Collider>(true))
+                    collider.enabled = false;
             foreach (GameObject group in KZMainlineTheatre.ChapterTwoBackstageGroups(preview))
                 group.SetActive(false);
+        }
         SceneManager.MoveGameObjectToScene(preview, chapter);
         SceneView.RepaintAll();
     }

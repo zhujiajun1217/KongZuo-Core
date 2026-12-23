@@ -40,12 +40,12 @@ Material:
     - _BumpScale: 0.16
     - _Cull: 0
     - _Cutoff: 0
-    - _Fill: 0.55
+    - _Fill: 0.51
     - _Glow: 0
     - _Lustre: 0.14
     - _Silk: 0.22
     - _Smoothness: 0.2
     m_Colors:
-    - _BaseColor: {r: 0.60784316, g: 0.4, b: 0.37254903, a: 1}
+    - _BaseColor: {r: 0.51764706, g: 0.71764706, b: 0.55686275, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

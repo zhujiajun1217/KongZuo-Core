@@ -1,0 +1,23 @@
+长明戏楼 1992 · 检票门楼、木梯、台前庭院与悬挂戏衣
+
+Gate1992.prefab 按 1992辉煌 原点对齐。雕栏、踏步、衣身、木肩托、铜钩、门楼、竹丛与石栏均为按现场尺度制作的静态网格。未添加脚本和碰撞。旧造型使用 1992辉煌 中的渲染器覆盖停用。保留原有通行斜坡、衣箱位置、工作服口袋、舞台及检票戏牌。门外石栏和景观为视觉布景。
+材质复用本工程 House1992、Foyer1992、Stage1992、Wardrobe1992 的纹理和材料，门额使用项目原始 T_SIGN_MAIN。出处见对应目录。
+
+戏衣纹样  The Metropolitan Museum of Art · Public Domain
+从馆藏公开图像中按衣片取样，由新制的衣身、领、袖、补子和滚边网格承载。为舞台陈设改编，未照搬馆藏版型。
+53713.jpg   Theatrical Robe for a Male Role
+https://www.metmuseum.org/art/collection/search/53713
+https://images.metmuseum.org/CRDImages/as/original/DP241377.jpg
+64125.jpg   Rank badge with dragon
+https://www.metmuseum.org/art/collection/search/64125
+https://images.metmuseum.org/CRDImages/as/original/LC-36_65_34_Front.jpg
+88160.jpg   Theatrical robe with eight trigrams
+https://www.metmuseum.org/art/collection/search/88160
+https://images.metmuseum.org/CRDImages/as/original/CI44.106.2_F.jpg
+
+园林远景  Chinese Garden · Poly Haven · CC0
+https://polyhaven.com/a/chinese_garden
+https://polyhaven.com/license
+https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/chinese_garden.jpg
+garden.jpg  8c9eef94a032fc1131754db60a4faf94
+

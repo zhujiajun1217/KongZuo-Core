@@ -37,7 +37,13 @@ namespace KongZuo
         public void EndObservation()
         {
             if(!observing)return;
-            observing=false;TeleportView(observationPosition,observationRotation);SetFreezeWalking(beforeObservationFrozen);
+            RestoreObservationPose();
+            observing=false;
+            SetFreezeWalking(beforeObservationFrozen);
+        }
+        internal void RestoreObservationPose()
+        {
+            if (observing) TeleportView(observationPosition, observationRotation);
         }
         private Vector3 horizontalVelocity;
         private Vector2 smoothLook;
@@ -212,7 +218,7 @@ namespace KongZuo
             if (distanceToStep > 0f) return;
             distanceToStep = 1.52f;
             var story = KZStoryDirector.Current;
-            // The courtyard and hall share one floor collider. The front door slides along X.
+            // The courtyard and hall share one floor collider. The hinge parent stays at the threshold.
             bool outside = story && story.isPrologue && story.frontDoor &&
                            transform.position.z < story.frontDoor.transform.position.z;
             if (KZAudioFeedback.Current)

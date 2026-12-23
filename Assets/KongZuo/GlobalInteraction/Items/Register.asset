@@ -17,10 +17,10 @@ MonoBehaviour:
   category: 0
   grip: 2
   disposition: 0
-  inspectionModel: {fileID: 2738188770554670676, guid: df64514bcb9cb114c854204e165ffd90, type: 3}
+  inspectionModel: {fileID: 2031487027037777898, guid: 96b72abba1b3113419d48a11d679614a, type: 3}
   longestSide: 0.28
   inspectPosition: {x: -0.14, y: -0.08, z: 0.48}
-  inspectEuler: {x: 65, y: 0, z: 0}
+  inspectEuler: {x: 0, y: 0, z: 0}
   leftGrip: {x: -0.0952, y: -0.0784, z: -0.025}
   rightGrip: {x: 0.0952, y: -0.0784, z: -0.025}
   leftHandEuler: {x: 0, y: 0, z: -12}
@@ -29,7 +29,7 @@ MonoBehaviour:
   reachSeconds: 0.45
   liftSeconds: 0.55
   stowSeconds: 0.5
-  frontImage: {fileID: 0}
+  frontImage: {fileID: 2800000, guid: a91ea82f757946648bf3090eeb6a40e6, type: 3}
   backImage: {fileID: 0}
   frontText: "\u957F\u660E\u620F\u697C \xB7 1992\u5E74\u5EA7\u4F4D\u767B\u8BB0\u8868\u3002\n\n\u4E00\u6392\u4E94\u5EA7\u2026\u2026\uFF08\u53D7\u6F6E\u6A21\u7CCA\uFF09\n\u4E00\u6392\u516D\u5EA7\u2026\u2026\uFF08\u53D7\u6F6E\u6A21\u7CCA\uFF09\n\u4E00\u6392\u4E03\u5EA7\u2014\u2014\u7A7A\n\u4E00\u6392\u516B\u5EA7\u2026\u2026\uFF08\u53D7\u6F6E\u6A21\u7CCA\uFF09\n\n\u8FD9\u4E00\u884C\u88AB\u4EBA\u53CD\u590D\u63CF\u8FC7\uFF0C\u552F\u72EC\u4E03\u53F7\u7A7A\u7740\u3002"
   backText: 

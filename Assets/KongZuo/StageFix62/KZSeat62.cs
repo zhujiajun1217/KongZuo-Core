@@ -14,7 +14,7 @@ namespace KongZuo
         Transform slot, spine, head, hip, kneeL, kneeR, thighL, thighR;
         KZArm62 left,right;
         Light accent;
-        float zoom;
+        float shotTime = -1f, closeFov;
         bool active;
         readonly List<Renderer> lit = new List<Renderer>();
         readonly List<Material[]> old = new List<Material[]>();
@@ -144,30 +144,23 @@ namespace KongZuo
             }
             if(!cam && story.player) cam=story.player.GetComponentInChildren<Camera>();
             if(!cam || cam.orthographic) return;
-            // Keep the existing observation position and mouse orientation. Frame the wide
-            // crossing first, then ease toward the seat as the actor reaches row one.
-            Vector3 v=cam.transform.InverseTransformPoint(aim);
-            float angle=Vector3.Angle(v,Vector3.forward);
-            float want;
-            if(intro)
-                want=S(3.2f,10.5f,v.z)*(1-S(10,27,angle));
-            else
+            // Sample framing once. Looking away and back cannot restart the shot.
+            if (shotTime < 0)
             {
-                float aisle=0;
-                if(story.echoRoute!=null && story.echoRoute.Length>6 && story.echoRoute[6])
-                    aisle=1-S(.4f,7f,Vector3.ProjectOnPlane(hip.position-story.echoRoute[6].position,Vector3.up).magnitude);
-                want=Mathf.Lerp(.45f,1,aisle)*(1-S(13,36,angle));
+                Vector3 v = cam.transform.InverseTransformPoint(aim);
+                if (v.z < 1.5f || Vector3.Angle(v, Vector3.forward) > (intro ? 23f : 30f)) return;
+                if (!intro && seat < .12f) return;
+                float edge = Mathf.Max(Mathf.Abs(v.x) / Mathf.Max(.6f, cam.aspect), Mathf.Abs(v.y)) + .55f;
+                float margin = Mathf.Atan2(edge, v.z) * Mathf.Rad2Deg * 2.15f;
+                closeFov = Mathf.Max(intro ? 46f : 30f, margin);
+                if (closeFov >= cam.fieldOfView - 1f) return;
+                shotTime = 0;
             }
-            zoom=Mathf.Lerp(zoom,want,1-Mathf.Exp(-Time.deltaTime*(intro ? 3.8f : 3.1f)));
-            if(zoom>.001f)
-            {
-                float fov=cam.fieldOfView;
-                float desired=Mathf.Lerp(fov,Mathf.Min(fov,intro ? 46 : 30),zoom);
-                float edge=Mathf.Max(Mathf.Abs(v.x)/Mathf.Max(.6f,cam.aspect),Mathf.Abs(v.y))+.55f;
-                float margin=Mathf.Atan2(edge,Mathf.Max(.2f,v.z))*Mathf.Rad2Deg*2.35f;
-                early.Capture(cam);
-                cam.fieldOfView=Mathf.Min(fov,Mathf.Max(desired,margin));
-            }
+            if (shotTime >= 2.65f) return;
+            shotTime += Time.deltaTime;
+            float amount = S(0, .68f, shotTime) * (1 - S(1.82f, 2.65f, shotTime));
+            early.Capture(cam);
+            cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, closeFov, amount);
         }
         static void Refit(KZPose62 pose,KZArm62 arm,Vector3 p,Quaternion q,Vector3 pole,float w)
         {
@@ -180,7 +173,7 @@ namespace KongZuo
             if (accent) { accent.enabled=false; Destroy(accent.gameObject); }
             for(int i=0;i<lit.Count;i++) if(lit[i]) lit[i].sharedMaterials=old[i];
             foreach(var m in made) if(m) Destroy(m);
-            lit.Clear(); old.Clear(); made.Clear(); active=false; zoom=0;
+            lit.Clear(); old.Clear(); made.Clear(); active=false; shotTime=-1f;
         }
         void OnDisable() => Clear();
     }

@@ -23,6 +23,8 @@ namespace KongZuo
         internal static readonly Vector3 SeatOffset = new Vector3(-.022f, 0f, .045f);
 
         [SerializeField] bool prologue;
+        readonly Dictionary<Renderer, Material[]> originalMaterials = new Dictionary<Renderer, Material[]>();
+        readonly List<Material> refinedMaterials = new List<Material>();
         readonly Dictionary<string, AnimationClip> clips = new Dictionary<string, AnimationClip>();
         readonly Dictionary<string, int> faceKeys = new Dictionary<string, int>();
         Animator animator;
@@ -44,6 +46,68 @@ namespace KongZuo
         float shadowTime;
 
         public void SetPrologue() => prologue = true;
+        void ApplyAppearance()
+        {
+            if (originalMaterials.Count == 0)
+                foreach (Renderer renderer in instance.GetComponentsInChildren<Renderer>(true))
+                    originalMaterials[renderer] = renderer.sharedMaterials;
+
+            foreach (var pair in originalMaterials)
+                if (pair.Key) pair.Key.sharedMaterials = pair.Value;
+            foreach (Material material in refinedMaterials)
+                if (material) Destroy(material);
+            refinedMaterials.Clear();
+
+            var cache = new Dictionary<Material, Material>();
+            foreach (var pair in originalMaterials)
+            {
+                if (!pair.Key) continue;
+                var slots = (Material[])pair.Value.Clone();
+                for (int i = 0; i < slots.Length; ++i)
+                {
+                    Material source = slots[i];
+                    if (!source) continue;
+                    if (!cache.TryGetValue(source, out Material copy))
+                    {
+                        copy = new Material(source) { name = source.name + " (Refined)" };
+                        string name = source.name;
+                        if (name.StartsWith("Std_Skin_", StringComparison.Ordinal) || name == "Skin_legs")
+                        {
+                            if (copy.HasProperty("_BaseColor"))
+                                copy.SetColor("_BaseColor", new Color(1f, .93f, .89f, 1));
+                            if (copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness", .2f);
+                            if (copy.HasProperty("_BumpScale")) copy.SetFloat("_BumpScale", .34f);
+                        }
+                        else if (name.StartsWith("Std_Eye_", StringComparison.Ordinal))
+                        {
+                            if (copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness", .71f);
+                        }
+                        else if (name == "QipaoPrint" || name == "IndigoBinding")
+                        {
+                            if (name == "QipaoPrint" && copy.HasProperty("_BaseColor"))
+                                copy.SetColor("_BaseColor", new Color(.79f, .85f, .89f, 1));
+                            if (copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness", .2f);
+                            if (copy.HasProperty("_BumpScale")) copy.SetFloat("_BumpScale", .52f);
+                        }
+                        else if (name.Contains("Transparency") || name == "TempleSilk")
+                        {
+                            if (copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness", .22f);
+                            if (copy.HasProperty("_Cutoff")) copy.SetFloat("_Cutoff", .2f);
+                        }
+                        cache.Add(source, copy);
+                        refinedMaterials.Add(copy);
+                    }
+                    slots[i] = copy;
+                }
+                pair.Key.sharedMaterials = slots;
+            }
+        }
+
+        void OnDestroy()
+        {
+            foreach (Material material in refinedMaterials)
+                if (material) Destroy(material);
+        }
 
         internal bool Prepare()
         {
@@ -81,6 +145,7 @@ namespace KongZuo
             animator = model.GetComponent<Animator>();
             if (animator) animator.enabled = false;
             if (path == ModelPath) KZCastFit61.Dress(model);
+            ApplyAppearance();
             clips["Idle"].SampleAnimation(instance, 0f);
 
             Transform origin = null, front = null;
@@ -231,6 +296,8 @@ namespace KongZuo
                     + .55f * Pulse(frame, 78, 10) + .34f * Pulse(frame, 96, 8) - .33f * listen;
             }
             float lids = panic ? 5 + 88 * blink : 9.5f + 90.5f * blink;
+            if (!panic)
+                lids = 6f + 94f * blink;
             float brow = panic ? 46 + 24 * call + 9 * listen : 0;
             float pinch = panic ? 39 + 18 * strain : 0;
             float wide = panic ? (25 + 12 * listen) * (1 - blink) * (1 - strain) : 0;
@@ -257,6 +324,13 @@ namespace KongZuo
             SetFace("V_Lip_Open", panic ? 12 + 47 * call : 0);
             SetFace("V_Open", 23 * call);
             SetFace("Jaw_Open", panic ? 6 + 31 * call : 0);
+            if (!panic)
+            {
+                SetFace("Brow_Raise_Inner_L", 3f);
+                SetFace("Brow_Raise_Inner_R", 1.5f);
+                SetFace("Mouth_Smile_L", 4.5f);
+                SetFace("Mouth_Smile_R", 3f);
+            }
         }
 
         static float Ease(float u) => Mathf.SmoothStep(0, 1, Mathf.Clamp01(u));

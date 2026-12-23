@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 
 namespace KongZuo
 {
-    public enum KZHandState { Idle, Reaching, Grasping, Lifting, Inspecting, Stowing, Returning, Aligning }
+    public enum KZHandState { Idle, Reaching, Grasping, Lifting, Inspecting, Stowing, Returning, Aligning, CarryingWorksheet }
     [DefaultExecutionOrder(-80),DisallowMultipleComponent]
     public sealed class KZHandInteraction : MonoBehaviour
     {
@@ -56,6 +56,58 @@ namespace KongZuo
         Vector2 rotation;
         float flip;
         float alignmentFade;
+        // The opening sheet is already in hand. It has no world pickup or inventory entry.
+        public bool PresentingWorksheet { get; private set; }
+        public void PresentWorksheet()
+        {
+            if (State != KZHandState.Idle || !catalog || !view || !hands) return;
+            var sheet = catalog.Find("evidence.worksheet");
+            if (!sheet || !sheet.inspectionModel) return;
+            definition = sheet;
+            oldLock = Cursor.lockState;
+            oldVisible = Cursor.visible;
+            held = new GameObject(sheet.title);
+            visual = held.transform;
+            visual.SetParent(view.transform, false);
+            CloneVisual(sheet.inspectionModel.transform, visual);
+            foreach (var t in held.GetComponentsInChildren<Transform>(true))
+                t.gameObject.layer = ViewModelLayer;
+            NormalizeModel(held.GetComponentsInChildren<Renderer>(true));
+            visual.localPosition = sheet.inspectPosition;
+            visual.localRotation = inspectRotation = Quaternion.Euler(sheet.inspectEuler);
+            rotation = Vector2.zero;
+            flip = 0;
+            backRecorded = false;
+            PresentingWorksheet = true;
+            State = KZHandState.Inspecting;
+            hands.Hide();
+        }
+
+        internal void CarryWorksheet()
+        {
+            if (!PresentingWorksheet) return;
+            State = KZHandState.CarryingWorksheet;
+            hands.Hide();
+        }
+
+        internal void PoseWorksheet(float lower, float read, float sway, float bob)
+        {
+            if (State != KZHandState.CarryingWorksheet) return;
+            var position = Vector3.Lerp(new Vector3(-.018f, -.045f, .39f),
+                new Vector3(-.058f, -.192f, .425f), lower);
+            position += new Vector3(.009f * sway, .006f * bob, .004f * sway);
+            visual.localPosition = Vector3.Lerp(position, definition.inspectPosition, read);
+            var tilt = Quaternion.Euler(-8f - 19f * lower + bob, 4f, 3f + 2f * sway);
+            visual.localRotation = Quaternion.Slerp(tilt * inspectRotation, inspectRotation, read);
+        }
+
+        internal void ReadWorksheet()
+        {
+            if (State != KZHandState.CarryingWorksheet) return;
+            PoseWorksheet(0, 1, 0, 0);
+            State = KZHandState.Inspecting;
+        }
+
         public void BeginPhotoReference()
         {
             if(State!=KZHandState.Idle||catalog==null||hands==null)return;
@@ -139,13 +191,13 @@ namespace KongZuo
                 if(KZInput.ResetHeldItem()){rotation=Vector2.zero;flip=0;}
                 visual.localRotation=Quaternion.Slerp(visual.localRotation,inspectRotation*Quaternion.Euler(rotation.y,rotation.x+flip,0),1-Mathf.Exp(-Time.unscaledDeltaTime*12));
             }
-            SetHands();
+            if (State != KZHandState.CarryingWorksheet) SetHands();
         }
         void SetHands()
         {
             Transform root=visual;
             bool reaching=source!=null&&(State==KZHandState.Reaching||State==KZHandState.Grasping);
-            Quaternion stable= view.transform.rotation;
+            Quaternion stable = view.transform.rotation;
             Vector3 left=reaching&&source.leftGrip!=null?source.leftGrip.position:root.position+stable*definition.leftGrip;
             Vector3 right=reaching&&source.rightGrip!=null?source.rightGrip.position:root.position+stable*definition.rightGrip;
             // The authored grip offsets are metres; the visual pivot itself always has scale one.
@@ -181,7 +233,7 @@ namespace KongZuo
                     visual.SetPositionAndRotation(worldPosition,worldRotation);
                     foreach(var r in renderers)r.enabled=false;
                 }
-                hands.Show(!fromBag);hands.Play("Reach");hands.poseWeight=0;
+                hands.Hide();hands.Play("Reach");hands.poseWeight=0;
                 float reach=fromBag?.2f:definition.reachSeconds;
                 for(float t=0;t<reach;t+=Time.deltaTime)
                 {hands.poseWeight=Mathf.SmoothStep(0,1,t/reach);SetHands();yield return null;}
@@ -231,6 +283,12 @@ namespace KongZuo
             var owner=Current;
             if(owner==null||!owner.IsInspecting)return false;
             if(owner.sequence!=null)return true;
+            if (owner.PresentingWorksheet)
+            {
+                owner.CleanHands();
+                completion?.Invoke();
+                return true;
+            }
             owner.deferred=completion;
             owner.sequence=owner.StartCoroutine(owner.PutAway());
             return true;
@@ -285,6 +343,7 @@ namespace KongZuo
             if(hands!=null){hands.Hide();hands.Play("Idle");hands.poseWeight=0;}
             State=KZHandState.Idle;blockedFrame=Time.frameCount+1;
             if(!KZInventoryUI.IsOpen){Cursor.lockState=Application.isFocused?oldLock:CursorLockMode.None;Cursor.visible=Application.isFocused?oldVisible:true;}
+            PresentingWorksheet=false;
             source=null;definition=null;record=null;
         }
         public void Abort()
@@ -295,16 +354,31 @@ namespace KongZuo
             RestoreSource();deferred=null;CleanHands();
         }
         void OnDisable(){Abort();if(Current==this)Current=null;}
-        void OnApplicationFocus(bool focus){if(!focus&&State!=KZHandState.Idle)Abort();}
+        void OnApplicationFocus(bool focus){if(!focus&&!PresentingWorksheet&&State!=KZHandState.Idle)Abort();}
         public static Bounds BoundsOf(Renderer[] renderers)
         {
             Bounds b=renderers[0].bounds;foreach(var r in renderers)b.Encapsulate(r.bounds);return b;
         }
         void NormalizeModel(Renderer[] renderers)
         {
-            var b=BoundsOf(renderers);float span=Mathf.Max(b.size.x,Mathf.Max(b.size.y,b.size.z));
+            // Fit in camera-local space. World bounds shrink at oblique view angles.
+            var b = new Bounds();
+            bool first = true;
+            foreach (var renderer in renderers)
+            {
+                var m = visual.worldToLocalMatrix * renderer.localToWorldMatrix;
+                var local = renderer.localBounds;
+                for (int i = 0; i < 8; ++i)
+                {
+                    var sign = new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1);
+                    Vector3 point = m.MultiplyPoint3x4(local.center + Vector3.Scale(sign, local.extents));
+                    if (first) { b = new Bounds(point, Vector3.zero); first = false; }
+                    else b.Encapsulate(point);
+                }
+            }
+            float span=Mathf.Max(b.size.x,Mathf.Max(b.size.y,b.size.z));
             var model=visual.GetChild(0);
-            Vector3 center=visual.InverseTransformPoint(b.center);
+            Vector3 center=b.center;
             float factor=definition.longestSide/Mathf.Max(.001f,span);
             model.localPosition=(model.localPosition-center)*factor;model.localScale*=factor;
         }
