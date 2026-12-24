@@ -127,9 +127,10 @@ namespace KongZuo
                 {
                     var interaction = KZHandInteraction.Current;
                     interaction?.PresentWorksheet();
-                    if (session.ConsumeOpening() && player && interaction && interaction.PresentingWorksheet)
-                        StartCoroutine(WalkToEntrance(interaction));
-                    else ShowWorksheet();
+                    // The opening movie already establishes the arrival. Do not replay the old
+                    // automatic walk inside the playable scene. Keep the worksheet interaction.
+                    session.ConsumeOpening();
+                    ShowWorksheet();
                 }
                 else KZHud.ShowToast("继续进行拆楼前的清点工作。");
             }

@@ -34,6 +34,7 @@ namespace KongZuo
         private int selectedSlot;
         private string error;
         private AsyncOperation sceneLoad;
+        private KZOpeningMovie openingMovie;
         private Text loadingMessage;
         private string loadingScene;
         private string loadingError;
@@ -59,6 +60,8 @@ namespace KongZuo
             if(loadingScene!=KZSceneNames.Prologue&&sceneLoad.progress>=.9f)status="正在初始化场景物件…";
             if(loadingMessage!=null)loadingMessage.text=status+$"\n已等待 {Mathf.FloorToInt(seconds)} 秒"+
                 (!string.IsNullOrEmpty(loadingError)?"\n载入时发生错误，请查看 Console 第一条红色报错。":seconds>=30?"\n首次导入可能较慢；如一直不变，请查看 Console。":"");
+            if (openingMovie != null && loadingMessage != null)
+                openingMovie.SetLoadingText(loadingMessage.text);
             if(Time.realtimeSinceStartup>=nextLoadLog)
             {
                 nextLoadLog=Time.realtimeSinceStartup+10;
@@ -327,6 +330,17 @@ namespace KongZuo
 
         private IEnumerator LoadSelectedScene(string scene)
         {
+            // OpeningPending is set only by the new-slot path; loaded saves never replay the film.
+            if (scene == KZSceneNames.Prologue && session.OpeningPending)
+            {
+                openingMovie = KZOpeningMovie.Create(menu.parent, font);
+                yield return openingMovie.Play();
+                // Do not count time spent watching the film as scene loading time.
+                loadingError = null;
+                loadingStarted = Time.realtimeSinceStartup;
+                nextLoadLog = loadingStarted + 10f;
+                slowLoadReported = false;
+            }
             // Let the loading panel render before starting asset deserialization.
             yield return null;
             Debug.Log($"[空座载入] 请求 scene={scene} slot={selectedSlot+1}，开始异步加载。");
@@ -339,6 +353,12 @@ namespace KongZuo
             catch(System.Exception exception)
             {
                 sceneLoad=null;
+                if (openingMovie != null)
+                {
+                    openingMovie.gameObject.SetActive(false);
+                    Destroy(openingMovie.gameObject);
+                    openingMovie = null;
+                }
                 error="章节载入失败，请查看 Console 错误后重试。";
                 if(menuListener!=null)menuListener.enabled=true;
                 Debug.LogException(exception,this);
