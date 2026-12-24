@@ -474,9 +474,9 @@ public static class KZMergedArtSetup
         if (approach != null)
         {
             approach.transform.position = new Vector3(
-                seat.position.x, 1.4f, seat.position.z + .95f);
+                seat.position.x, 1.4f, seat.position.z + 1.8f);
             BoxCollider box = approach.GetComponent<BoxCollider>();
-            if (box != null) { box.size = new Vector3(15f, 3.4f, 1.9f); box.isTrigger = true; }
+            if (box != null) { box.size = new Vector3(19f, 3.4f, 2.4f); box.isTrigger = true; }
         }
     }
 

@@ -61,6 +61,14 @@ namespace KongZuo
         private static string GetPhotoFileName(string fileName, int slot)
             => slot <= 0 ? fileName : $"SaveSlot{slot + 1}-{fileName}";
         private bool hasTransitionPose;
+        // One-shot handoff from the menu. Never serialize this into the slot.
+        internal bool OpeningPending { get; private set; }
+        internal bool ConsumeOpening()
+        {
+            bool pending = OpeningPending;
+            OpeningPending = false;
+            return pending;
+        }
         private Vector3 transitionPosition;
         private Quaternion transitionRotation;
         public event Action<string> FlagAdded;
@@ -146,6 +154,7 @@ namespace KongZuo
             flags.Clear();
             files.Clear();
             inventory.Clear();
+            OpeningPending = false;
             hasTransitionPose = false;
         }
 
@@ -186,16 +195,27 @@ namespace KongZuo
             }
         }
 
+        static string CleanPhotoText(string body)
+        {
+            int start = body?.IndexOf("灰盒阶段用文字代表照片", StringComparison.Ordinal) ?? -1;
+            return start < 0 ? body : body.Substring(0, start).TrimEnd();
+        }
+
         private void ApplyProgress(SaveData data)
         {
                 if (data == null) return;
                 if(data.inventory!=null)
                     foreach(var item in data.inventory)
-                        if(item!=null&&!string.IsNullOrWhiteSpace(item.id)&&FindItem(item.id)==null)inventory.Add(item);
+                        if(item!=null&&!string.IsNullOrWhiteSpace(item.id)&&FindItem(item.id)==null)
+                        {
+                            if (item.id == "evidence.oldphoto") item.body = CleanPhotoText(item.body);
+                            inventory.Add(item);
+                        }
                 if (data.files != null)
                     foreach (ReadFile file in data.files)
                     {
                         if (file == null || string.IsNullOrWhiteSpace(file.title)) continue;
+                        if (file.title.Contains("周明生旧合照")) file.body = CleanPhotoText(file.body);
                         if (file.title == "第一章结束 · 座" && file.body != null)
                             file.body = file.body.Replace("【第四周原型到此结束】第二章由后续团队任务接入。",
                                 KZStoryDirector.ChapterOneExitHint);
@@ -299,6 +319,7 @@ namespace KongZuo
             MigrateLegacySave();
             selectedSlot = slot;
             ClearProgress();
+            OpeningPending = true;
             SaveNow();
             return true;
         }

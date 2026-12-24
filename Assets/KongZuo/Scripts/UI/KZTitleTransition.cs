@@ -324,12 +324,14 @@ namespace KongZuo
             if (chapterTitle != null)
             {
                 Rect screen = new Rect(0, 0, Screen.width, Screen.height);
-                GUI.color = new Color(.025f, .023f, .019f, curtainAlpha);
-                GUI.DrawTexture(screen, Texture2D.whiteTexture);
+                KZUiTheme.DrawBackdrop(screen, curtainAlpha);
                 if (chapterStyle == null)
-                    chapterStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+                {
+                    chapterStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, font = KZUiTheme.Serif };
+                    chapterStyle.normal.textColor = KZUiTheme.Ink;
+                }
                 chapterStyle.fontSize = Mathf.Clamp(Screen.height / 17, 24, 96);
-                GUI.color = new Color(1f, .91f, .76f, Ease((curtainAlpha - .45f) / .55f));
+                GUI.color = new Color(1f, 1f, 1f, Ease((curtainAlpha - .45f) / .55f));
                 GUI.Label(screen, chapterTitle, chapterStyle);
                 GUI.color = old;
                 return;

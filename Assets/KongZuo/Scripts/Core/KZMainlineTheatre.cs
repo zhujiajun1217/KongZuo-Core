@@ -34,15 +34,18 @@ namespace KongZuo
             Transform realityRoot = theatre.transform.Find("Reality2004");
             if (realityRoot == null) return;
 
-            // Chapter two has its own room openings, gate and collision layout.
+            // Keep the physical props that are only present in the shared theatre.
+            Transform stageCrates = realityRoot.Find("KZ_StageCrates");
+            Transform dressingRoom = realityRoot.Find("后台化妆间·待拆");
+            var foyer = realityRoot.Find("长明戏楼·停业/前厅 · 清点未毕");
+            var officeDesk = foyer?.Find("办公室·原案/办公室木桌（装饰）");
+            var ticketDesk = foyer?.Find("售票处·原案/售票资料台（装饰）");
             foreach (Collider collider in theatre.GetComponentsInChildren<Collider>(true))
             {
                 if (!collider.enabled) continue;
-                // The rebuilt dressing room and stage crates own physical collision in chapter two.
-                // Only the legacy shared theatre collision is replaced by the chapter-specific layout.
-                Transform stageCrates = realityRoot.Find("KZ_StageCrates");
-                Transform dressingRoom = realityRoot.Find("后台化妆间·待拆");
-                if ((dressingRoom != null && collider.transform.IsChildOf(dressingRoom)) ||
+                if ((officeDesk != null && collider.transform.IsChildOf(officeDesk)) ||
+                    (ticketDesk != null && collider.transform.IsChildOf(ticketDesk)) ||
+                    (dressingRoom != null && collider.transform.IsChildOf(dressingRoom)) ||
                     (stageCrates != null && collider.transform.IsChildOf(stageCrates))) continue;
                 chapterTwoColliders.Add(collider);
                 collider.enabled = false;
@@ -111,11 +114,21 @@ namespace KongZuo
 
             reality = Instance.transform.Find("Reality2004").gameObject;
             echo = Instance.transform.Find("Echo1992").gameObject;
+            Entrance = System.Array.Find(reality.GetComponentsInChildren<KZInteractable>(true),
+                item => item.action == KZActionKind.FrontDoor);
+            // Direct chapter loads bypass the prologue. Keep the entrance open there.
+            if (Entrance && scene.name != KZSceneNames.Prologue)
+            {
+                Entrance.transform.Find("LeftLeaf").localRotation = Quaternion.Euler(0, -90, 0);
+                Entrance.transform.Find("RightLeaf").localRotation = Quaternion.Euler(0, 90, 0);
+            }
             Object.DontDestroyOnLoad(Instance);
             SceneManager.sceneLoaded -= ReleaseOutsideMainline;
             SceneManager.sceneLoaded += ReleaseOutsideMainline;
             if (scene.name == KZSceneNames.ChapterTwo) UseChapterTwoLayout(Instance);
         }
+
+        internal static KZInteractable Entrance { get; private set; }
 
         internal static bool IsEchoActive => echo != null && echo.activeInHierarchy;
 
@@ -145,6 +158,7 @@ namespace KongZuo
                 Instance.SetActive(false);
                 Object.Destroy(Instance);
             }
+            Entrance = null;
             Instance = null;
             reality = null;
             echo = null;

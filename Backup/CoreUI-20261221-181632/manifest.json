@@ -1,0 +1,206 @@
+{
+  "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core",
+  "changes": [
+    {
+      "path": "Assets/KongZuo/PresentationV11/Resources/KZUIV11/chapter_end_plain_burnt.png.meta",
+      "source_sha256": "8ffe86abafdb874fe1f6fe4149cbc24ea570b7838ab60fded2560398589af8a7",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV11\\Resources\\KZUIV11\\chapter_end_plain_burnt.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV11/Resources/KZUIV11/speaker_plain_burnt.png.meta",
+      "source_sha256": "be967a9ae452174d956eecc92658f5f466a399441f8f193f41550ba40dbf7a26",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV11\\Resources\\KZUIV11\\speaker_plain_burnt.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/archive_book_icon.png.meta",
+      "source_sha256": "d48abe7d40bcc803448f5e9839b32b4e4147419b49165412dd9326685458738a",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\archive_book_icon.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/badge.png.meta",
+      "source_sha256": "04f8b57a26d8fa5f9affd09186ffdf238a90b33d076858b3c29bc9f7c5c9d19f",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\badge.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/badge_active.png.meta",
+      "source_sha256": "00a397e39398fc2b2f5ad3214acdebe6d63d7d5106281f2c9125360ccede6c98",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\badge_active.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/chapter_plate.png.meta",
+      "source_sha256": "45fd394f3216e47a3c47048c8e6a7a15f5f265f7489a6be64d02fdbd22911ee4",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\chapter_plate.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/dark_frame.png.meta",
+      "source_sha256": "6827619c26335398b5efd06cca4cc23f0b2e5fa0e59bc1210322c81d1cb697b9",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\dark_frame.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/dossier_notebook_blank.png.meta",
+      "source_sha256": "60c1a5363ed099de580c52fc120f54fd5e2197c1ac5173fb0b0f4e70d956dfe4",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\dossier_notebook_blank.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/floral_corner.png.meta",
+      "source_sha256": "407008f22abe59e08f90fe835e94d74ff77f27a19d76b9d69fcc4a75cf8eab34",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\floral_corner.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/hud_frame.png.meta",
+      "source_sha256": "3ae8483e90f7013c828f536272e1a9599b519b7c942bd52cc1f2e8b4fec26665",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\hud_frame.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/menu_active.png.meta",
+      "source_sha256": "42f073ec495b5da8ce64c08250ef3e7d0ef86848c6f0e9d7f235b640d91acb9a",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\menu_active.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/menu_idle.png.meta",
+      "source_sha256": "69c36b942755a625a79dbca0ceaa6eda8720dae1ec78ef96c077679dbee5b786",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\menu_idle.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/paper_sheet.png.meta",
+      "source_sha256": "c7e6d57b3051a44149d0faffdb5b047fe1a2725796ef1128c77344366783fc6b",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\paper_sheet.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/parchment_unruled.png.meta",
+      "source_sha256": "d5f6707c08639be62cf02c9393523ec1f7195db16538a0a8653c80ed0aaa613c",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\parchment_unruled.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/pen_nib.png.meta",
+      "source_sha256": "a23f7bbe066e60f758bfc3bdd92d2ae5178790c2c58a2653bece9487ee752518",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\pen_nib.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/program_cover.png.meta",
+      "source_sha256": "344158ad0f4a126cbbd9e6fb7856484f7b492ba0563618f6889b60c4130de1f9",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\program_cover.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/prompt_frame.png.meta",
+      "source_sha256": "da445be3bb4c5d8247685125547872c2164b2289527036b01750ec309651c058",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\prompt_frame.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/reference_program_cover.png.meta",
+      "source_sha256": "7e5c5d372b82e54b1f2ce3c7919f47ab3ba2c180ae76205966754d20bf45768d",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\reference_program_cover.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/ribbon.png.meta",
+      "source_sha256": "16e4eafed1115752a1aa8b6f372e3c06cdb0034c7576a5ee2fa4273cfd012856",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\ribbon.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/rose_cameo.png.meta",
+      "source_sha256": "63ed7ea2a446593f4d31909a4ec27e325f035768909ec287dc417cfd399d65ab",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\rose_cameo.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/subtitle_frame.png.meta",
+      "source_sha256": "9a4f5fc854947d52117453612a554f984ca8c821bd62fedc714df00beeaad8d6",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\subtitle_frame.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/tab_idle.png.meta",
+      "source_sha256": "fbdf6a23e7bf72943999c1d6c21f59b496c175da08406a3358a96db6c5676bb5",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\tab_idle.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/tab_reference_idle.png.meta",
+      "source_sha256": "5b7db808adc9c96d4997bfbc2661c09cb63b651e0548d1609a7aae8693fe51de",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\tab_reference_idle.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/tab_reference_selected.png.meta",
+      "source_sha256": "abd6d1041902bbfd4e4e9a4b09fffc464234ccbb48f2b7578ede610968f5981e",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\tab_reference_selected.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/tab_selected.png.meta",
+      "source_sha256": "08dc0e56ec8b3f92778712fc0aec08088602640f4498e56d72a0aedbec7eceb6",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\tab_selected.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV6/Resources/KZUIV6/velvet.png.meta",
+      "source_sha256": "16a50fdd77b69a2d4720f7e5aa5cdced154181c39e98162f6c01b4e45652d5a0",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV6\\Resources\\KZUIV6\\velvet.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV7/Resources/KZUIV7/objective_frame.png.meta",
+      "source_sha256": "01c8b4d79d280752937729927d260c394ed0e8c390ee9ada9cd6d04bd97870f9",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV7\\Resources\\KZUIV7\\objective_frame.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/PresentationV7/Resources/KZUIV7/speaker_torn_paper.png.meta",
+      "source_sha256": "a65e5c6cff5c84fd6e050f2a58fc0316774cc5132949596d65b3778a0a10621e",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\PresentationV7\\Resources\\KZUIV7\\speaker_torn_paper.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZInventory/PerformerBackground.png",
+      "source_sha256": "f54a5daf6c3fa27b3203e90bcda83bddc1d76f16dd688f76b5d49387627cbd94",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Resources\\KZInventory\\PerformerBackground.png"
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZInventory/PerformerBackground.png.meta",
+      "source_sha256": "46c3fd3dc74ea5859a1b0e0997dc6624a0686a892f38ac461f0784c46a08bb24",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Resources\\KZInventory\\PerformerBackground.png.meta"
+    },
+    {
+      "path": "Assets/KongZuo/Resources/KZInventory.meta",
+      "source_sha256": "8470697b40b03a3f3ff8fc5dd7810f4708ecbf33876ec7f841cd22d538d6d162",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Resources\\KZInventory.meta"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Gameplay/KZFirstPersonHands.cs",
+      "source_sha256": "ab6c6d850580886d54dab48d538522a237f62cdc064842ad8da57aed0762b2fa",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\Gameplay\\KZFirstPersonHands.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/Gameplay/KZHandInteraction.cs",
+      "source_sha256": "668f835edbec5e71ba1999e675fd1abcc4d0a583bb0c57be36e327e4a617c217",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\Gameplay\\KZHandInteraction.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/UI/KZHud.ArchiveView.cs",
+      "source_sha256": "47fe568e9bec1190be418447be4823fb72c6b636b4a87ef52f120cb6dd16e659",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\UI\\KZHud.ArchiveView.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/UI/KZHud.ChapterTwo.cs",
+      "source_sha256": "6702492628bd4b8602d4c1029100e3cb75e5eee76f46663117209d113263e214",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\UI\\KZHud.ChapterTwo.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/UI/KZHud.cs",
+      "source_sha256": "2415b3c9d2a3e41804ae0fbfc614498d79922666d3c5368f9484ddaaacc3550f",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\UI\\KZHud.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/UI/KZInventoryUI.cs",
+      "source_sha256": "64856849f83fe99710e6bf038c1ea8fc48ad8857aa7fe4d225ee5502012d372e",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\UI\\KZInventoryUI.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/UI/KZTitleTransition.cs",
+      "source_sha256": "e17498ee084b78eb84090d48bda2d8fa797490a620494f45afe218dfec47be5c",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\UI\\KZTitleTransition.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/UI/KZUiTheme.cs",
+      "source_sha256": "224e7b13dc958f87c54474ec0a87239184470f2a6d84da255c11a579778cd3f5",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\UI\\KZUiTheme.cs"
+    },
+    {
+      "path": "Assets/KongZuo/Scripts/UI/KZUiTheme.cs.meta",
+      "source_sha256": "208397be7ba8232f18e210e29b8c772d67c01b1710ffe7c96ecc7f69fafbec34",
+      "source": "D:\\《空座》主策划文件放置\\KongZuoCore Core\\Assets\\KongZuo\\Scripts\\UI\\KZUiTheme.cs.meta"
+    }
+  ],
+  "unchanged": 69
+}

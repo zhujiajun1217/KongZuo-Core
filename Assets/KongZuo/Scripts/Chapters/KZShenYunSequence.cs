@@ -18,6 +18,7 @@ namespace KongZuo
         {
             float distance = Vector3.Distance(start, end);
             float duration = distance / speed;
+            int lastStep = 0;
             Vector3 facing = Vector3.ProjectOnPlane(end - start, Vector3.up);
             if (facing.sqrMagnitude > .0001f) actor.transform.rotation = Quaternion.LookRotation(facing);
             for (float time = 0; time < duration; time += Time.deltaTime)
@@ -26,6 +27,7 @@ namespace KongZuo
                 actor.transform.position = Vector3.Lerp(start, end, fraction);
                 // One step cycle lasts half a second. Match the shortened lower limbs.
                 actor.Pose("Walk", fraction * distance * .5f / KZShenYun.Stride);
+                KZAudioFeedback.ActorStep(fraction * distance * 2f / KZShenYun.Stride, ref lastStep);
                 Frame(camera, eye, actor.transform.position + Vector3.up * .99f, fov);
                 yield return null;
             }
@@ -35,7 +37,7 @@ namespace KongZuo
         internal static IEnumerator Echo(KZShenYun actor, Camera camera, Transform[] route,
             Transform[] heads, GameObject key, bool story)
         {
-            Vector3 seat = route[6].position;
+            Vector3 seat = route[6].position + KZShenYun.SeatOffset;
             actor.BindKey(null, seat);
             if (key) key.SetActive(false);
             Vector3 start = route[0].position;
@@ -49,6 +51,7 @@ namespace KongZuo
             // The old route points sit above the five 18 cm risers. Use the top
             // surfaces of the wooden treads rather than interpolating the old heights.
             Vector3 stairEye = new Vector3(5.42f, 1.41f, 2.88f);
+            int lastStair = 0;
             for (float time = 0; time < 1.67f; time += Time.deltaTime)
             {
                 float progress = time / 1.67f;
@@ -59,6 +62,7 @@ namespace KongZuo
                     route[4].position.z + 2.11f - 2.45f * progress);
                 actor.transform.SetPositionAndRotation(position, Quaternion.Euler(0, 180, 0));
                 actor.Pose("Walk", step * .25f);
+                if (story) KZAudioFeedback.ActorStep(step, ref lastStair);
                 Frame(camera, stairEye, position + Vector3.up * .93f, 42);
                 yield return null;
             }
@@ -76,8 +80,6 @@ namespace KongZuo
             for (float t = 0; t < KZShenYun.LastFrame; t += Time.deltaTime)
             {
                 actor.Pose("Seat07", t);
-                actor.transform.position = seat + Vector3.up * (.28f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.15f, KZShenYun.SeatFrame, t)));
-                actor.FitLargeSeat(Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(1.15f,KZShenYun.SeatFrame,t)));
                 if (t < 2.94f)
                 {
                     float drop = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.15f, 2.52f, t));
@@ -109,8 +111,6 @@ namespace KongZuo
                 yield return null;
             }
             actor.Pose("Seat07", KZShenYun.LastFrame);
-            actor.transform.position = seat + Vector3.up * .28f;
-            actor.FitLargeSeat(1f);
             if (key) key.SetActive(false);
         }
 

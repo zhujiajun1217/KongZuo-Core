@@ -5,47 +5,26 @@ namespace KongZuo
     public sealed partial class KZHud
     {
         private GUIStyle bodyStyle, titleStyle, smallStyle, buttonStyle, sectionStyle;
-        private Texture2D paperTexture, vignetteTexture;
-        private static readonly Color Ink = new Color(.79f,.75f,.66f);
-        private static readonly Color Muted = new Color(.51f,.50f,.44f);
-        private static readonly Color Red = new Color(.38f,.16f,.14f);
+        private static readonly Color Ink = KZUiTheme.Ink;
+        private static readonly Color Muted = KZUiTheme.Muted;
+        private static readonly Color Red = KZUiTheme.Red;
         private static float Ease(float t) { t = Mathf.Clamp01(t); return 1f - Mathf.Pow(1f - t,3); }
         private void PrepareStyles()
         {
             if (bodyStyle == null)
             {
-                bodyStyle = new GUIStyle(GUI.skin.label) { wordWrap=true, richText=false };
-                titleStyle = new GUIStyle(bodyStyle) { fontSize=30, fontStyle=FontStyle.Bold };
-                smallStyle = new GUIStyle(bodyStyle) { fontSize=13 };
-                sectionStyle = new GUIStyle(bodyStyle) { fontSize=16 };
-                buttonStyle = new GUIStyle(GUIStyle.none) { fontSize=16, alignment=TextAnchor.MiddleLeft,
+                bodyStyle = new GUIStyle(GUI.skin.label) { font=KZUiTheme.Serif, wordWrap=true, richText=false };
+                titleStyle = new GUIStyle(bodyStyle) { fontSize=34 };
+                smallStyle = new GUIStyle(bodyStyle) { fontSize=15 };
+                sectionStyle = new GUIStyle(bodyStyle) { fontSize=19 };
+                buttonStyle = new GUIStyle(GUIStyle.none) { font=KZUiTheme.Serif, fontSize=18, alignment=TextAnchor.MiddleLeft,
                     padding=new RectOffset(12,8,0,0), wordWrap=true, richText=false };
                 buttonStyle.normal.textColor=Ink; buttonStyle.hover.textColor=Color.white;
                 buttonStyle.active.textColor=Ink; buttonStyle.focused.textColor=Ink;
                 bodyStyle.normal.textColor=Ink; titleStyle.normal.textColor=Ink;
                 smallStyle.normal.textColor=Muted; sectionStyle.normal.textColor=Ink;
-                MakeTextures();
             }
             bodyStyle.fontSize=textSize;
-        }
-        private void MakeTextures()
-        {
-            paperTexture = new Texture2D(128,128,TextureFormat.RGBA32,false) { hideFlags=HideFlags.HideAndDontSave, wrapMode=TextureWrapMode.Repeat };
-            var pixels=new Color[128*128];
-            for(int y=0;y<128;y++) for(int x=0;x<128;x++)
-            {
-                float noise=Mathf.PerlinNoise(x*.63f+3,y*.63f+8)*.018f;
-                float fiber=(y%4==0?.004f:0);
-                pixels[y*128+x]=new Color(.095f+noise+fiber,.101f+noise,.091f+noise,1);
-            }
-            paperTexture.SetPixels(pixels);paperTexture.Apply();
-            vignetteTexture=new Texture2D(128,128,TextureFormat.RGBA32,false) { hideFlags=HideFlags.HideAndDontSave };
-            for(int y=0;y<128;y++) for(int x=0;x<128;x++)
-            {
-                float r=new Vector2((x-63.5f)/63.5f,(y-63.5f)/63.5f).magnitude;
-                pixels[y*128+x]=new Color(.015f,.017f,.016f,Mathf.Clamp01((r-.22f)*.85f));
-            }
-            vignetteTexture.SetPixels(pixels);vignetteTexture.Apply();
         }
         private static void Fill(Rect r, Color c)
         {
@@ -54,7 +33,7 @@ namespace KongZuo
         private void Sheet(Rect r)
         {
             Fill(new Rect(r.x+10,r.y+14,r.width,r.height),new Color(0,0,0,.48f));
-            GUI.DrawTexture(r,paperTexture);
+            Fill(r,KZUiTheme.Panel);
             Fill(new Rect(r.x,r.y,4,r.height),Red);
             Fill(new Rect(r.x+18,r.y+18,r.width-36,1),new Color(.42f,.39f,.30f,.35f));
             Fill(new Rect(r.x+18,r.yMax-18,r.width-36,1),new Color(.42f,.39f,.30f,.22f));
@@ -63,9 +42,9 @@ namespace KongZuo
         private bool Button(Rect r,string text,bool selected=false)
         {
             bool hovered = GUI.enabled && r.Contains(Event.current.mousePosition);
-            Fill(r, selected ? new Color(.24f,.19f,.16f)
-                : hovered ? new Color(.21f,.195f,.16f) : new Color(.14f,.145f,.13f));
-            if(selected)Fill(new Rect(r.x,r.y,3,r.height),new Color(.60f,.30f,.23f));
+            Fill(r, selected ? new Color(.28f,.17f,.12f)
+                : hovered ? new Color(.23f,.14f,.10f) : new Color(.16f,.10f,.075f));
+            if(selected)Fill(new Rect(r.x,r.y,3,r.height),KZUiTheme.Gold);
             return GUI.Button(r,text,buttonStyle);
         }
         private void TextBody(Rect r,string text)
@@ -88,16 +67,32 @@ namespace KongZuo
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
             try
             {
+                // Cover baked light, emissive materials and the sky during the swap.
+                var story = KZStoryDirector.Current;
+                if (story != null && story.WalkingToEntrance)
+                {
+                    if (story.OpeningShade > 0f)
+                        Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.OpeningShade));
+                    return;
+                }
+                if (story != null && story.AuditoriumDarkness > 0f)
+                    Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.AuditoriumDarkness));
                 if(visibility<.05f && !KZHandInteraction.BlocksWorld && !KZInventoryUI.IsOpen && !ChapterModal)
                 {
                     Fill(new Rect(28,26,3,70),Red);
                     GUI.Label(new Rect(45,24,560,28),chapterName,sectionStyle);
-                    GUI.Label(new Rect(45,55,620,55),"当前目标  ·  "+Objective,sectionStyle);
+                    var exploration=KZExplorationHints.Current;
+                    if(exploration!=null&&exploration.Opacity>0&&!string.IsNullOrEmpty(exploration.Text))
+                    {
+                        GUI.color=new Color(1,1,1,exploration.Opacity);
+                        GUI.Label(new Rect(45,55,620,75),"提示  ·  "+exploration.Text,sectionStyle);
+                        GUI.color=color;
+                    }
                     if(hintVisibility>0)
                     {
                         GUI.color=new Color(1,1,1,hintVisibility);
                         var hintRect=new Rect(w*.5f-230,h-130,460,42);
-                        Fill(hintRect,new Color(.025f,.03f,.028f,.90f));
+                        Fill(hintRect,KZUiTheme.Panel);
                         GUI.Label(new Rect(hintRect.x+18,hintRect.y+9,430,30),hint,sectionStyle);
                         GUI.color=color;
                     }
@@ -109,16 +104,19 @@ namespace KongZuo
                 {
                     float a=Ease(visibility);
                     bool holding=IsHeldReading;
-                    Fill(new Rect(holding?w*.51f:0,0,holding?w*.49f:w,h),new Color(.008f,.012f,.011f,a*(holding?.25f:.73f)));
-                    var old=GUI.color;GUI.color=new Color(1,1,1,a*(holding?.12f:.75f));GUI.DrawTexture(new Rect(0,0,w,h),vignetteTexture);GUI.color=old;
+                    if(holding)
+                        Fill(new Rect(w*.51f,0,w*.49f,h),new Color(.08f,.04f,.025f,a*.30f));
+                    else
+                        KZUiTheme.DrawBackdrop(new Rect(0,0,w,h),a);
                     GUI.color=new Color(1,1,1,a);
                     GUI.enabled=enabled&&!closing&&visibility>.55f;
                     float rw=holding?Mathf.Min(660,w*.46f):Mathf.Min(1120,w-80),rh=Mathf.Min(710,h-100);
-                    Rect area=new Rect(holding?w-rw-30:(w-rw)*.5f,(h-rh)*.5f+(reducedMotion?0:(1-a)*22),rw,rh);
+                    float left=holding?w-rw-30:Mathf.Min(w*.09f,(w-rw)*.5f);
+                    Rect area=new Rect(left,(h-rh)*.5f+(reducedMotion?0:(1-a)*22),rw,rh);
                     Sheet(area);
                     GUI.Label(new Rect(area.x+34,area.y+28,650,24),"长明戏楼  /  调查档案",smallStyle);
                     GUI.Label(new Rect(area.x+34,area.y+61,rw-230,44),renderDocument?"资料检阅":renderRelic?"遗物核对":"林砚的调查笔记",titleStyle);
-                    if(Button(new Rect(area.xMax-128,area.y+35,92,38),"收起  ×")) RequestClose();
+                    if(Button(new Rect(area.xMax-154,area.y+35,118,38),"收起  ×")) RequestClose();
                     Fill(new Rect(area.x+32,area.y+116,rw-64,1),new Color(.48f,.42f,.31f,.35f));
                     if(renderDocument) DrawDocument(area);
                     else if(renderRelic) DrawRelic(area);
@@ -136,9 +134,15 @@ namespace KongZuo
                     float a=Mathf.Min(Mathf.Clamp01((Time.unscaledTime-toastStart)/.18f),Mathf.Clamp01((toastUntil-Time.unscaledTime)/.35f));
                     GUI.color=new Color(1,1,1,a);
                     Rect r=new Rect(w*.5f-420,h-90+(reducedMotion?0:(1-a)*8),840,48);
-                    Fill(r,new Color(.035f,.04f,.035f,.97f));
+                    Fill(r,KZUiTheme.Panel);
                     Fill(new Rect(r.x,r.y,3,r.height),Red);
                     GUI.Label(new Rect(r.x+18,r.y+8,r.width-36,r.height-10),toast,sectionStyle);
+                }
+                var chapter = KZChapter02Director.Current;
+                if (chapter != null && chapter.EchoBlackout > 0f && !chapter.Paused)
+                {
+                    GUI.color = Color.white;
+                    Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, chapter.EchoBlackout));
                 }
             }
             finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
@@ -167,14 +171,23 @@ namespace KongZuo
                 return;
             }
             var item=IsHeldReading?KZHandInteraction.Current.ActiveDefinition:null;
-            string displayed=item!=null?item.frontText:renderedBody;
+            string displayed=item!=null && !KZHandInteraction.Current.PresentingWorksheet ? item.frontText : renderedBody;
             if(item!=null&&KZHandInteraction.Current.ShowingBack&&!string.IsNullOrWhiteSpace(item.backText))displayed=item.backText;
             Texture2D image=item==null?null:KZHandInteraction.Current.ShowingBack?item.backImage:item.frontImage;
             float imageHeight=image!=null?Mathf.Min(180,area.height*.25f):0;
             if(image!=null)
             {
                 var imageRect=new Rect(area.x+38,area.y+205,area.width-76,imageHeight);
-                if(item.imageIsAtlas)GUI.DrawTextureWithTexCoords(imageRect,image,KZHandInteraction.Current.ShowingBack?item.backUV:item.frontUV);
+                if(item.imageIsAtlas)
+                {
+                    Rect uv=KZHandInteraction.Current.ShowingBack?item.backUV:item.frontUV;
+                    Vector2 size=new Vector2(image.width*uv.width,image.height*uv.height);
+                    if(size.x>0&&size.y>0)
+                    {
+                        size*=Mathf.Min(imageRect.width/size.x,imageRect.height/size.y);
+                        GUI.DrawTextureWithTexCoords(new Rect(imageRect.center-size/2,size),image,uv);
+                    }
+                }
                 else GUI.DrawTexture(imageRect,image,ScaleMode.ScaleToFit);
             }
             float controls=item!=null&&item.explicitRead?94:0;

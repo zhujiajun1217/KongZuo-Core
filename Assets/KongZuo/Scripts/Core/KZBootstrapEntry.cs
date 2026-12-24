@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -23,6 +24,8 @@ namespace KongZuo
 
         private KZGameSession session;
         private RectTransform menu;
+        private const float SidebarWidth = 290f;
+        private const float PanelWidth = 544f;
         private Font font;
         private Texture2D menuRows;
         private readonly RawImage[] rowImages = new RawImage[MenuRowCount];
@@ -30,6 +33,43 @@ namespace KongZuo
         private Page page;
         private int selectedSlot;
         private string error;
+        private AsyncOperation sceneLoad;
+        private Text loadingMessage;
+        private string loadingScene;
+        private string loadingError;
+        private float loadingStarted, nextLoadLog;
+        private bool slowLoadReported;
+
+        private void OnEnable() => Application.logMessageReceived += OnLoadMessage;
+        private void OnDisable() => Application.logMessageReceived -= OnLoadMessage;
+
+        private void OnLoadMessage(string condition,string trace,LogType type)
+        {
+            if(page==Page.Loading&&(type==LogType.Error||type==LogType.Exception||type==LogType.Assert))
+                loadingError=condition;
+        }
+
+        private void Update()
+        {
+            if(page!=Page.Loading||sceneLoad==null)return;
+            float seconds=Time.realtimeSinceStartup-loadingStarted;
+            string status=sceneLoad.progress<.9f
+                ? $"正在读取场景资源  {Mathf.FloorToInt(sceneLoad.progress*100)}%"
+                : "正在初始化序章与场景物件…";
+            if(loadingScene!=KZSceneNames.Prologue&&sceneLoad.progress>=.9f)status="正在初始化场景物件…";
+            if(loadingMessage!=null)loadingMessage.text=status+$"\n已等待 {Mathf.FloorToInt(seconds)} 秒"+
+                (!string.IsNullOrEmpty(loadingError)?"\n载入时发生错误，请查看 Console 第一条红色报错。":seconds>=30?"\n首次导入可能较慢；如一直不变，请查看 Console。":"");
+            if(Time.realtimeSinceStartup>=nextLoadLog)
+            {
+                nextLoadLog=Time.realtimeSinceStartup+10;
+                Debug.Log($"[空座载入] scene={loadingScene} progress={sceneLoad.progress:F3} done={sceneLoad.isDone} activation={sceneLoad.allowSceneActivation} elapsed={seconds:F1}s error={loadingError}");
+            }
+            if(seconds>=30&&!slowLoadReported)
+            {
+                slowLoadReported=true;
+                Debug.LogWarning($"[空座载入] {loadingScene} 已等待30秒。请记录此后的 progress，以及 Console 第一条红色报错；不要删除存档。");
+            }
+        }
 
         private void Start()
         {
@@ -55,19 +95,30 @@ namespace KongZuo
             scaler.referenceResolution = new Vector2(ArtworkWidth, ArtworkHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
+            // The overlay still needs a base camera in the otherwise empty Bootstrap scene.
+            var camera = new GameObject("Menu Camera", typeof(Camera)).GetComponent<Camera>();
+            camera.cullingMask = 0;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.black;
+            camera.allowHDR = false;
+            camera.allowMSAA = false;
+
             var backdrop = Box("Backdrop", canvas.transform, Ink, Rect.zero);
             backdrop.anchorMin = Vector2.zero;
             backdrop.anchorMax = Vector2.one;
             backdrop.offsetMin = backdrop.offsetMax = Vector2.zero;
 
-            var artwork = Place("Artwork", canvas.transform,
-                new Rect(-ArtworkWidth / 2f, -ArtworkHeight / 2f, ArtworkWidth, ArtworkHeight));
+            var artwork = Place("Artwork", backdrop, Rect.zero);
+            artwork.pivot = new Vector2(.5f, .5f);
+            var fit = artwork.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = (float)ArtworkWidth / ArtworkHeight;
             var image = artwork.gameObject.AddComponent<RawImage>();
             image.texture = Resources.Load<Texture2D>("KongZuoTitle/MainMenuBackground");
             image.raycastTarget = false;
             image.enabled = image.texture != null;
             menuRows = Resources.Load<Texture2D>("KongZuoTitle/MainMenuRows");
-            menu = Place("Menu", artwork, new Rect(0, 0, ArtworkWidth, ArtworkHeight));
+            menu = Place("Menu", canvas.transform, Rect.zero);
             font = Font.CreateDynamicFontFromOSFont(new[] { "SimSun", "Songti SC", "Noto Serif CJK SC", "Microsoft YaHei" }, 24);
             if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
@@ -87,13 +138,20 @@ namespace KongZuo
                 Destroy(child.gameObject);
             }
 
-            if (next == Page.Main)
+            // Only the controls change size when navigating. The picture stays fixed.
+            bool main = next == Page.Main;
+            float width = main ? SidebarWidth : PanelWidth;
+            menu.anchorMin = menu.anchorMax = menu.pivot = new Vector2(0, .5f);
+            menu.anchoredPosition = new Vector2(36f, 0);
+            menu.sizeDelta = new Vector2(width, main ? 520 : 444);
+
+            if (main)
             {
                 ShowMainMenu();
                 return;
             }
 
-            var panel = Place("Menu", menu, new Rect(99, 472, 510, 444));
+            var panel = Place("Menu", menu, new Rect(0, 0, 510, 444));
             string heading = next switch
             {
                 Page.NewGame => "创建初始存档",
@@ -109,6 +167,9 @@ namespace KongZuo
 
             switch (next)
             {
+                case Page.Loading:
+                    loadingMessage=Label(panel,"准备读取场景…",new Rect(46,72,430,190),20,Paper);
+                    break;
                 case Page.NewGame:
                 case Page.LoadGame:
                     DrawSlots(panel, next == Page.NewGame);
@@ -142,19 +203,26 @@ namespace KongZuo
 
         private void ShowMainMenu()
         {
-            var start = MainButton(0, "开始游戏", Page.NewGame);
-            MainButton(1, "继续游戏", Page.LoadGame);
-            MainButton(2, "设置", Page.Settings);
-            MainButton(3, "退出游戏", Page.Exit);
+            var strip = menu;
+            var title = Place("Title", strip, new Rect(45, 18, 200, 80)).gameObject.AddComponent<RawImage>();
+            title.texture = Resources.Load<Texture2D>("KongZuoTitle/TitleOverlay");
+            title.uvRect = new Rect(769f / 1920, 672f / 1080, 387f / 1920, 154f / 1080);
+            title.raycastTarget = false;
+            Box("Divider", strip, new Color(.55f, .39f, .22f), new Rect(53, 143, 184, 1));
+
+            var start = MainButton(strip, 0, "开始游戏", Page.NewGame);
+            MainButton(strip, 1, "继续游戏", Page.LoadGame);
+            MainButton(strip, 2, "设置", Page.Settings);
+            MainButton(strip, 3, "退出游戏", Page.Exit);
             HighlightMainRow(0);
             EventSystem.current?.SetSelectedGameObject(start.gameObject);
         }
 
-        private Button MainButton(int row, string title, Page target)
+        private Button MainButton(RectTransform strip, int row, string title, Page target)
         {
-            float y = 518 + row * 68;
-            var bounds = new Rect(96, y, 194, MenuRowHeight);
-            var hit = Box(title, menu, Color.clear, bounds);
+            float width = 194;
+            var bounds = new Rect(40, 194 + row * 82, width, MenuRowHeight);
+            var hit = Box(title, strip, Color.clear, bounds);
             var button = hit.gameObject.AddComponent<Button>();
             button.targetGraphic = hit.GetComponent<Image>();
             button.targetGraphic.raycastTarget = true;
@@ -186,7 +254,8 @@ namespace KongZuo
             for (int row = 0; row < MenuRowCount; row++)
             {
                 int atlasRow = row + (row == selected ? MenuRowCount : 0);
-                rowImages[row].uvRect = new Rect(0, 1 - (atlasRow + 1) * rowHeight, 1, rowHeight);
+                rowImages[row].uvRect = new Rect(0, 1 - (atlasRow + 1) * rowHeight,
+                    1, rowHeight);
             }
         }
 
@@ -247,9 +316,53 @@ namespace KongZuo
 
             PlayerPrefs.Save();
             error = null;
+            loadingError=null;
+            loadingScene=scene;
+            loadingStarted=Time.realtimeSinceStartup;
+            nextLoadLog=loadingStarted+10;
+            slowLoadReported=false;
             Show(Page.Loading);
-            if (menuListener != null) menuListener.enabled = false;
-            SceneManager.LoadSceneAsync(scene);
+            StartCoroutine(LoadSelectedScene(scene));
+        }
+
+        private IEnumerator LoadSelectedScene(string scene)
+        {
+            // Let the loading panel render before starting asset deserialization.
+            yield return null;
+            Debug.Log($"[空座载入] 请求 scene={scene} slot={selectedSlot+1}，开始异步加载。");
+            try
+            {
+                sceneLoad=SceneManager.LoadSceneAsync(scene,LoadSceneMode.Single);
+                if(sceneLoad==null)throw new System.InvalidOperationException("Unity 未返回场景加载操作。");
+                sceneLoad.allowSceneActivation = !session.OpeningPending;
+            }
+            catch(System.Exception exception)
+            {
+                sceneLoad=null;
+                error="章节载入失败，请查看 Console 错误后重试。";
+                if(menuListener!=null)menuListener.enabled=true;
+                Debug.LogException(exception,this);
+                Show(Page.NewGame);
+            }
+            if(sceneLoad==null)yield break;
+            if (session.OpeningPending)
+            {
+                while (sceneLoad.progress < .9f) yield return null;
+                var curtain = Box("Opening fade", menu.parent, Color.clear, Rect.zero);
+                curtain.anchorMin = Vector2.zero;
+                curtain.anchorMax = Vector2.one;
+                curtain.offsetMin = curtain.offsetMax = Vector2.zero;
+                var shade = curtain.GetComponent<Image>();
+                for (float t = 0f; t < 1f;)
+                {
+                    t += Mathf.Min(.05f, Time.unscaledDeltaTime) / .45f;
+                    shade.color = new Color(0, 0, 0, Mathf.SmoothStep(0, 1, t));
+                    yield return null;
+                }
+                sceneLoad.allowSceneActivation = true;
+            }
+            if(menuListener!=null)menuListener.enabled=false;
+            yield return sceneLoad;
         }
 
         private void DrawSettings(RectTransform parent)

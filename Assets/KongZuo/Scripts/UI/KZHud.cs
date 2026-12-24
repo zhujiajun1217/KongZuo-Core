@@ -55,6 +55,7 @@ namespace KongZuo
         private void Awake()
         {
             current = this;
+            if(GetComponent<KZExplorationHints>()==null)gameObject.AddComponent<KZExplorationHints>();
             reducedMotion = PlayerPrefs.GetInt("KongZuo.UI.ReducedMotion", 0) == 1;
             textSize = Mathf.Clamp(PlayerPrefs.GetInt("KongZuo.UI.TextSize", 19), 17, 25);
         }
@@ -62,8 +63,7 @@ namespace KongZuo
         private void OnDestroy()
         {
             RestoreCursor();
-            if (paperTexture != null) Destroy(paperTexture);
-            if (vignetteTexture != null) Destroy(vignetteTexture);
+            if (fire != null) Destroy(fire);
             if (current == this) { current = null; hint = ""; }
         }
         private void CaptureCursor()
@@ -259,7 +259,8 @@ namespace KongZuo
                 if (!s.HasFlag(KZFlags.Seat)) return "进入观众厅，走到第一排中央的七号座。";
                 if (!s.HasFlag(KZFlags.Register)) return "去前厅售票口，查看资料台上的1992年登记表。";
                 if (!s.HasFlag(KZFlags.AnomalyStarted)) return "先离开观众厅到前厅，再走回观众厅。";
-                return "回到第一排七号座，查看那里新出现的变化。";
+                if (!s.HasFlag(KZFlags.AnomalyResolved)) return "走到舞台前，靠近第一排的人影。";
+                return "走近第一排七座，按 E 检阅椅面上的纸条。";
             }
             if (s.HasFlag(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(s.HasFlag))
                 return KZStoryDirector.ChapterOneExitHint;

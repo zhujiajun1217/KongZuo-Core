@@ -19,11 +19,12 @@ namespace KongZuo
         Vector3 leftPosition,rightPosition;
         Quaternion leftRotation,rightRotation;
         bool hasTargets;
-        public void Hide()
+        public void Show(bool visible)
         {
             foreach (var renderer in skins)
-                if (renderer != null) renderer.enabled = false;
+                if (renderer != null) renderer.enabled = visible;
         }
+        public void Hide() { Show(false); }
         public void Play(string state) { if(animator!=null&&animator.isActiveAndEnabled&&animator.runtimeAnimatorController!=null)animator.CrossFadeInFixedTime(state,.08f); }
         public void Target(Vector3 left,Quaternion lr,Vector3 right,Quaternion rr,KZGripStyle style)
         { leftPosition=left;rightPosition=right;leftRotation=lr;rightRotation=rr;grip=style;hasTargets=true; }

@@ -17,7 +17,7 @@ MonoBehaviour:
   category: 1
   grip: 2
   disposition: 0
-  inspectionModel: {fileID: 493163469193685204, guid: 3369e1d10ff68bd44a2e6c525f297371, type: 3}
+  inspectionModel: {fileID: 4895887726233734357, guid: 350bd3a0579b01540b1948eea34ca35d, type: 3}
   longestSide: 0.26
   inspectPosition: {x: -0.12, y: -0.06, z: 0.45}
   inspectEuler: {x: 0, y: 0, z: 0}
@@ -29,8 +29,8 @@ MonoBehaviour:
   reachSeconds: 0.45
   liftSeconds: 0.55
   stowSeconds: 0.5
-  frontImage: {fileID: 0}
-  backImage: {fileID: 0}
+  frontImage: {fileID: 2800000, guid: 9832fb579a5e8c347833f4bb5d490779, type: 3}
+  backImage: {fileID: 2800000, guid: 277bf7d6eb8beab469769cd116188825, type: 3}
   frontText: "\u4E24\u4EBA\u5728\u65E5\u5E38\u751F\u6D3B\u4E2D\u5408\u5F71\u3002\u7FFB\u5230\u80CC\u9762\u6838\u5BF9\u7559\u4E0B\u7684\u6587\u5B57\u3002"
   backText: "\u963F\u5170\uFF0C\u660E\u5E74\u4E00\u8D77\u53BB\u770B\u770B\u771F\u6B63\u7684\u6C5F\u3002\n\n\u53E6\u4E00\u79CD\u7B14\u8FF9\uFF1A\u8BF4\u8BDD\u7B97\u8BDD\u3002"
   allowRotate: 1
