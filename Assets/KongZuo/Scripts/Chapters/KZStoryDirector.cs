@@ -396,6 +396,20 @@ namespace KongZuo
             StartCoroutine(PlayAnomaly(true));
         }
 
+        // Seconds, darkness. Two voltage drops half a second apart, then power cuts.
+        // Zero tangents round off the peaks. The house lights and HUD sample the same curve.
+        private static readonly AnimationCurve PowerLoss = new AnimationCurve(
+            new Keyframe(0f, 0f),
+            new Keyframe(.055f, .47f),
+            new Keyframe(.22f, 0f),
+            new Keyframe(.49f, 0f),
+            new Keyframe(.55f, .56f),
+            new Keyframe(.735f, .025f),
+            new Keyframe(.785f, .025f),
+            new Keyframe(.86f, 1f));
+        private static readonly AnimationCurve SteadyPowerLoss = AnimationCurve.EaseInOut(0f, 0f, .22f, 1f);
+        private static readonly AnimationCurve PowerReturn = AnimationCurve.EaseInOut(0f, 1f, .39f, 0f);
+
         private IEnumerator PlayAnomaly(bool resolving)
         {
             busy = dimming = true;
@@ -403,13 +417,14 @@ namespace KongZuo
             lampBeforeDim = stageLamp == null ? 0f : stageLamp.intensity;
             try
             {
-                yield return FadeAuditorium(0f, 1f, .12f);
+                bool steady = PlayerPrefs.GetInt(KZBootstrapEntry.MotionKey, 0) != 0;
+                yield return FadeAuditorium(steady ? SteadyPowerLoss : PowerLoss);
                 // Present at least one dark frame before swapping the two world objects.
                 yield return null;
                 Mark(resolving ? KZFlags.AnomalyResolved : KZFlags.AnomalyStarted);
                 RefreshAnomaly();
                 yield return new WaitForSecondsRealtime(.22f);
-                yield return FadeAuditorium(1f, 0f, .32f);
+                yield return FadeAuditorium(PowerReturn);
             }
             finally
             {
@@ -420,22 +435,27 @@ namespace KongZuo
                 : "观众厅暗了一瞬。第一排七座上，似乎坐着一个人……", 5f);
         }
 
-        private IEnumerator FadeAuditorium(float from, float to, float seconds)
+        private IEnumerator FadeAuditorium(AnimationCurve curve)
         {
-            for (float elapsed = 0f; elapsed < seconds; elapsed += Time.unscaledDeltaTime)
+            float duration = curve[curve.length - 1].time;
+            // Limit advances during a long frame so neither dip is skipped.
+            for (float t = 0f; t < duration; t += Mathf.Min(Time.unscaledDeltaTime, .05f))
             {
-                AuditoriumDarkness = Mathf.SmoothStep(from, to, elapsed / seconds);
-                if (stageLamp != null) stageLamp.intensity = lampBeforeDim * (1f - AuditoriumDarkness);
+                SetAuditoriumDarkness(curve.Evaluate(t));
                 yield return null;
             }
-            AuditoriumDarkness = to;
-            if (stageLamp != null) stageLamp.intensity = lampBeforeDim * (1f - to);
+            SetAuditoriumDarkness(curve.Evaluate(duration));
+        }
+
+        private void SetAuditoriumDarkness(float darkness)
+        {
+            AuditoriumDarkness = Mathf.Clamp01(darkness);
+            if (stageLamp != null) stageLamp.intensity = lampBeforeDim * (1f - AuditoriumDarkness);
         }
 
         private void EndDimming()
         {
-            AuditoriumDarkness = 0f;
-            if (stageLamp != null) stageLamp.intensity = lampBeforeDim;
+            SetAuditoriumDarkness(0f);
             if (player != null) player.SetFreezeWalking(false);
             busy = dimming = false;
         }
