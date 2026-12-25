@@ -1,0 +1,27 @@
+长明戏楼 · 一九九二年观众厅
+
+Gallery1992.prefab 以 1992辉煌 的局部原点为基准。东、西两廊各有三个戏画开间、两端花鸟圆窗、石青墙裙、上部山水横披、朱漆抱柱及四盏绢面壁灯。木格、灯骨、绦穗均为静态网格。
+墙面着色器以八盏既有壁灯的位置计算暖光，未新增实时灯、碰撞体或交互。若将来移动壁灯，需同步修改 Gallery.shader 中的灯位。
+为保持木纹与题材统一，材质引用同一工程 Foyer1992 的木材和灰泥贴图及 Stage1992 的两幅画。移动文件时请保留 .meta。
+
+新增装裱画
+清代佚名《京剧一百人物像》册，馆藏号 30.76.299a–xx。大都会艺术博物馆藏，馆藏页标注 Public Domain。
+https://www.metmuseum.org/art/collection/search/51581
+https://images.metmuseum.org/CRDImages/as/original/DP280136.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280153.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280157.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280165.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280168.jpg
+https://images.metmuseum.org/CRDImages/as/original/DP280171.jpg
+原图保留，使用 UV 取景。
+
+复用素材
+Poly Haven · Wood Table 与 White Plaster 02 的漫反射、法线和粗糙度，CC0 1.0。
+https://polyhaven.com/a/wood_table
+https://polyhaven.com/a/white_plaster_02
+https://creativecommons.org/publicdomain/zero/1.0/
+宋 · 王希孟《千里江山图》局部，Wikimedia Commons，PD-Art。
+https://commons.wikimedia.org/wiki/File:Wang_Ximeng_-_A_Thousand_Li_of_River_(Bridge).jpg
+南宋佚名 Sparrows, plum blossoms, and bamboo，大都会艺术博物馆藏，Public Domain。
+https://www.metmuseum.org/art/collection/search/40063
+

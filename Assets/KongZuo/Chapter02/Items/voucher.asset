@@ -17,7 +17,7 @@ MonoBehaviour:
   category: 0
   grip: 2
   disposition: 1
-  inspectionModel: {fileID: 2223293759264405683, guid: 5290ceada7e88fa48b00ac9c7cecdbbb, type: 3}
+  inspectionModel: {fileID: 6677630770114748265, guid: 6265599db64198b44a2b9ec320bc7a05, type: 3}
   longestSide: 0.26
   inspectPosition: {x: -0.12, y: -0.06, z: 0.45}
   inspectEuler: {x: 0, y: 0, z: 0}
@@ -29,8 +29,8 @@ MonoBehaviour:
   reachSeconds: 0.45
   liftSeconds: 0.55
   stowSeconds: 0.5
-  frontImage: {fileID: 2800000, guid: b7cc84d8253c578e8b743367333f6cc4, type: 3}
-  backImage: {fileID: 2800000, guid: b7cc84d8253c578e8b743367333f6cc4, type: 3}
+  frontImage: {fileID: 2800000, guid: dfbb77dc4f860294c8fcede06cb93199, type: 3}
+  backImage: {fileID: 2800000, guid: fcd21a2c5bfe1874f9b8873a24e239f0, type: 3}
   frontText: "\u8D2D\u7968\u51ED\u8BC1\n\u4E34\u69D0 \u2192 \u6C5F\u5DDE\n1992\u5E747\u670817\u65E5\u300023:40\n\u7ECF\u529E\u7559\u8BB0\u3000\u58F9\u5F20\n\u672C\u51ED\u8BC1\u4E0D\u4F5C\u4E58\u8F66\u4F7F\u7528"
   backText: "\u7968\u4E70\u4E86\u3002\u8DEF\u8D39\u8FD8\u5DEE\u4E09\u5757\u3002\n\u90A3\u4E5F\u5F97\u53BB\u3002\n\n\u4E03\u6708\u5341\u4E03\u3000\u82B8"
   allowRotate: 1
@@ -38,7 +38,7 @@ MonoBehaviour:
   frontReadFlag: C2.V1.SIDE.voucher.FRONT
   backReadFlag: C2.V1.SIDE.voucher.BACK
   inspectionAction: 
-  imageIsAtlas: 1
+  imageIsAtlas: 0
   frontUV:
     serializedVersion: 2
     x: 0

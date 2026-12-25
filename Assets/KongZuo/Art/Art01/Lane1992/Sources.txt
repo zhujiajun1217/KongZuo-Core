@@ -1,0 +1,14 @@
+长明戏楼 · 1992 年服装间、检票口、台口和街景
+
+Lane1992 与 1992辉煌 局部坐标对齐。挂衣为自制网格，三款双片戏衣在 Blender 中烘焙布料垂坠，再布置到两个衣架。服装间通间碰撞代替原来截短房间的碰撞。街道用于门外布景。
+绣纹沿用 Wardrobe1992 中 The Metropolitan Museum of Art 馆藏开放图像，原始信息见该目录 Sources.txt。
+https://www.metmuseum.org/art/collection/search/68994
+https://www.metmuseum.org/art/collection/search/70503
+https://www.metmuseum.org/art/collection/search/69014
+
+道路、砖墙及黄昏天空采用 Poly Haven 公开素材，CC0 1.0
+https://polyhaven.com/a/asphalt_03
+https://polyhaven.com/a/brick_wall_001
+https://polyhaven.com/a/industrial_sunset_puresky
+https://creativecommons.org/publicdomain/zero/1.0/
+Shops.png 为本场景制作的商铺招牌。室内木作、壁纸、灯光材质沿用工程内 1992 年各区资源。

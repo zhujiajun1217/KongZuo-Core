@@ -6,7 +6,69 @@ namespace KongZuo {
 public sealed class KZAudienceFit : MonoBehaviour {
     public const float StandingHeight = 2.55f;
     public const float PelvisHeight = .83f;
+    // Chair names come from the 1992 seating prefab. Index 6 is Shen Yun's seat.
+    static readonly int[] EchoSeats = {
+        0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12,
+        14, 15, 16, 22, 23,
+        29, 36,
+        39, 40, 43, 44, 45, 50,
+        53, 54, 59,
+        67, 68, 69, 75,
+        92, 102,
+        81, 82, 83, 87, 88,
+        105, 112, 113
+    };
+    const string ChairName = "chinese_yoke-back_armchair_-_the_squire_armchair";
+
+    internal static Transform[] BuildEchoAudience(Transform[] existing)
+    {
+        var theatre = KZMainlineTheatre.Instance;
+        var seating = theatre ? theatre.transform.Find("Echo1992/1992辉煌/OriginalChapter01Seating") : null;
+        if (!seating || existing == null || existing.Length == 0 || existing.Length > EchoSeats.Length ||
+            Array.Exists(existing, head => !head))
+            return Build(existing);
+
+        var chairs = new Transform[EchoSeats.Length];
+        for (int i = 0; i < chairs.Length; i++)
+        {
+            int index = EchoSeats[i];
+            chairs[i] = seating.Find(index == 0 ? ChairName : $"{ChairName} ({index})");
+            if (!chairs[i] || !chairs[i].gameObject.activeInHierarchy)
+                return Build(existing);
+        }
+
+        var slots = new Transform[chairs.Length];
+        var template = existing[0].parent;
+        Vector3 offset = seating.TransformVector(new Vector3(.314f, .106f, -.24f));
+        for (int i = 0; i < slots.Length; i++)
+        {
+            Transform slot;
+            if (i < existing.Length)
+            {
+                slots[i] = existing[i];
+                var fitted = slots[i].GetComponentInParent<KZAudienceFit>();
+                slot = fitted ? fitted.transform.parent : slots[i].parent;
+            }
+            else
+            {
+                slot = Instantiate(template, template.parent, false);
+                slot.name = $"1992观众_{i}";
+                slots[i] = slot.GetChild(existing[0].GetSiblingIndex());
+                // Fallback geometry is decorative and must not obstruct the player.
+                foreach (var collider in slot.GetComponentsInChildren<Collider>(true))
+                    collider.enabled = false;
+            }
+            // The imported chair pivot is offset from the sitting point.
+            slot.position = chairs[i].position + offset;
+        }
+        return Build(slots, true);
+    }
+
     public static Transform[] Build(Transform[] old) {
+        return Build(old, false);
+    }
+
+    static Transform[] Build(Transform[] old, bool varyPose) {
         if(old==null) return old;
         var source=Resources.Load<GameObject>("KZCH01Audience/Wong");
         if(!source) { Debug.LogError("Wong model missing"); return old; }
@@ -20,13 +82,35 @@ public sealed class KZAudienceFit : MonoBehaviour {
             var model=Instantiate(source,parent,false);
             model.name="KZ_Wong_Seated";
             var f=model.AddComponent<KZAudienceFit>();
-            if(!f.Fit()) { Destroy(model); continue; }
+            float height = varyPose ? StandingHeight * Mathf.Lerp(.94f, 1.04f, SeatRandom(EchoSeats[i])) : StandingHeight;
+            if(!f.Fit(height)) { Destroy(model); continue; }
+            if (varyPose) f.VaryPose(EchoSeats[i]);
             foreach(Transform child in parent) if(child!=model.transform) child.gameObject.SetActive(false);
             result[i]=f.head;
         }
         return result;
     }
     Transform head;
+    Quaternion restingHead;
+
+    static float SeatRandom(int seat) => new System.Random(1992 + seat * 7919).Next(1000) / 999f;
+
+    void VaryPose(int seat)
+    {
+        var random = new System.Random(1992 + seat * 7919);
+        float yaw = Mathf.Lerp(-13f, 13f, (float)random.NextDouble());
+        float tilt = Mathf.Lerp(-6f, 6f, (float)random.NextDouble());
+        float pitch = Mathf.Lerp(-7f, 5f, (float)random.NextDouble());
+        var spine = Bone("Spine2");
+        if (spine) spine.localRotation *= Quaternion.Euler(pitch * .6f, yaw * .3f, tilt * .55f);
+        head.localRotation *= Quaternion.Euler(pitch, yaw, tilt);
+        restingHead = head.localRotation;
+    }
+
+    void OnEnable()
+    {
+        if (head && restingHead != default) head.localRotation = restingHead;
+    }
     Transform Bone(string suffix) {
         return GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name.EndsWith(suffix,StringComparison.OrdinalIgnoreCase));
     }
@@ -38,7 +122,7 @@ public sealed class KZAudienceFit : MonoBehaviour {
         if(a && b && (b.position-a.position).sqrMagnitude>0.000001f)
             a.rotation=Quaternion.FromToRotation(b.position-a.position,dir)*a.rotation;
     }
-    bool Fit() {
+    bool Fit(float standingHeight) {
         var hips=Bone("Pelvis") ?? Bone("Hips");
         head=Bone("Head");
         var l=Bone("L_Thigh"); var r=Bone("R_Thigh");
@@ -49,7 +133,7 @@ public sealed class KZAudienceFit : MonoBehaviour {
         }
         foreach(var animator in GetComponentsInChildren<Animator>(true)) animator.enabled=false;
         var b=MeshBounds(); if(b.size.y<.01f) return false;
-        transform.localScale*=StandingHeight/b.size.y;
+        transform.localScale*=standingHeight/b.size.y;
         var forward=transform.parent.forward;
         var up=Vector3.up;
         var right=transform.parent.right;

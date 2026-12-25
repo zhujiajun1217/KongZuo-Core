@@ -1,0 +1,232 @@
+using UnityEngine;
+
+namespace KongZuo
+{
+    public sealed partial class KZHud
+    {
+        private GUIStyle bodyStyle, titleStyle, smallStyle, buttonStyle, sectionStyle;
+        private static readonly Color Ink = KZUiTheme.Ink;
+        private static readonly Color Muted = KZUiTheme.Muted;
+        private static readonly Color Red = KZUiTheme.Red;
+        private static float Ease(float t) { t = Mathf.Clamp01(t); return 1f - Mathf.Pow(1f - t,3); }
+        private void PrepareStyles()
+        {
+            if (bodyStyle == null)
+            {
+                bodyStyle = new GUIStyle(GUI.skin.label) { font=KZUiTheme.Serif, wordWrap=true, richText=false };
+                titleStyle = new GUIStyle(bodyStyle) { fontSize=34 };
+                smallStyle = new GUIStyle(bodyStyle) { fontSize=15 };
+                sectionStyle = new GUIStyle(bodyStyle) { fontSize=19 };
+                buttonStyle = new GUIStyle(GUIStyle.none) { font=KZUiTheme.Serif, fontSize=18, alignment=TextAnchor.MiddleLeft,
+                    padding=new RectOffset(12,8,0,0), wordWrap=true, richText=false };
+                buttonStyle.normal.textColor=Ink; buttonStyle.hover.textColor=Color.white;
+                buttonStyle.active.textColor=Ink; buttonStyle.focused.textColor=Ink;
+                bodyStyle.normal.textColor=Ink; titleStyle.normal.textColor=Ink;
+                smallStyle.normal.textColor=Muted; sectionStyle.normal.textColor=Ink;
+            }
+            bodyStyle.fontSize=textSize;
+        }
+        private static void Fill(Rect r, Color c)
+        {
+            var old=GUI.color;GUI.color*=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;
+        }
+        private void Sheet(Rect r)
+        {
+            Fill(new Rect(r.x+10,r.y+14,r.width,r.height),new Color(0,0,0,.48f));
+            Fill(r,KZUiTheme.Panel);
+            Fill(new Rect(r.x,r.y,4,r.height),Red);
+            Fill(new Rect(r.x+18,r.y+18,r.width-36,1),new Color(.42f,.39f,.30f,.35f));
+            Fill(new Rect(r.x+18,r.yMax-18,r.width-36,1),new Color(.42f,.39f,.30f,.22f));
+            Fill(new Rect(r.xMax-28,r.y+24,10,38),new Color(.30f,.12f,.10f,.6f));
+        }
+        private bool Button(Rect r,string text,bool selected=false)
+        {
+            bool hovered = GUI.enabled && r.Contains(Event.current.mousePosition);
+            Fill(r, selected ? new Color(.28f,.17f,.12f)
+                : hovered ? new Color(.23f,.14f,.10f) : new Color(.16f,.10f,.075f));
+            if(selected)Fill(new Rect(r.x,r.y,3,r.height),KZUiTheme.Gold);
+            return GUI.Button(r,text,buttonStyle);
+        }
+        private void TextBody(Rect r,string text)
+        {
+            float h=Mathf.Max(r.height,bodyStyle.CalcHeight(new GUIContent(text??""),r.width-25)+24);
+            scroll=GUI.BeginScrollView(r,scroll,new Rect(0,0,r.width-22,h));
+            GUI.Label(new Rect(0,0,r.width-30,h),text??"",bodyStyle);
+            GUI.EndScrollView();
+        }
+        private void OnGUI()
+        {
+            if(CaptureHidden)return;
+            if(current!=this||KZTitleTransition.IsPlaying)return;
+            PrepareStyles();
+            Matrix4x4 previous=GUI.matrix;Color color=GUI.color;bool enabled=GUI.enabled;
+            // Scale the whole layout uniformly, including scroll and button hit regions.
+            float scale=Mathf.Min(Screen.width/1440f,Screen.height/900f);
+            scale=Mathf.Max(.25f,scale);
+            float w=Screen.width/scale,h=Screen.height/scale;
+            GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+            try
+            {
+                if(visibility<.05f && !KZHandInteraction.BlocksWorld && !KZInventoryUI.IsOpen && !ChapterModal)
+                {
+                    Fill(new Rect(28,26,3,70),Red);
+                    GUI.Label(new Rect(45,24,560,28),chapterName,sectionStyle);
+                    GUI.Label(new Rect(45,55,620,55),"当前目标  ·  "+Objective,sectionStyle);
+                    if(hintVisibility>0)
+                    {
+                        GUI.color=new Color(1,1,1,hintVisibility);
+                        var hintRect=new Rect(w*.5f-230,h-130,460,42);
+                        Fill(hintRect,KZUiTheme.Panel);
+                        GUI.Label(new Rect(hintRect.x+18,hintRect.y+9,430,30),hint,sectionStyle);
+                        GUI.color=color;
+                    }
+                    GUI.Label(new Rect(w*.5f-7,h*.5f-13,20,25),"·",sectionStyle);
+                    string photoControl = KZChapter02Director.Current != null ? "F 翻面 / 记录门锁" : "F 照片对位";
+                    GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   "+photoControl+"   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
+                }
+                if(visibility>0)
+                {
+                    float a=Ease(visibility);
+                    bool holding=IsHeldReading;
+                    if(holding)
+                        Fill(new Rect(w*.51f,0,w*.49f,h),new Color(.08f,.04f,.025f,a*.30f));
+                    else
+                        KZUiTheme.DrawBackdrop(new Rect(0,0,w,h),a);
+                    GUI.color=new Color(1,1,1,a);
+                    GUI.enabled=enabled&&!closing&&visibility>.55f;
+                    float rw=holding?Mathf.Min(660,w*.46f):Mathf.Min(1120,w-80),rh=Mathf.Min(710,h-100);
+                    float left=holding?w-rw-30:Mathf.Min(w*.09f,(w-rw)*.5f);
+                    Rect area=new Rect(left,(h-rh)*.5f+(reducedMotion?0:(1-a)*22),rw,rh);
+                    Sheet(area);
+                    GUI.Label(new Rect(area.x+34,area.y+28,650,24),"长明戏楼  /  调查档案",smallStyle);
+                    GUI.Label(new Rect(area.x+34,area.y+61,rw-230,44),renderDocument?"资料检阅":renderRelic?"遗物核对":"林砚的调查笔记",titleStyle);
+                    if(Button(new Rect(area.xMax-154,area.y+35,118,38),"收起  ×")) RequestClose();
+                    Fill(new Rect(area.x+32,area.y+116,rw-64,1),new Color(.48f,.42f,.31f,.35f));
+                    if(renderDocument) DrawDocument(area);
+                    else if(renderRelic) DrawRelic(area);
+                    else DrawJournal(area);
+                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · F 翻面 · R 复位 · E / Esc 收起":"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
+                    if(!holding&&Button(new Rect(area.xMax-254,area.yMax-58,108,30),textSize>=23?"标准字号":"大字阅读"))
+                    {textSize=textSize>=23?19:24;PlayerPrefs.SetInt("KongZuo.UI.TextSize",textSize);}
+                    if(!holding&&Button(new Rect(area.xMax-136,area.yMax-58,104,30),reducedMotion?"弱动效":"标准动效"))
+                    {reducedMotion=!reducedMotion;PlayerPrefs.SetInt("KongZuo.UI.ReducedMotion",reducedMotion?1:0);}
+                    GUI.color=color;GUI.enabled=enabled;
+                }
+                DrawChapterOverlay(w,h);
+                if(Time.unscaledTime<toastUntil&&!string.IsNullOrEmpty(toast))
+                {
+                    float a=Mathf.Min(Mathf.Clamp01((Time.unscaledTime-toastStart)/.18f),Mathf.Clamp01((toastUntil-Time.unscaledTime)/.35f));
+                    GUI.color=new Color(1,1,1,a);
+                    Rect r=new Rect(w*.5f-420,h-90+(reducedMotion?0:(1-a)*8),840,48);
+                    Fill(r,KZUiTheme.Panel);
+                    Fill(new Rect(r.x,r.y,3,r.height),Red);
+                    GUI.Label(new Rect(r.x+18,r.y+8,r.width-36,r.height-10),toast,sectionStyle);
+                }
+            }
+            finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
+        }
+        private void RequestClose()
+        {
+            if(renderDocument)ClosePage();
+            else {relicSolved=null;BeginClose();}
+        }
+        private void DrawDocument(Rect area)
+        {
+            float a=reducedMotion?1:Ease(contentAge/.24f);
+            Color old=GUI.color;GUI.color*=new Color(1,1,1,a);
+            GUI.Label(new Rect(area.x+38,area.y+140,area.width-76,64),renderedTitle,titleStyle);
+            var item=IsHeldReading?KZHandInteraction.Current.ActiveDefinition:null;
+            string displayed=item!=null?item.frontText:renderedBody;
+            if(item!=null&&KZHandInteraction.Current.ShowingBack&&!string.IsNullOrWhiteSpace(item.backText))displayed=item.backText;
+            Texture2D image=item==null?null:KZHandInteraction.Current.ShowingBack?item.backImage:item.frontImage;
+            float imageHeight=image!=null?Mathf.Min(180,area.height*.25f):0;
+            if(image!=null)
+            {
+                var imageRect=new Rect(area.x+38,area.y+205,area.width-76,imageHeight);
+                if(item.imageIsAtlas)
+                {
+                    Rect uv=KZHandInteraction.Current.ShowingBack?item.backUV:item.frontUV;
+                    Vector2 size=new Vector2(image.width*uv.width,image.height*uv.height);
+                    if(size.x>0&&size.y>0)
+                    {
+                        size*=Mathf.Min(imageRect.width/size.x,imageRect.height/size.y);
+                        GUI.DrawTextureWithTexCoords(new Rect(imageRect.center-size/2,size),image,uv);
+                    }
+                }
+                else GUI.DrawTexture(imageRect,image,ScaleMode.ScaleToFit);
+            }
+            float controls=item!=null&&item.explicitRead?94:0;
+            TextBody(new Rect(area.x+38,area.y+211+imageHeight,area.width-76,area.height-291-imageHeight-controls),displayed);
+            if(controls>0)
+            {
+                bool back=KZHandInteraction.Current.ShowingBack;
+                bool hasBack=!string.IsNullOrWhiteSpace(item.backText);
+                string status=back
+                    ?(hasBack?"背面内容已自动记录 · F 翻回正面":"背面没有额外内容，正面内容已记录。")
+                    :(hasBack?"正面内容已自动记录 · F 翻面可查看背面":"正面内容已自动记录。");
+                GUI.Label(new Rect(area.x+38,area.yMax-166,area.width-76,38),status,smallStyle);
+                if(back&&!string.IsNullOrEmpty(item.inspectionAction)&&Button(new Rect(area.x+38,area.yMax-120,area.width-76,38),"揭开封底夹层"))KZHandInteraction.Current.PerformInspectionAction();
+            }
+            GUI.color=old;
+        }
+        private void DrawJournal(Rect area)
+        {
+            float x=area.x+34,y=area.y+140,nav=218;
+            if(Button(new Rect(x,y,nav,48),"证据摘要",journalTab==0)){journalTab=0;SwitchContent();}
+            if(Button(new Rect(x,y+58,nav,48),"已读资料  /  "+Files.Count,journalTab==1)){journalTab=1;SwitchContent();}
+            if(Button(new Rect(x,y+116,nav,48),"当前目标与提示",journalTab==2)){journalTab=2;SwitchContent();}
+            Fill(new Rect(x+nav+23,y,1,area.height-220),new Color(.35f,.32f,.25f,.3f));
+            Rect content=new Rect(x+nav+47,y,area.width-nav-116,area.height-220);
+            if(journalTab==1)
+            {
+                float lw=Mathf.Min(225,content.width*.34f);
+                listScroll=GUI.BeginScrollView(new Rect(content.x,content.y,lw,content.height),listScroll,
+                    new Rect(0,0,lw-20,Mathf.Max(content.height,Files.Count*62)));
+                for(int i=0;i<Files.Count;i++)
+                    if(Button(new Rect(0,i*62,lw-23,54),Files[i].title,selectedFile==i)){selectedFile=i;SwitchContent();}
+                GUI.EndScrollView();
+                Rect read=new Rect(content.x+lw+22,content.y,content.width-lw-22,content.height);
+                float alpha=reducedMotion?1:Ease(contentAge/.22f);
+                var old=GUI.color;GUI.color*=new Color(1,1,1,alpha);
+                if(Files.Count==0)GUI.Label(read,"还没有读过的文件。\n在现场查看资料后，可以回到这里重读。",bodyStyle);
+                else
+                {
+                    selectedFile=Mathf.Clamp(selectedFile,0,Files.Count-1);
+                    GUI.Label(new Rect(read.x,read.y,read.width,66),Files[selectedFile].title,sectionStyle);
+                    TextBody(new Rect(read.x,read.y+72,read.width,read.height-72),Files[selectedFile].body);
+                }
+                GUI.color=old;
+            }
+            else if(journalTab==2)
+            {
+                GUI.Label(new Rect(content.x,content.y,content.width,30),"当前目标",sectionStyle);
+                GUI.Label(new Rect(content.x,content.y+52,content.width,100),Objective,bodyStyle);
+                if(Button(new Rect(content.x,content.y+168,230,44),showLocationHint?"收起位置提示":"需要一点提示？")){showLocationHint=!showLocationHint;SwitchContent();}
+                if(showLocationHint)
+                {
+                    var old=GUI.color;GUI.color*=new Color(1,1,1,reducedMotion?1:Ease(contentAge/.25f));
+                    TextBody(new Rect(content.x,content.y+240,content.width,content.height-240),LocationHint());GUI.color=old;
+                }
+            }
+            else
+            {
+                var old = GUI.color;
+                GUI.color *= new Color(1, 1, 1, reducedMotion ? 1 : Ease(contentAge / .22f));
+                TextBody(new Rect(content.x,content.y,content.width,content.height-(KZChapter02Director.Current!=null?70:0)), CollectedClues());
+                if(KZChapter02Director.Current!=null)DrawChapterHypothesis(new Rect(content.x,content.yMax-60,content.width,52));
+                GUI.color = old;
+            }
+        }
+        private void DrawRelic(Rect area)
+        {
+            float x=area.x+38,y=area.y+145;
+            GUI.Label(new Rect(x,y,area.width-76,54),"七号座上留下的，究竟是什么？",bodyStyle);
+            string[] names={"钥匙串","旧工牌","铜哨"};
+            for(int i=0;i<3;i++)
+                if(Button(new Rect(x,y+80+i*60,area.width-76,48),(i+1)+".  "+names[i]+(relicChoice==i+1?"    / 已选":""),relicChoice==i+1))relicChoice=i+1;
+            GUI.Label(new Rect(x,y+279,area.width-76,82),relicFeedback,bodyStyle);
+            if(Button(new Rect(x,y+374,225,44),"提交核对  /  Enter"))SubmitRelic();
+            GUI.Label(new Rect(x+250,y+383,area.width-360,50),"数字 1 / 2 / 3 也可选择",smallStyle);
+        }
+    }
+}

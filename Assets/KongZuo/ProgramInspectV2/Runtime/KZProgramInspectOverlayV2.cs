@@ -127,7 +127,7 @@ namespace KongZuo
                 title = PageTitleField.GetValue(hud) as string;
 
             KZStoryDirector story = KZStoryDirector.Current;
-            bool showNow = story != null && story.isPrologue &&
+            bool showNow = story != null && story.isPrologue && !KZHud.IsHeldReading &&
                 title != null && title.Contains("节目单") && title.Contains("新出现") &&
                 !KZPhotoAlignmentPuzzle.IsAnyActive &&
                 front != null && back != null &&

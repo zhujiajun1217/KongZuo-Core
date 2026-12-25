@@ -1,0 +1,107 @@
+[
+  [
+    "01",
+    "KongZuoCore art01",
+    "Assets/KongZuo/Resources/KZMainlineTheatre.prefab",
+    "echo",
+    "Assets/KongZuo/Resources/KZMainlineTheatre.prefab"
+  ],
+  [
+    "02",
+    "KongZuoCore art01",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab",
+    "prefab",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab"
+  ],
+  [
+    "03",
+    "KongZuoCore art01",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_From11_Final.prefab",
+    "prefab",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_From11_Final.prefab"
+  ],
+  [
+    "04",
+    "KongZuo-Core-art-01-最新模型",
+    "Assets/KZ_OperaHouse_P0_V03_From11_Integrated.glb",
+    "prefab",
+    "Assets/KZTemporaryTheatreGallery/04/KZ_OperaHouse_P0_V03_From11_Integrated.glb"
+  ],
+  [
+    "05",
+    "KongZuo-Art02",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Scenes/KZ_LatestModel_From11.unity",
+    "scene",
+    "Assets/KZTemporaryTheatreGallery/05/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Scenes/KZ_LatestModel_From11.unity"
+  ],
+  [
+    "06",
+    "KongZuo-1",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_From11.prefab",
+    "prefab",
+    "Assets/KZTemporaryTheatreGallery/06/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_From11.prefab"
+  ],
+  [
+    "07",
+    "KongZuo-1",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab",
+    "prefab",
+    "Assets/KZTemporaryTheatreGallery/07/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab"
+  ],
+  [
+    "08",
+    "KongZuo-main",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab",
+    "prefab",
+    "Assets/KZTemporaryTheatreGallery/08/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab"
+  ],
+  [
+    "09",
+    "KongZuo-main",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_From11.prefab",
+    "prefab",
+    "Assets/KZTemporaryTheatreGallery/09/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_From11.prefab"
+  ],
+  [
+    "10",
+    "KongZuo-1",
+    "Assets/KongZuo/ZhaiModel/KongZuo_OperaHouse_P2/Generated/PF_KZ_P2_OperaHouse_All.prefab",
+    "p2",
+    "Assets/KZTemporaryTheatreGallery/10/KongZuo/ZhaiModel/KongZuo_OperaHouse_P2/Generated/PF_KZ_P2_OperaHouse_All.prefab"
+  ],
+  [
+    "11",
+    "KongZuo-1",
+    "Assets/KongZuo/ZhaiModel/KongZuo_OperaHouse_P2/Generated/KZ_P2_Interior_Preview.unity",
+    "p2scene",
+    "Assets/KZTemporaryTheatreGallery/11/KongZuo/ZhaiModel/KongZuo_OperaHouse_P2/Generated/KZ_P2_Interior_Preview.unity"
+  ],
+  [
+    "12",
+    "KongZuo",
+    "Assets/KongZuo 1/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab",
+    "prefab",
+    "Assets/KZTemporaryTheatreGallery/12/KongZuo 1/Art/KZ_OperaHouse_P0_V03/Generated/Prefabs/KZ_OperaHouse_P0_V03_FULL.prefab"
+  ],
+  [
+    "13",
+    "KongZuoCore art01",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Scenes/KZ_P0_V03_Interior.unity",
+    "scene",
+    "Assets/KongZuo/Art/KZ_OperaHouse_P0_V03/Generated/Scenes/KZ_P0_V03_Interior.unity"
+  ],
+  [
+    "14",
+    "KongZuo-main",
+    "Assets/KongZuo/Scenes/02_Chapter01_Zhai_EchoTest.unity",
+    "echoscene",
+    "Assets/KZTemporaryTheatreGallery/14/KongZuo/Scenes/02_Chapter01_Zhai_EchoTest.unity"
+  ],
+  [
+    "15",
+    "KongZuo",
+    "Assets/KongZuo 1/Scenes/02_Chapter01_Zhai_EchoTest.unity",
+    "echoscene",
+    "Assets/KZTemporaryTheatreGallery/15/KongZuo 1/Scenes/02_Chapter01_Zhai_EchoTest.unity"
+  ]
+]

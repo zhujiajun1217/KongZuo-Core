@@ -16,6 +16,7 @@ namespace KongZuo
         float heldTime;
         bool keyLatched, oldVisible;
         CursorLockMode oldLock;
+        int lastCard = -1;
         int category, page, selection = -1;
         Vector2 detailScroll;
         GUIStyle title, tab, cardTitle, detailTitle, body, control, keyLabel;
@@ -54,7 +55,6 @@ namespace KongZuo
             if (IsOpen)
             {
                 if (KZInput.ConsumeEscape()) Close();
-                else if (KZInput.Confirm()) InspectSelection();
                 return;
             }
             if (!KZInput.BagHeld()) { heldTime = 0; keyLatched = false; return; }
@@ -79,6 +79,7 @@ namespace KongZuo
 
         void Select(int index)
         {
+            lastCard = -1;
             selection = index;
             detailScroll = Vector2.zero;
         }
@@ -150,10 +151,9 @@ namespace KongZuo
                 DrawPages();
 
                 GUI.enabled = oldEnabled && Selected != null;
-                bool inspect = DrawControl(77, "Enter", "查看", 78);
+                DrawControl(77, "左键双击", "检视", 118);
                 GUI.enabled = oldEnabled;
                 if (DrawControl(1480, "Esc", "返回", 57)) Close();
-                else if (inspect) InspectSelection();
             }
             finally
             {
@@ -215,7 +215,15 @@ namespace KongZuo
                 GUI.Label(mark, type, cardTitle);
             }
             GUI.Label(new Rect(rect.x + 12, rect.yMax - 64, rect.width - 24, 61), item.title, cardTitle);
-            if (GUI.Button(rect, GUIContent.none, GUIStyle.none)) Select(index);
+            var click = Event.current;
+            if (hovered && click.type == EventType.MouseDown && click.button == 0)
+            {
+                bool inspect = click.clickCount == 2 && lastCard == index;
+                Select(index);
+                lastCard = index;
+                click.Use();
+                if (inspect) InspectSelection();
+            }
         }
 
         void DrawDetails()
@@ -234,7 +242,7 @@ namespace KongZuo
             GUI.Label(heading, titleContent, detailTitle);
             Fill(new Rect(1105, 643, 478, 1), KZUiTheme.Red);
 
-            var description = new GUIContent(string.IsNullOrWhiteSpace(item.body) ? "按 Enter 取出检视。" : item.body);
+            var description = new GUIContent(string.IsNullOrWhiteSpace(item.body) ? "鼠标左键双击物品检视。" : item.body);
             var area = new Rect(1110, 667, 473, 125);
             float textWidth = area.width - 20;
             var content = new Rect(0, 0, textWidth, Mathf.Max(area.height, body.CalcHeight(description, textWidth)));
@@ -265,7 +273,7 @@ namespace KongZuo
             Border(rect, GUI.enabled ? KZUiTheme.Ink : Line, 1);
             GUI.Label(rect, key, keyLabel);
             GUI.Label(new Rect(rect.xMax + 16, 851, 82, 57), label, control);
-            return GUI.Button(new Rect(x, 851, keyWidth + 98, 57), GUIContent.none, GUIStyle.none);
+            return key == "Esc" && GUI.Button(new Rect(x, 851, keyWidth + 98, 57), GUIContent.none, GUIStyle.none);
         }
     }
 }

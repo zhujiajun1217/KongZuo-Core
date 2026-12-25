@@ -136,21 +136,13 @@ namespace KongZuo
                 "最大偏差 "+(worstError*100).ToString("0.0")+"% · 三处都要进入"+(maxViewportError*100).ToString("0.0")+"%以内，偏离会重新计时。";
         }
 
-        private GUIStyle alignmentText;
         private void OnGUI()
         {
             if (!active || viewCamera == null || referenceView == null || landmarks == null) return;
             Color previous=GUI.color;GUI.color=new Color(1,1,1,presentation);
-            if (alignmentText == null)
-            {
-                alignmentText = new GUIStyle(GUI.skin.label) { font = KZUiTheme.Serif, fontSize = 18, wordWrap = true };
-                alignmentText.normal.textColor = KZUiTheme.Ink;
-            }
-            float width = Mathf.Max(100, Mathf.Min(620, Screen.width - 36));
-            GUI.DrawTexture(new Rect(18, 138, width, 102), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, KZUiTheme.Panel, 0, 0);
-            GUI.DrawTexture(new Rect(18, 138, 3, 102), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, KZUiTheme.Red, 0, 0);
-            GUI.Label(new Rect(36, 149, width - 36, 65), "1992 年旧照片对位  ·  WASD 移动 / 鼠标观察 / F 或 Esc 退出\n" + feedback, alignmentText);
-            GUI.DrawTexture(new Rect(36, 222, (width - 36) * Progress, 3), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, KZUiTheme.Gold, 0, 0);
+            GUI.Box(new Rect(18f, 138f, 620f, 82f),
+                "1992年旧照片对位  ·  WASD 移动 / 鼠标观察 / F 或 Esc 收起\n" + feedback);
+            GUI.Box(new Rect(20,224,400*Progress,8),"");
             GUI.color=previous;
             if(!showAssistance)return;
             foreach (Transform landmark in landmarks)

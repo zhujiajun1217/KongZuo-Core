@@ -1,0 +1,572 @@
+[
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/候场须知.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\候场须知.png",
+    "sha256": "db2cfa4d86982f1ab69c2d9a5011b96a809ea824dc2608c777bc5e8ef37b7197"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/候场须知.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\候场须知.png.meta",
+    "sha256": "4aa9f99f226f26468a4b88b87f486dda02dab2c08c4d60138169375d9abd68c6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/化妆间门匾.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\化妆间门匾.png",
+    "sha256": "3ed33463b6776c02730f57376f281b359c6306a80eba5d07fd583ed1cf46e627"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/化妆间门匾.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\化妆间门匾.png.meta",
+    "sha256": "2c1e69c86aead0396f3d012f3865c50486d1668658a2e5579aeb91c0ce8b14da"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/天蟾舞台·抗金兵.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\天蟾舞台·抗金兵.jpg",
+    "sha256": "ffdc4bc2a6bb24081c5591387962d24c216814ebc078021f6ef87540fdb7cd7b"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/天蟾舞台·抗金兵.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\天蟾舞台·抗金兵.jpg.meta",
+    "sha256": "2b69da65c327e7f190dca610934c3423f930984bc54b3738d529262b84b78c8f"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/妆位号牌.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\妆位号牌.png",
+    "sha256": "5ffc3a30ea6eae1e824fe12af797ca077b21c366d2d82154dd7a564f075f1720"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/妆位号牌.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\妆位号牌.png.meta",
+    "sha256": "28f0bcb2b465a0c9cf75398ee6d5538a8902d2f21a77fbc6bce3785e75064af1"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照丙.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\良友一九三〇·剧照丙.jpg",
+    "sha256": "6dd2c7cf5167213d2b9073fcac13eeac9a03f79b9f41fcff8e66d15e6335ae06"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照丙.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\良友一九三〇·剧照丙.jpg.meta",
+    "sha256": "fd0b88e803efd623b81e660c97b7b978399013400bf662ad8a36a723eebb0741"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照乙.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\良友一九三〇·剧照乙.jpg",
+    "sha256": "3b5d90392e57611b7cfa694a2c20a8defd781a4e94e38f3f6dee0cb94853d163"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照乙.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\良友一九三〇·剧照乙.jpg.meta",
+    "sha256": "49409bc223c90f7b8aa8675af2b660fc7cbbf777efede38a6b58e31f0f87f1f8"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照甲.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\良友一九三〇·剧照甲.jpg",
+    "sha256": "7de326304cc7dccf76d9ed65c45dbeb4adeeb1196a9ef8aedf530cb2baf8eb08"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间墙饰/良友一九三〇·剧照甲.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间墙饰\\良友一九三〇·剧照甲.jpg.meta",
+    "sha256": "a940b6d93295fd4017d02118e100a3c12111bba22db501deee3bd28018149b29"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case.fbx",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case.fbx",
+    "sha256": "7b336e5cd3d440ca32e369d2f7379eaf5394293eab1ad60be4ef1aa75a2a4459"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case.fbx.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case.fbx.meta",
+    "sha256": "4ad6a0cc638a66f37bd868954b60be39ded4f7f608b15789987a4740c61096d6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Albedo.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case_Albedo.jpg",
+    "sha256": "b412c014ff38c25eaf69a8303d4c19e9a722ab932b14338b8f13414adf2a2fa3"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Albedo.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case_Albedo.jpg.meta",
+    "sha256": "b92c983a062053b6c0b48f327fa986c42c3131a088fd0b3605cfa59dfa836f65"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Metal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case_Metal.png",
+    "sha256": "6ffeeacf3ff7d0ea39a32ef9e125ace0e306e8d5bd1288644418dcfab7a732f1"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Metal.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case_Metal.png.meta",
+    "sha256": "b96045e47b97dad0dfc68e574fda95e8099c7def0a991990ecd24d75bb163c49"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Normal.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case_Normal.jpg",
+    "sha256": "c09cd8ec3d912158bd6462f41929910223f49c0087582a245c8bc827556a11c7"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/case_Normal.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\case_Normal.jpg.meta",
+    "sha256": "079c4dbd84474b4863d197e42433c50c8c51c0bb860d57e9fb396c607a63adbd"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp.fbx",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp.fbx",
+    "sha256": "5242f172916927c1f69f9b19a26d103ae3109e6b806f8f16c0ae6c1d11f1a9eb"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp.fbx.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp.fbx.meta",
+    "sha256": "04feec5b4b39eddc52bfae8c8d84818ac53916f2231385f60ae4bae02b825c11"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Albedo.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp_Albedo.png",
+    "sha256": "31d47b2761036dee819452d9ee4a5b358d3b6e9ea57290c4f42a9c29ae19f840"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Albedo.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp_Albedo.png.meta",
+    "sha256": "67512dbf6767fc1962e9619a3359415bf37f95c114e0383b3d47c38fa4cda6b2"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Metal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp_Metal.png",
+    "sha256": "c450ac1045e08df89b5d55efbb016943374a72ebadac8ef9354c9921291eca40"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Metal.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp_Metal.png.meta",
+    "sha256": "69c8c255e841395f331ab97fc071c7b2423eb2fc8ac67b8b307ddbdf0c91df48"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp_Normal.png",
+    "sha256": "32f8f73ed970ab29efc8b5f6d5bc3f6578c4ef9b164f6e7a21b50d7dfe23a8e3"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/lamp_Normal.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\lamp_Normal.png.meta",
+    "sha256": "82d8cb34e574950527399dd6979e552ebb9183b69cf9b2c56b322a0bba6bd52e"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone.fbx",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone.fbx",
+    "sha256": "43f09f077231164e6a5840044eb5952dc2959fb407a59fd925bfb2fc59c04d84"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone.fbx.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone.fbx.meta",
+    "sha256": "5d84fb410efbefabea7b7e4394842801e1b6100adb528311b22542d02459adea"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Albedo.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone_Albedo.jpg",
+    "sha256": "ec512c761a7ccce0284d14a097765320a3440bb3b3252eb1ab3920d1ca81af63"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Albedo.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone_Albedo.jpg.meta",
+    "sha256": "4ce9d92be83bdb286e13e8a5745cd402ddc34bbc2a12fe836dfa743fde246797"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Metal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone_Metal.png",
+    "sha256": "26486eb7e1048dc337ab52187c39d923bc33f8bbb716c019a517a6837b3cf5e8"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Metal.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone_Metal.png.meta",
+    "sha256": "8ff91a08117d52ea31872462a47d14c64123b0840f0dfeab1844762fec259d02"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Normal.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone_Normal.jpg",
+    "sha256": "2bcf9a25a022854fb302a016919b96af4178b6f80bb0ad647fbdcaceadeaa325"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/phone_Normal.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\phone_Normal.jpg.meta",
+    "sha256": "d9c1a4b93f8d999dea97c4e67bb00fe756672533ddda0a9f77b87a4f3fa12b99"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/rosewood.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\rosewood.jpg",
+    "sha256": "b4d36340d33b5bc8ff46864992d53ba3fbc92956ad3cc28d6b2acfa107801be0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/rosewood.jpg.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\rosewood.jpg.meta",
+    "sha256": "f2a07c28449ecccd2a50448834bf6ccf41c5ee14d64750636a9c0298a6827a97"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/后台号码盘.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore--art01\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\后台号码盘.png",
+    "sha256": "a708ba2b18eb5b05537a6b3888349d493f024e96f15502eceaf41b4a74dc1053"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Art01/Materials/化妆间精细道具/后台号码盘.png.meta",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art01\\Backup\\Integration-20261219-225709\\missing-asset-metadata\\Assets\\KongZuo\\Art\\Art01\\Materials\\化妆间精细道具\\后台号码盘.png.meta",
+    "sha256": "d5a470e44e92f896ff1f0a8ddf7af5436cf19ad63e42973b68af6084ac1a6a65"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/Wong.fbx",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\Wong.fbx",
+    "sha256": "9d0ddbfbfe09c56f21f89f94b7ee5e989096a809be4b7e5219597ce032c52ed1"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\FS_Shirt_Diffuse.jpeg",
+    "sha256": "af8a25987d621c0be085b8151ebbb6e1c7c3a4f6db18207742a4ee9ebfd95e58"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Shirt_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\FS_Shirt_Normal.png",
+    "sha256": "0a4a2eeb33c4346430f9708d8fd99092d0a89805c3f0ff13a4676e86eb328994"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_Tie_Specular.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\FS_Tie_Specular.jpeg",
+    "sha256": "793523e2eaa1d9a7f3941e6b5ff63509be4cc89204580ed0df2ef15eb9c8d565"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\FS_waistcoat_Diffuse.jpeg",
+    "sha256": "03573bfee3b32d7065ad0f9610bfb1ee37a2da1b4522310cf2870b43f0a62743"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\FS_waistcoat_Normal.png",
+    "sha256": "9ff3258e3a6473919a3ac50816d009e8f2f1cd1ed80b111c757812e3727f976e"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/FS_waistcoat_Specular.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\FS_waistcoat_Specular.jpeg",
+    "sha256": "aa9ce163f1c15dc3c282db1e888d1ed48fb654015552612b85ae91ad2c6c0d14"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Male_Brow_Base_Transparency_Diffuse.png",
+    "sha256": "4c8b9fe172ad0e6f2c0c05e6a92ca41da9fcd487e7941aa3e4d9366a67ddda29"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Base_Transparency_Opacity.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Male_Brow_Base_Transparency_Opacity.jpeg",
+    "sha256": "b37d9a796a6b58c9b73f330832dfc84eea8443ddbfcd2b8879b271c33e6cd13d"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Male_Brow_Transparency_Diffuse.png",
+    "sha256": "1cb07ba8c0bac47a14a99abe63f21ed42046e12c9875fe44b524ed8470899c55"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Opacity.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Male_Brow_Transparency_Opacity.jpeg",
+    "sha256": "31c6c28999245f41ab757b13e48bdfc2ed1f5aaba3e36b0c25d42b01fd72f71a"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Male_Brow_Transparency_Specular.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Male_Brow_Transparency_Specular.png",
+    "sha256": "0ed369cfcde11991575faad6346f34aafaaa23a5eae401d89158ce479f97ad33"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\shoes_001_Diffuse.png",
+    "sha256": "9246956a93f8b0def458c41db4d336175a94f4649ced7b3190f6b0299a83f66c"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\shoes_001_Normal.png",
+    "sha256": "7dbd760ca9f2ffb00b968779b9d5b6bb1a3a293b15a079b71fbb95ecffece45d"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/shoes_001_Opacity.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\shoes_001_Opacity.png",
+    "sha256": "39d7335d9e8b3a3a711709950ccfb392dc7a5ba67b3be225cf43e515257ce151"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_L_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Cornea_L_Diffuse.png",
+    "sha256": "2118574a7975adb5e3f58f382e9266586f3f819a8ab6495f6d2bdbe6573f3aad"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Cornea_R_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Cornea_R_Diffuse.png",
+    "sha256": "2118574a7975adb5e3f58f382e9266586f3f819a8ab6495f6d2bdbe6573f3aad"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eyelash_Diffuse.jpeg",
+    "sha256": "4ce1b17d89574e547f08ba008dc605bdffa4565126769579f85b2e7c65a55fbb"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eyelash_Normal.png",
+    "sha256": "b6a43c07eb8c0e34a55d2114392be4f595b369b4f1e9710b56d7b223c408c06f"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eyelash_Opacity.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eyelash_Opacity.jpeg",
+    "sha256": "edd50b544fe9757cceaa3c4e6335e6c500d9a48e974f74330eabb34b4410b5a4"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_L_Diffuse.jpeg",
+    "sha256": "b203a5db5779770f86c4bb881badf1eb3be7937d43fa1ea91ade6b91fa9d0f79"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_L_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_L_Normal.png",
+    "sha256": "fd3acd8806d9f66bc21fa74a545ca2aae2ea3a913efd3c7d8f405d8b53803531"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_Occlusion_L_Diffuse.jpeg",
+    "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_L_Opacity.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_Occlusion_L_Opacity.jpeg",
+    "sha256": "ae720d682a3ccb743421a33aaca9e4ed940de729cbceeac8b462fd40a1d637a5"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_Occlusion_R_Diffuse.jpeg",
+    "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_Occlusion_R_Opacity.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_Occlusion_R_Opacity.jpeg",
+    "sha256": "ae720d682a3ccb743421a33aaca9e4ed940de729cbceeac8b462fd40a1d637a5"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_R_Diffuse.jpeg",
+    "sha256": "3d54546ce0c57182acbe680feef62ff339f4ceec0461362cb25164c2def3224e"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Eye_R_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Eye_R_Normal.png",
+    "sha256": "c8bd12ac75653a36ad4401d9cbc0a808f300e4927354b97d323ba3b7b61916e6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Lower_Teeth_Diffuse.png",
+    "sha256": "bfdaa5de3a080035f2dcd0cbee66012c85cd64881d47c56196bd04d71fb097e3"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Lower_Teeth_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Lower_Teeth_Normal.png",
+    "sha256": "0e876c69dbff6dc3eea4c123f8e9dfe8e7df1728ff853497a162394e607261de"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Nails_Diffuse.png",
+    "sha256": "7802a1f8ca6280a3eb7be928cd05248077f153f4f0f38f364b73ff840f96e1d2"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Nails_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Nails_Normal.png",
+    "sha256": "fc9388eeec200fd12f2d9342901da8deb3fc5d14b4d1d6e4be0ad72267a54785"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Skin_Arm_Diffuse.png",
+    "sha256": "13690e31a9981a45348de550d1e32e3f54d04ec6473da96b7e60e87c8bd0b260"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Arm_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Skin_Arm_Normal.png",
+    "sha256": "7a6a2894b20da855ac76852698066a6998b9d9a3aaa41887fe07194970ea206b"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Skin_Head_Diffuse.png",
+    "sha256": "b14fef8c57f7968d299a3e4370506974e9995de85dddb810003ae6e9e5f7c6d2"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Head_Normal.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Skin_Head_Normal.jpeg",
+    "sha256": "6a32457b02fb7f7a4d2a1a6f8661733a230ccd130d1ea71ea6618988f74b1319"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Skin_Leg_Diffuse.png",
+    "sha256": "3774fecab83ae45d63eec8a3f1d295c301d98b682998b6d80bac0832950a9423"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Skin_Leg_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Skin_Leg_Normal.png",
+    "sha256": "b89841fc622f113c1d0e3b4098f2cc6a8ae0896332cdd4227f9002c7b242c70e"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_L_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Tearline_L_Diffuse.jpeg",
+    "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Tearline_R_Diffuse.jpeg",
+    "sha256": "4ecb84a96945bd55a253d08c1953455c7b2f68ed254dfbec2dd32a38dab14f77"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tearline_R_Opacity.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Tearline_R_Opacity.jpeg",
+    "sha256": "785f686759cc8a00cecb1b35caae87351b83dc986d1ee943b3bf2abdad64a698"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Tongue_Diffuse.png",
+    "sha256": "64a18d2aacf2eea4304c6f58ba01d1c5794772bfc36310d4146bcbdc873de357"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Tongue_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Tongue_Normal.png",
+    "sha256": "b287187ff94728636083cae9f68e254a53f4fbb2e8d8bd5b969631ff14fa93d9"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Upper_Teeth_Diffuse.jpeg",
+    "sha256": "e4029e3f76515bf32d0a150d403ec9eba361d8545bf3cf663f84cac430b3f550"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/Std_Upper_Teeth_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\Std_Upper_Teeth_Normal.png",
+    "sha256": "206f2ea4e6b2bf93ae563696b1287fd1ba5b105d37ce2eef43fd6bde63e6c5f0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Diffuse.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\TT_color_Diffuse.jpeg",
+    "sha256": "c7d54669cfd95e15feec1530308937ea9913304394cb8a4e7b8d6241fcfb07b0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\TT_color_Normal.png",
+    "sha256": "1eec9b39b7a021221b0d701b836dc981f0eb450d97dd0a3dd9973f76b3ae861a"
+  },
+  {
+    "path": "Assets/KongZuo/Art/Characters/Audience/Resources/KZCH01Audience/textures/TT_color_Specular.jpeg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\Characters\\Audience\\Resources\\KZCH01Audience\\textures\\TT_color_Specular.jpeg",
+    "sha256": "a2efdad39a7b3b63ad8304f8f427ddfc20e46e5e26bbc7e26b002be78df28634"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Base_Transparency_Opacity_Cards.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Base_Transparency_Opacity_Cards.png",
+    "sha256": "e59705669e548e011f9de4451a04215a86369b8405af0f62197df51e9d32d014"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Hair_Transparency_Opacity_Cards.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Hair_Transparency_Opacity_Cards.png",
+    "sha256": "ff342d3b2fe07621b76f65d178f98e5d649624ea7a731a459b310dc3b0a4fda6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Image_0.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Image_0.png",
+    "sha256": "e00045b87d10bcb2048ca6c95b5943797e7746554e9eb103fa13dee95841e91d"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Silk_Botanical_png.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Silk_Botanical_png.png",
+    "sha256": "291510c36ad22b527fb213fa7bc1e8f2a0576509c0fd91eb7d86ba765ea5f7b2"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eyelash_Opacity_Cards.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Eyelash_Opacity_Cards.png",
+    "sha256": "9c9493d60636637729196725268c77b8f988a1e37949f04595868244416161af"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Eye_L_Diffuse.png",
+    "sha256": "b7034a275bcaa5a2fa8de34263be2f3b6e0223c9caa26258d5f9e6552e68fca9"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_L_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Eye_L_Normal.png",
+    "sha256": "fb3941535a12982ed5cda7e5829e9b547e724f803c4a386df97324e460b8e204"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Eye_R_Diffuse.png",
+    "sha256": "b7034a275bcaa5a2fa8de34263be2f3b6e0223c9caa26258d5f9e6552e68fca9"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Eye_R_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Eye_R_Normal.png",
+    "sha256": "f3bc729b75f578f6365cd01c8be38ee2d5bf3edcbf3b80d37d0b4f11d8165bc0"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Lower_Teeth_Diffuse.png",
+    "sha256": "08cdb5d2e80429244d325d57fd8ec79b1d697dbe202ecfa1525a0ebf40692df6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Lower_Teeth_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Lower_Teeth_Normal.png",
+    "sha256": "660fc2c2a12ca8c12c9d3bfd6e6880be876973535144f4a689ac01e32abd4f82"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Skin_Body_Diffuse.png",
+    "sha256": "846aad9347cedf449dccaa98a57c85cf92e70de47fe00fcbf1353951f6415635"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Body_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Skin_Body_Normal.png",
+    "sha256": "0a31b253aab03df27659f75911a17541e1614a5a962ee69869e97827a69df2c2"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Skin_Head_Diffuse.png",
+    "sha256": "438b3048dea2dc3120955db20d3413806b535d438467ef95a30d859226a432f6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Head_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Skin_Head_Normal.png",
+    "sha256": "32cbee16d7d07c393eb5500d6b7006d2fcd3192982c57e1b7476106e19e257c6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Diffuse_jpeg.jpg",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Skin_Leg_Diffuse_jpeg.jpg",
+    "sha256": "7dc96d808b914f4e686916f4860c0a4c06fd954370321321589db3bdd38fcde6"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Skin_Leg_Normal_png.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Skin_Leg_Normal_png.png",
+    "sha256": "0b8a77bc07a0fec087283a2513bec933e2588fbb984382a51ed2676e56ca2548"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Tongue_Diffuse.png",
+    "sha256": "6aaafb9b0a295ef012597d07bdb023605776e54f2e97ea8c7089fe108ba51088"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Tongue_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Tongue_Normal.png",
+    "sha256": "a304085cb1efdc7b4074d1b64f91ca2a6e8fb38b2b14a66b158295e533b161a3"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Diffuse.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Upper_Teeth_Diffuse.png",
+    "sha256": "b069fe74872d78047a83fc4de2063c08dac23bc8b2b5b585200c433bec24a1b9"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/Std_Upper_Teeth_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\Std_Upper_Teeth_Normal.png",
+    "sha256": "b96b326823b800229519684b960b1240291c2477f0254aab610c860e402027be"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Textures/WovenLinen_Normal.png",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Textures\\WovenLinen_Normal.png",
+    "sha256": "d9452cef48da498cebf0e1255bd565cac07d97a2a4a1370544587a513d039f57"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/KnockWood.wav",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Resources\\ShenYun\\KnockWood.wav",
+    "sha256": "7724bcdbca7b2a184aed22fee34bf6b6b3f8e71b34a44d429b80947d5fe92677"
+  },
+  {
+    "path": "Assets/KongZuo/Art/ShenYun/Resources/ShenYun/ShenYun.fbx",
+    "source": "D:\\《空座》主策划文件放置\\KongZuoCore art02\\Assets\\KongZuo\\Art\\ShenYun\\Resources\\ShenYun\\ShenYun.fbx",
+    "sha256": "8d49dbb701f7a30ff4db87bb02a9a74d73cacda98231244b63ddf426026fa949"
+  }
+]

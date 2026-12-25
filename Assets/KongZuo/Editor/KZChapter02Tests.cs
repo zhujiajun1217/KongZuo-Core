@@ -33,6 +33,23 @@ public static class KZChapter02Tests
     static int eastNaturalAttempts;
     static Quaternion openEntryGate;
     static int legacyReadStep;
+    static bool sawDark;
+    static float normalLamp;
+    static bool DimmingFinished()
+    {
+        var story = KZStoryDirector.Current;
+        bool frozen = (bool)typeof(KZFirstPersonPlayer).GetField("freezeWalking", Private).GetValue(story.player);
+        if (story.IsBusy)
+        {
+            if (!frozen) throw new Exception("walking unlocked during fade");
+            if (story.AuditoriumDarkness >= .99f && story.stageLamp.intensity < .01f) sawDark = true;
+            return false;
+        }
+        Check(sawDark && !frozen && story.AuditoriumDarkness == 0 &&
+            Mathf.Approximately(story.stageLamp.intensity, normalLamp), "dark interval locks walking and restores light and control");
+        sawDark = false;
+        return true;
+    }
     static int eastPhase,replayPhase;
     static Vector3 eastSavedEye;static Quaternion eastSavedRot;
     static double eastStartDeadline;
@@ -68,6 +85,16 @@ public static class KZChapter02Tests
         KZChapter02Debug.SetFreshProgress();EditorSceneManager.OpenScene(KZSceneNames.ChapterTwoPath);EditorApplication.isPlaying=true;
     }
     public static void CommandLine(){SessionState.SetBool(Key+"Batch",true);Run();}
+    public static void PrologueCommandLine()
+    {
+        KZProgressGuard.Begin("prologue-anomaly");
+        SessionState.SetBool(Key+"Batch", true);
+        SessionState.SetBool(Key+"Prologue", true);
+        SessionState.SetBool(Key, true);
+        KZChapter02Debug.SetFreshProgress();
+        EditorSceneManager.OpenScene(KZSceneNames.ProloguePath);
+        EditorApplication.isPlaying = true;
+    }
     static void Changed(PlayModeStateChange state)
     {
         if(!SessionState.GetBool(Key,false))return;
@@ -77,6 +104,11 @@ public static class KZChapter02Tests
             stage=readStep=legacyReadStep=eastNaturalAttempts=0;eastStartedSeen=false;
             log=new StringBuilder("Current resource-complete project: prologue through chapter2 actual Unity PlayMode\n");
             deadline=EditorApplication.timeSinceStartup+600;next=EditorApplication.timeSinceStartup+2;
+            if (SessionState.GetBool(Key+"Prologue", false))
+            {
+                stage = 300;
+                deadline = next + 90;
+            }
             EditorApplication.update+=Tick;
         }
         if(state==PlayModeStateChange.EnteredEditMode)
@@ -84,6 +116,7 @@ public static class KZChapter02Tests
             EditorApplication.update-=Tick;
             KZProgressGuard.End();
             SessionState.SetBool(Key, false);
+            SessionState.SetBool(Key+"Prologue", false);
             string scene=SessionState.GetString(Key+"Scene","");if(!string.IsNullOrEmpty(scene)&&File.Exists(scene))EditorSceneManager.OpenScene(scene);
             if(SessionState.GetBool(Key+"Batch",false))EditorApplication.Exit(SessionState.GetBool(Key+"Pass",false)?0:1);
         }
@@ -382,16 +415,36 @@ public static class KZChapter02Tests
                     break;
                 case 304:
                     if (!ReadLegacy(KZActionKind.Register, KZFlags.Register)) return;
-                    KZStoryDirector.Current.AudienceEntered();
-                    KZStoryDirector.Current.AudienceExited();
-                    KZStoryDirector.Current.AudienceEntered();
-                    Check(session.HasFlag(KZFlags.AnomalyStarted), "prologue audience return triggers anomaly");
-                    KZStoryDirector.Current.ApproachedSeat();
+                    var story = KZStoryDirector.Current;
+                    normalLamp = story.stageLamp.intensity;
+                    story.AudienceEntered();
+                    story.AudienceExited();
+                    story.AudienceEntered();
+                    Check(story.IsBusy && !story.anomalyShadow.activeSelf && !story.programProp.activeSelf,
+                        "audience return starts dimming before the apparition");
+                    stage = 320;
+                    break;
+                case 320:
+                    if (!DimmingFinished()) return;
+                    var prologue = KZStoryDirector.Current;
+                    Check(session.HasFlag(KZFlags.AnomalyStarted) && prologue.anomalyShadow.activeInHierarchy &&
+                        !prologue.programProp.activeSelf, "first fade reveals only the seated figure");
+                    prologue.AudienceEntered();
+                    Check(!prologue.IsBusy, "repeat entry does not replay the first fade");
+                    prologue.player.TeleportView(new Vector3(8.45f, 1.6f, 3.55f), Quaternion.identity);
+                    Physics.SyncTransforms();
+                    stage = 321;
+                    break;
+                case 321:
+                    if (!KZStoryDirector.Current.IsBusy) return;
                     stage = 305;
                     break;
                 case 305:
-                    if (KZStoryDirector.Current.IsBusy) return;
-                    Check(session.HasFlag(KZFlags.AnomalyResolved), "prologue anomaly resolves with the program revealed");
+                    if (!DimmingFinished()) return;
+                    Check(session.HasFlag(KZFlags.AnomalyResolved) && !KZStoryDirector.Current.anomalyShadow.activeSelf &&
+                        KZStoryDirector.Current.programProp.activeInHierarchy, "stage aisle trigger replaces figure with paper");
+                    KZStoryDirector.Current.ApproachedSeat();
+                    Check(!KZStoryDirector.Current.IsBusy, "second fade plays once");
                     InteractLegacy(KZActionKind.Program);
                     stage = 306;
                     break;
@@ -405,6 +458,20 @@ public static class KZChapter02Tests
                         }
                         return;
                     }
+                    Check(KZHud.IsHeldReading && KZHandInteraction.Current.ActiveDefinition.id == "evidence.program" &&
+                        session.FindItem("evidence.program") == null, "paper is held for inspection before collection");
+                    KZHandInteraction.Current.Abort();
+                    stage = 322;
+                    break;
+                case 322:
+                    if (KZHandInteraction.InputBlockedThisFrame) return;
+                    LegacyItem(KZActionKind.Seat07).Interact();
+                    stage = 323;
+                    break;
+                case 323:
+                    if (!KZHud.HasReadingPage) return;
+                    Check(KZHud.IsHeldReading && KZHandInteraction.Current.ActiveDefinition.id == "evidence.program",
+                        "chair interaction also picks up the paper after interrupted inspection");
                     Close();
                     stage = 307;
                     break;
@@ -415,6 +482,28 @@ public static class KZChapter02Tests
                     Check(!session.HasFlag(KZFlags.ChapterOneDone) && !session.HasFlag(KZChapter02Flags.Started),
                         "continuous play has not skipped chapter one or seeded chapter two progress");
                     Close();
+                    stage = 324;
+                    break;
+                case 324:
+                    if (KZHud.IsModal || KZHandInteraction.InputBlockedThisFrame) return;
+                    Check(session.Inventory.Count(i => i.id == "evidence.program") == 1 &&
+                        KZHandInteraction.Current.InspectSaved(session.FindItem("evidence.program")),
+                        "paper stored exactly once and retrievable in chapter one");
+                    stage = 325;
+                    break;
+                case 325:
+                    if (!KZHud.HasReadingPage) return;
+                    var paper = KZHandInteraction.Current.ActiveDefinition;
+                    Check(KZHud.IsHeldReading && paper.frontImage && paper.backImage && !string.IsNullOrEmpty(paper.backText),
+                        "bag inspection has both printed faces and the handwritten clue");
+                    Close();
+                    stage = 326;
+                    break;
+                case 326:
+                    if (KZHandInteraction.BlocksWorld || KZHud.IsModal) return;
+                    Check(!KZTitleTransition.IsPlaying && session.Inventory.Count(i => i.id == "evidence.program") == 1,
+                        "rereading neither duplicates the paper nor replays the transition");
+                    if (SessionState.GetBool(Key+"Prologue", false)) { passed = true; Finish(); break; }
                     stage = 308;
                     break;
                 case 308:
