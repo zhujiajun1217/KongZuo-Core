@@ -11,10 +11,18 @@ namespace KongZuo
         public string chapterName = "调查记录";
         private static KZHud current;
         private static string hint = "";
+        private string explorationSubtitle = "";
+        private float explorationSubtitleUntil;
         public static string LastReadBody { get; private set; } = "";
         public static bool HasReadingPage => current!=null&&current.pageTitle!=null;
         public static bool Busy => IsModal;
         public static bool IsHeldReading => KZHandInteraction.Current!=null&&KZHandInteraction.Current.IsInspecting;
+        internal static void ShowExplorationSubtitle(string text)
+        {
+            if (current == null || string.IsNullOrWhiteSpace(text)) return;
+            current.explorationSubtitle = text;
+            current.explorationSubtitleUntil = Time.unscaledTime + 3f;
+        }
         public static void CancelHeldReading()
         {
             if(current==null||!current.heldReading)return;
@@ -63,6 +71,8 @@ namespace KongZuo
         private void OnDestroy()
         {
             RestoreCursor();
+            if (detailIcon != null) Destroy(detailIcon);
+            if (detailHighlight != null) Destroy(detailHighlight);
             if (fire != null) Destroy(fire);
             if (current == this) { current = null; hint = ""; }
         }
@@ -118,6 +128,8 @@ namespace KongZuo
             string safeBody = body ?? "";
             LastReadBody=safeBody;
             current.heldReading=IsHeldReading;
+            current.detailUntil = 0;
+            if (IsHeldReading && KZHandInteraction.Current.SceneInspection) current.toastUntil = 0;
             current.journalOpen = current.relicOpen = false;
             current.pageEvidence = null;
             current.pageTitle = safeTitle;

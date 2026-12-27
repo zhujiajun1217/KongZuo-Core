@@ -40,13 +40,15 @@ namespace KongZuo
             var foyer = realityRoot.Find("长明戏楼·停业/前厅 · 清点未毕");
             var officeDesk = foyer?.Find("办公室·原案/办公室木桌（装饰）");
             var ticketDesk = foyer?.Find("售票处·原案/售票资料台（装饰）");
+            var upperFloor = realityRoot.Find(BuildingName + "/第二层");
             foreach (Collider collider in theatre.GetComponentsInChildren<Collider>(true))
             {
                 if (!collider.enabled) continue;
                 if ((officeDesk != null && collider.transform.IsChildOf(officeDesk)) ||
                     (ticketDesk != null && collider.transform.IsChildOf(ticketDesk)) ||
                     (dressingRoom != null && collider.transform.IsChildOf(dressingRoom)) ||
-                    (stageCrates != null && collider.transform.IsChildOf(stageCrates))) continue;
+                    (stageCrates != null && collider.transform.IsChildOf(stageCrates)) ||
+                    (upperFloor != null && collider.transform.IsChildOf(upperFloor))) continue;
                 chapterTwoColliders.Add(collider);
                 collider.enabled = false;
             }

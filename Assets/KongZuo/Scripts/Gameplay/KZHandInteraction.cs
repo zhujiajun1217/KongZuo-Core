@@ -21,6 +21,35 @@ namespace KongZuo
         public KZItemDefinition ActiveDefinition=>definition;
         public bool IsInspecting=>State==KZHandState.Inspecting;
         public GameObject HeldModel=>held;
+        // A fixed pocket can reopen a saved item in the scene without collecting it again.
+        bool sceneReview;
+        internal bool SceneInspection => IsInspecting && !PresentingWorksheet && (!fromBag || sceneReview);
+        internal bool HasReverse => definition && (definition.backImage || !string.IsNullOrWhiteSpace(definition.backText)
+            || !string.IsNullOrEmpty(definition.inspectionAction));
+        Vector3 inspectionSize;
+
+        // Coordinates are measured from the top left of the visible face, including after a flip.
+        internal bool ProjectDetail(Vector2 uv, out Vector2 screen)
+        {
+            screen = default;
+            if (!IsInspecting || !visual || !handCamera || PresentingWorksheet) return false;
+            float facing = Vector3.Dot(visual.forward, handCamera.transform.forward);
+            if ((ShowingBack ? -facing : facing) < .42f) return false;
+            float side = ShowingBack ? -1 : 1;
+            var point = Vector3.Scale(inspectionSize, new Vector3((uv.x - .5f) * side, .5f - uv.y, -.5f * side));
+            // The overlay camera may report a different pixel size than a resized Game view.
+            var viewport = handCamera.WorldToViewportPoint(visual.TransformPoint(point));
+            screen = new Vector2(viewport.x * Screen.width, (1 - viewport.y) * Screen.height);
+            return viewport.z > handCamera.nearClipPlane;
+        }
+
+        Vector3 SceneInspectionPosition()
+        {
+            // Fit the physical model without changing the world camera or the backpack pose.
+            float height = Mathf.Max(inspectionSize.y / .65f, inspectionSize.x / Mathf.Min(.88f, .78f * view.aspect));
+            float z = height * .5f / Mathf.Tan(.5f * view.fieldOfView * Mathf.Deg2Rad) + inspectionSize.z * .5f;
+            return new Vector3(0, 0, Mathf.Max(z, inspectionSize.magnitude * .55f + .02f));
+        }
         public bool ShowingBack=>flip>90;
         public static event Action<string> InspectionActionRequested;
         // Opening an inspection records the front side; flipping past 90° records the back. No Enter press needed.
@@ -32,7 +61,7 @@ namespace KongZuo
             string flag=back?definition.backReadFlag:definition.frontReadFlag;
             if(!string.IsNullOrEmpty(flag))KZGameSession.EnsureExists().TryAddFlag(flag);
             KZGameSession.EnsureExists().RecordReadFile(definition.title+(back?" · 背面":" · 正面"),text);
-            KZHud.ShowToast(back?"已记录背面内容。":"已记录正面内容。");
+            if(!SceneInspection) KZHud.ShowToast(back?"已记录背面内容。":"已记录正面内容。");
         }
         public void PerformInspectionAction()
         { if(IsInspecting&&ShowingBack&&!string.IsNullOrEmpty(definition.inspectionAction))InspectionActionRequested?.Invoke(definition.inspectionAction); }
@@ -153,16 +182,18 @@ namespace KongZuo
             if(State!=KZHandState.Idle||item==null||!item.CanPickup||hands==null)return false;
             if(!item.IsWithinReach(view.transform.position))
             {KZHud.ShowToast("靠近一点，再伸手拿取。");return false;}
-            source=item;definition=item.definition;record=null;fromBag=false;interrupted=false;
+            source=item;definition=item.definition;record=null;fromBag=false;sceneReview=false;interrupted=false;
             oldLock=Cursor.lockState;oldVisible=Cursor.visible;
             sequence=StartCoroutine(Take());return true;
         }
-        public bool InspectSaved(KZInventoryRecord saved)
+        public bool InspectSaved(KZInventoryRecord saved) => InspectRecord(saved, false);
+        internal bool InspectAtSource(KZInventoryRecord saved) => InspectRecord(saved, true);
+        bool InspectRecord(KZInventoryRecord saved, bool inScene)
         {
             if(State!=KZHandState.Idle||saved==null||hands==null)return false;
             definition=catalog==null?null:catalog.Find(saved.id);
             if(definition==null||definition.inspectionModel==null){KZHud.ShowToast("该物品的检视模型尚未配置。");return false;}
-            source=null;record=saved;fromBag=true;interrupted=false;oldLock=Cursor.lockState;oldVisible=Cursor.visible;
+            source=null;record=saved;fromBag=true;sceneReview=inScene;interrupted=false;oldLock=Cursor.lockState;oldVisible=Cursor.visible;
             sequence=StartCoroutine(Take());return true;
         }
         void LateUpdate()
@@ -220,7 +251,7 @@ namespace KongZuo
                 var renderers=visual.GetComponentsInChildren<Renderer>(true);
                 if(renderers.Length==0)throw new InvalidOperationException("物品没有可见网格："+definition.title);
                 NormalizeModel(renderers);
-                inspectPosition=definition.inspectPosition;inspectRotation=Quaternion.Euler(definition.inspectEuler);
+                inspectPosition=fromBag && !sceneReview ? definition.inspectPosition : SceneInspectionPosition();inspectRotation=Quaternion.Euler(definition.inspectEuler);
                 if(fromBag)
                 {
                     visual.localPosition=new Vector3(.20f,-.45f,.30f);visual.localRotation=inspectRotation;
@@ -380,6 +411,7 @@ namespace KongZuo
             var model=visual.GetChild(0);
             Vector3 center=b.center;
             float factor=definition.longestSide/Mathf.Max(.001f,span);
+            inspectionSize = b.size * factor;
             model.localPosition=(model.localPosition-center)*factor;model.localScale*=factor;
         }
         static void CloneVisual(Transform model,Transform parent)

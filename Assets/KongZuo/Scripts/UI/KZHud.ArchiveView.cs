@@ -4,7 +4,7 @@ namespace KongZuo
 {
     public sealed partial class KZHud
     {
-        private GUIStyle bodyStyle, titleStyle, smallStyle, buttonStyle, sectionStyle;
+        private GUIStyle bodyStyle, titleStyle, smallStyle, buttonStyle, sectionStyle, explorationSubtitleStyle;
         private static readonly Color Ink = KZUiTheme.Ink;
         private static readonly Color Muted = KZUiTheme.Muted;
         private static readonly Color Red = KZUiTheme.Red;
@@ -77,6 +77,12 @@ namespace KongZuo
                 }
                 if (story != null && story.AuditoriumDarkness > 0f)
                     Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.AuditoriumDarkness));
+                var held = heldReading && IsHeldReading ? KZHandInteraction.Current : null;
+                if (held != null && held.SceneInspection)
+                {
+                    DrawInspectionDetails(held, w, h, scale);
+                    return;
+                }
                 if(visibility<.05f && !KZHandInteraction.BlocksWorld && !KZInventoryUI.IsOpen && !ChapterModal)
                 {
                     Fill(new Rect(28,26,3,70),Red);
@@ -128,7 +134,11 @@ namespace KongZuo
                     {reducedMotion=!reducedMotion;PlayerPrefs.SetInt("KongZuo.UI.ReducedMotion",reducedMotion?1:0);}
                     GUI.color=color;GUI.enabled=enabled;
                 }
+                // These two documents are obtained directly inside the bag. Keep the full archive beside them.
+                if (held != null && held.ActiveDefinition.id is "c2.voucher" or "c2.letter")
+                    DrawInspectionDetails(held, w, h, scale);
                 DrawChapterOverlay(w,h);
+                DrawExplorationSubtitle(w,h);
                 if(Time.unscaledTime<toastUntil&&!string.IsNullOrEmpty(toast))
                 {
                     float a=Mathf.Min(Mathf.Clamp01((Time.unscaledTime-toastStart)/.18f),Mathf.Clamp01((toastUntil-Time.unscaledTime)/.35f));
@@ -147,6 +157,28 @@ namespace KongZuo
             }
             finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
         }
+        private void DrawExplorationSubtitle(float width,float height)
+        {
+            if(string.IsNullOrEmpty(explorationSubtitle)||Time.unscaledTime>=explorationSubtitleUntil||
+                KZHud.IsModal||KZInventoryUI.IsOpen)return;
+            float alpha=Mathf.Min(1f,Mathf.Clamp01((explorationSubtitleUntil-Time.unscaledTime)/.3f));
+            // Keep the spoken line above the E prompt and any lingering phone message.
+            float bottom = hintVisibility > 0 ? 188f : Time.unscaledTime < toastUntil ? 150f : 112f;
+            DrawSubtitle(new Rect(width*.17f,height-bottom,width*.66f,48f), explorationSubtitle, alpha);
+        }
+
+        private void DrawSubtitle(Rect rect, string line, float alpha)
+        {
+            Color old=GUI.color;
+            GUI.color=new Color(1,1,1,alpha);
+            explorationSubtitleStyle ??= new GUIStyle(sectionStyle){alignment=TextAnchor.MiddleCenter,fontSize=23};
+            explorationSubtitleStyle.normal.textColor=Color.black;
+            GUI.Label(new Rect(rect.x+1,rect.y+2,rect.width,rect.height),line,explorationSubtitleStyle);
+            explorationSubtitleStyle.normal.textColor=KZUiTheme.Ink;
+            GUI.Label(rect,line,explorationSubtitleStyle);
+            GUI.color=old;
+        }
+
         private void RequestClose()
         {
             if(renderDocument)ClosePage();

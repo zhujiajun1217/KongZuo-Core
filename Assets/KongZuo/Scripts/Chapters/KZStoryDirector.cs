@@ -139,11 +139,7 @@ namespace KongZuo
                     Mark(KZFlags.ChapterOneDone);
                 if (Has(KZFlags.EchoStarted) && !Has(KZFlags.EchoFinished))
                     session.RemoveFlag(KZFlags.EchoStarted); // 中断恢复，不永久卡关
-                if (session.TryAddFlag(KZFlags.ChapterOneStarted))
-                    KZHud.ShowPage("第一章 · 座",
-                    "节目单指向1992年7月17日的留座戏。\n\n" +
-                    "从前厅的民俗资料、旧合照与售票处的票根入手，" +
-                    "再核对第一排中央那把椅子。");
+                Mark(KZFlags.ChapterOneStarted);
                 if (player != null && session.TryConsumeTransitionPose(out Vector3 position, out Quaternion rotation))
                     player.Teleport(position, rotation);
             }
@@ -293,7 +289,13 @@ namespace KongZuo
                     else
                     {
                         KZAudioFeedback.PlayCue(KZSoundCue.BumpWood);
-                        KZHud.ShowPage(item.DisplayName, item.body, () => Mark(KZFlags.Seat));
+                        if (!Has(KZFlags.Seat))
+                        {
+                            KZHud.ShowExplorationSubtitle("这一行被人反复描过，唯独七号空着");
+                            session.RecordReadFile(item.DisplayName, item.body);
+                            Mark(KZFlags.Seat);
+                        }
+                        else KZHud.ShowPage(item.DisplayName, item.body);
                     }
                     break;
                 case KZActionKind.Register:
@@ -367,7 +369,6 @@ namespace KongZuo
                 StartCoroutine(EnterFirstChapter());
             });
         }
-
         private void RefreshAnomaly()
         {
             bool resolved = Has(KZFlags.AnomalyResolved);
@@ -502,7 +503,7 @@ namespace KongZuo
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
             if (echoKey != null) echoKey.SetActive(false);
-            crowdHeads = KZAudienceFit.BuildEchoAudience(crowdHeads);
+            crowdHeads = KZAudienceFit.Build(crowdHeads);
             if (performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[0] && echoRoute[1] && echoRoute[6])
             {
                 echoActress.position = echoRoute[0].position;
