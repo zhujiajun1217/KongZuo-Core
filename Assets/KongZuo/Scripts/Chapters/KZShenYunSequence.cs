@@ -73,7 +73,6 @@ namespace KongZuo
             Vector3 stoppingPoint = seat + Vector3.forward * KZShenYun.SeatStart;
             yield return Cross(actor, camera, walk, stoppingPoint, aisleEye, .87f, 30f);
             actor.transform.SetPositionAndRotation(seat, Quaternion.identity);
-            if (story) KZHud.ShowToast("穿戏服的女子在一排七座前停下，缓缓坐了下去……", 3f);
 
             bool turned = false;
             bool taken = false;
@@ -94,7 +93,6 @@ namespace KongZuo
                         if (heads != null)
                             foreach (Transform head in heads)
                                 if (head) KZAudienceFit.BeginTurn(head, seat + Vector3.up * 1.24f);
-                        if (story) KZHud.ShowToast("所有观众同时转头看向她。她伸手，做出取钥匙的动作。", 3f);
                     }
                     if (t < 4.33f)
                         Frame(camera, seat + new Vector3(.63f, 1.16f, 1.15f),

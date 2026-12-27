@@ -67,6 +67,11 @@ namespace KongZuo
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
             try
             {
+                if (PhonePlaying)
+                {
+                    DrawPhoneCall(w, h);
+                    return;
+                }
                 // Cover baked light, emissive materials and the sky during the swap.
                 var story = KZStoryDirector.Current;
                 if (story != null && story.WalkingToEntrance)
@@ -77,24 +82,42 @@ namespace KongZuo
                 }
                 if (story != null && story.AuditoriumDarkness > 0f)
                     Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.AuditoriumDarkness));
+                if (story && story.PlayingMemory)
+                {
+                    if (CanShowStoryLine) DrawStoryLine(w, h);
+                    return;
+                }
+                var chapter = KZChapter02Director.Current;
+                if (chapter && (chapter.IsEcho || chapter.EndingVisible))
+                {
+                    DrawChapterOverlay(w,h);
+                    if (chapter.EchoBlackout > 0f && !chapter.Paused)
+                        Fill(new Rect(0,0,w,h),new Color(0,0,0,chapter.EchoBlackout));
+                    return;
+                }
                 var held = heldReading && IsHeldReading ? KZHandInteraction.Current : null;
                 if (held != null && held.SceneInspection)
                 {
                     DrawInspectionDetails(held, w, h, scale);
+                    if (CanShowStoryLine) DrawStoryLine(w, h);
                     return;
                 }
+                bool speaking = CanShowStoryLine;
+                bool exploring = CanShowExplorationSubtitle;
+                bool tooFar = distantPickup && !IsModal && !KZInventoryUI.IsOpen;
+                bool showHints = !speaking && !exploring && !tooFar && !DetailSubtitleVisible;
                 if(visibility<.05f && !KZHandInteraction.BlocksWorld && !KZInventoryUI.IsOpen && !ChapterModal)
                 {
                     Fill(new Rect(28,26,3,70),Red);
                     GUI.Label(new Rect(45,24,560,28),chapterName,sectionStyle);
                     var exploration=KZExplorationHints.Current;
-                    if(exploration!=null&&exploration.Opacity>0&&!string.IsNullOrEmpty(exploration.Text))
+                    if(showHints&&exploration!=null&&exploration.Opacity>0&&!string.IsNullOrEmpty(exploration.Text))
                     {
                         GUI.color=new Color(1,1,1,exploration.Opacity);
                         GUI.Label(new Rect(45,55,620,75),"提示  ·  "+exploration.Text,sectionStyle);
                         GUI.color=color;
                     }
-                    if(hintVisibility>0)
+                    if(showHints&&hintVisibility>0)
                     {
                         GUI.color=new Color(1,1,1,hintVisibility);
                         var hintRect=new Rect(w*.5f-230,h-130,460,42);
@@ -104,7 +127,7 @@ namespace KongZuo
                     }
                     GUI.Label(new Rect(w*.5f-7,h*.5f-13,20,25),"·",sectionStyle);
                     string photoControl = KZChapter02Director.Current != null ? "F 翻面 / 记录门锁" : "F 照片对位";
-                    GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   "+photoControl+"   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
+                    if (showHints) GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   "+photoControl+"   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
                 }
                 if(visibility>0)
                 {
@@ -137,9 +160,10 @@ namespace KongZuo
                 // These two documents are obtained directly inside the bag. Keep the full archive beside them.
                 if (held != null && held.ActiveDefinition.id is "c2.voucher" or "c2.letter")
                     DrawInspectionDetails(held, w, h, scale);
-                DrawChapterOverlay(w,h);
-                DrawExplorationSubtitle(w,h);
-                if(Time.unscaledTime<toastUntil&&!string.IsNullOrEmpty(toast))
+                if (speaking) DrawStoryLine(w,h);
+                else if (exploring) DrawExplorationSubtitle(w,h);
+                else if (tooFar) DrawSubtitle(new Rect(0, h - 112, w, 48), storyLines[6], 1f);
+                if(showHints && Time.unscaledTime<toastUntil&&!string.IsNullOrEmpty(toast))
                 {
                     float a=Mathf.Min(Mathf.Clamp01((Time.unscaledTime-toastStart)/.18f),Mathf.Clamp01((toastUntil-Time.unscaledTime)/.35f));
                     GUI.color=new Color(1,1,1,a);
@@ -148,23 +172,16 @@ namespace KongZuo
                     Fill(new Rect(r.x,r.y,3,r.height),Red);
                     GUI.Label(new Rect(r.x+18,r.y+8,r.width-36,r.height-10),toast,sectionStyle);
                 }
-                var chapter = KZChapter02Director.Current;
-                if (chapter != null && chapter.EchoBlackout > 0f && !chapter.Paused)
-                {
-                    GUI.color = Color.white;
-                    Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, chapter.EchoBlackout));
-                }
             }
             finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
         }
+        private bool CanShowExplorationSubtitle => !string.IsNullOrEmpty(explorationSubtitle) &&
+            Time.unscaledTime < explorationSubtitleUntil && !IsModal && !KZInventoryUI.IsOpen;
+
         private void DrawExplorationSubtitle(float width,float height)
         {
-            if(string.IsNullOrEmpty(explorationSubtitle)||Time.unscaledTime>=explorationSubtitleUntil||
-                KZHud.IsModal||KZInventoryUI.IsOpen)return;
-            float alpha=Mathf.Min(1f,Mathf.Clamp01((explorationSubtitleUntil-Time.unscaledTime)/.3f));
-            // Keep the spoken line above the E prompt and any lingering phone message.
-            float bottom = hintVisibility > 0 ? 188f : Time.unscaledTime < toastUntil ? 150f : 112f;
-            DrawSubtitle(new Rect(width*.17f,height-bottom,width*.66f,48f), explorationSubtitle, alpha);
+            float alpha = Mathf.Clamp01((explorationSubtitleUntil - Time.unscaledTime) / .3f);
+            DrawSubtitle(new Rect(width * .17f, height - 112f, width * .66f, 48f), explorationSubtitle, alpha);
         }
 
         private void DrawSubtitle(Rect rect, string line, float alpha)

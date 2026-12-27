@@ -83,6 +83,7 @@ namespace KongZuo
             KZHandInteraction.Current?.EndPhotoReference();
             KZHud.ShowPage("旧照片对位完成",
                 "舞台两侧立柱与侧梯的位置吻合。照片里被留出的中央座位，正是第一排七座。");
+            KZHud.Say(18);
             KZAudioFeedback.PlayCue(KZSoundCue.PuzzleSuccess);
         }
 

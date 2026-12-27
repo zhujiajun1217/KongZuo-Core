@@ -63,7 +63,7 @@ namespace KongZuo
             if (viewCamera == null) viewCamera = GetComponentInChildren<Camera>();
         }
 
-        private void OnDisable() { Focus(null); }
+        private void OnDisable() { Focus(null); KZHud.SetDistantPickup(false); }
 
         private void Focus(KZInteractable item)
         {
@@ -80,12 +80,15 @@ namespace KongZuo
                 (KZStoryDirector.Current != null && KZStoryDirector.Current.IsBusy))
             {
                 Focus(null);
+                KZHud.SetDistantPickup(false);
                 return;
             }
 
             KZInteractable target=ResolveTarget(out var hit,out bool tooFar);
             Focus(target);
-            if(tooFar)KZHud.SetHint("靠近一点，再按 E 调查");
+            bool distant = tooFar && hit.collider.GetComponentInParent<KZPickupItem>() != null;
+            KZHud.SetDistantPickup(distant);
+            if(tooFar && !distant)KZHud.SetHint("靠近一点，再按 E 调查");
             if (target == null && !tooFar && hit.distance <= 2f && IsOrdinaryAudienceSeat(hit.collider))
             {
                 KZHud.SetHint("[E] 查看座位");

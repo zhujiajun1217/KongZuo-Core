@@ -195,7 +195,8 @@ public static class KZExplorationHintTests
      var phone=UnityEngine.Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None).First(x=>x.action==KZActionKind.Phone);
      story.Handle(phone);Check(!KZAudioFeedback.Current.IsPhoneRinging,"answering stops looped phone ringing");
      Check(Effects.isPlaying,"lifting receiver has a separate one-shot sound");
-     Close();phase=5;break;
+      Check(KZHud.IsModal&&!KZHud.HasReadingPage,"phone displays subtitles without opening a document");
+      phase=5;break;
     case 5:
      if(KZHud.IsModal)return;
      Check(session.HasFlag(KZFlags.Phone),"phone completion uses original story callback");

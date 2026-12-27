@@ -78,6 +78,8 @@ namespace KongZuo
             return icon;
         }
 
+        bool DetailSubtitleVisible => IsHeldReading && heldReading && !closing && Time.unscaledTime < detailUntil;
+
         void DrawInspectionDetails(KZHandInteraction held, float width, float height, float scale)
         {
             if (closing || visibility <= 0 || KZPauseMenu.BlocksInput) return;
@@ -122,9 +124,10 @@ namespace KongZuo
                 }
             }
             GUI.color = previous;
-            if (held.SceneInspection && held.HasReverse)
+            if (CanShowStoryLine) return;
+            if (held.SceneInspection && held.HasReverse && !DetailSubtitleVisible)
                 DrawSubtitle(new Rect(0, height - 57, width, 40), "F  翻面", alpha * .86f);
-            if (Time.unscaledTime < detailUntil)
+            if (DetailSubtitleVisible)
             {
                 float fade = Mathf.Clamp01((detailUntil - Time.unscaledTime) / .32f);
                 var area = held.SceneInspection

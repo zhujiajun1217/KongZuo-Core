@@ -181,7 +181,7 @@ namespace KongZuo
         {
             if(State!=KZHandState.Idle||item==null||!item.CanPickup||hands==null)return false;
             if(!item.IsWithinReach(view.transform.position))
-            {KZHud.ShowToast("靠近一点，再伸手拿取。");return false;}
+            {KZHud.Say(6);return false;}
             source=item;definition=item.definition;record=null;fromBag=false;sceneReview=false;interrupted=false;
             oldLock=Cursor.lockState;oldVisible=Cursor.visible;
             sequence=StartCoroutine(Take());return true;

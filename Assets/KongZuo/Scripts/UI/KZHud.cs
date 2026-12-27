@@ -57,7 +57,7 @@ namespace KongZuo
 
         public static bool IsModal => KZPauseMenu.BlocksInput || HasOtherModal;
         internal static bool HasOtherModal => ChapterModal || KZTitleTransition.IsPlaying || (current != null &&
-            (current.pageTitle != null || current.journalOpen || current.relicOpen ||
+            (current.PhonePlaying || current.pageTitle != null || current.journalOpen || current.relicOpen ||
              current.closing || current.visibility > 0f || Time.frameCount <= current.blockThroughFrame));
 
         private void Awake()
@@ -67,7 +67,11 @@ namespace KongZuo
             reducedMotion = PlayerPrefs.GetInt("KongZuo.UI.ReducedMotion", 0) == 1;
             textSize = Mathf.Clamp(PlayerPrefs.GetInt("KongZuo.UI.TextSize", 19), 17, 25);
         }
-        private void OnDisable() { RestoreCursor(); }
+        private void OnDisable()
+        {
+            CancelPhoneCall();
+            RestoreCursor();
+        }
         private void OnDestroy()
         {
             RestoreCursor();
@@ -203,7 +207,14 @@ namespace KongZuo
         private void Update()
         {
             if (KZPauseMenu.BlocksInput) return;
+            if (PhonePlaying)
+            {
+                UpdatePhoneCall();
+                return;
+            }
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f);
+            if (DetailSubtitleVisible && CanShowStoryLine) detailUntil += Time.unscaledDeltaTime;
+            UpdateStoryLine(dt);
             contentAge += dt;
             bool active = pageTitle != null || journalOpen || relicOpen;
             float duration = reducedMotion ? .10f : (closing ? .22f : .38f);

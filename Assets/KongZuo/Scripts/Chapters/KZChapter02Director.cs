@@ -164,7 +164,7 @@ namespace KongZuo
             {
                 var cam=player.GetComponentInChildren<Camera>();
                 if(!Has(KZChapter02Flags.Sound)&&Vector3.Distance(player.transform.position,eastLock.transform.position)<data.doorSoundDistance)
-                {Mark(KZChapter02Flags.Sound);KZAudioFeedback.PlayCue(KZSoundCue.Latch);KZHud.ShowToast("[东端工作门内侧：门闩轻响，通廊声音骤然变远]",6);}
+                {Mark(KZChapter02Flags.Sound);KZAudioFeedback.PlayCue(KZSoundCue.Latch);KZHud.Say(35);}
                 if(Has(KZChapter02Flags.East)&&Has(KZChapter02Flags.Lock)&&!Has(KZChapter02Flags.Photo)&&KZInput.Photo())
                 {
                     if(LookingAtLock(cam))sequence=StartCoroutine(RecordPhoto());
@@ -248,8 +248,16 @@ namespace KongZuo
             if(id=="eastLock")
             {
                 if(!progress.CoreReady){KZHud.ShowToast("先核对人物身份、凭证、争执、工作服纸条和戏箱钥匙用途。");return;}
-                if(!Has(KZChapter02Flags.East))KZHud.ShowPage("东侧工作门 · 2004","门内侧的门闩和旧痕迹，让周围的声音慢了下来。",()=>BeginEcho(true));
-                else KZHud.ShowPage("门锁与划痕 · 2004","门锁和门把手旁留有旧划痕。那段记忆中，她曾从里面尝试开门。\n\n现有证据没有说明谁锁了门，也没有说明她最终去了哪里。\n\n关闭检视后，对准真实门锁按 F，用清点相机记录。",()=>{Mark(KZChapter02Flags.Lock);if(Has(KZChapter02Flags.Photo))ShowConclusion();});
+                if(!Has(KZChapter02Flags.East))
+                {
+                    KZHud.ShowPage("东侧工作门 · 2004","门内侧的门闩和旧痕迹，让周围的声音慢了下来。",()=>BeginEcho(true));
+                    KZHud.Say(36);
+                }
+                else
+                {
+                    KZHud.ShowPage("门锁与划痕 · 2004","门锁和门把手旁留有旧划痕。那段记忆中，她曾从里面尝试开门。\n\n现有证据没有说明谁锁了门，也没有说明她最终去了哪里。\n\n关闭检视后，对准真实门锁按 F，用清点相机记录。",()=>{Mark(KZChapter02Flags.Lock);if(Has(KZChapter02Flags.Photo))ShowConclusion();});
+                    if (!Has(KZChapter02Flags.Photo)) KZHud.Say(39);
+                }
                 return;
             }
             var doc=data.Find(id);if(doc==null){KZHud.ShowToast("此处资料未配置。");return;}
@@ -336,6 +344,7 @@ namespace KongZuo
         }
         IEnumerator PlayEcho(bool east)
         {
+            KZHud.BeginMemory(preserveStoryLines: true);
             busy=echoRunning=true;Paused=SkipConfirmation=false;Transcript="";
             Mark(east?KZChapter02Flags.EastStarted:KZChapter02Flags.ArgumentStarted);
             bool complete=false;
@@ -353,8 +362,16 @@ namespace KongZuo
                 if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {
-                    Subtitle=string.IsNullOrEmpty(beat.speaker)?beat.subtitle:beat.speaker+"："+beat.subtitle;
-                    Transcript+=Subtitle+"\n";actors.BeginBeat(beat.motion, beat.audio == null || echoAudio == null);
+                    // Empty and date-labelled beats are staging directions. Keep their time, sound and motion.
+                    bool spoken = beat.speaker is "沈芸" or "许承山" or "林砚";
+                    if (spoken && KZHud.HasPendingStoryLine)
+                    {
+                        Subtitle = "";
+                        while (KZHud.HasPendingStoryLine) yield return null;
+                    }
+                    Subtitle = spoken ? beat.subtitle?.Trim() ?? "" : "";
+                    if (Subtitle.Length > 0) Transcript += Subtitle + "\n";
+                    actors.BeginBeat(beat.motion, beat.audio == null || echoAudio == null);
                     if(beat.audio!=null&&echoAudio!=null)echoAudio.PlayOneShot(beat.audio);
                     float duration = Mathf.Max(.1f, beat.seconds);
                     for (float t = 0; t < duration;)
@@ -476,6 +493,7 @@ namespace KongZuo
             string body=east?"约20:15，沈芸从后台通廊内侧冲向东门。她试图开门，敲门求救，门没有打开。残响在此中断。\n\n回到2004年后，必须重新检视门锁，并用清点相机记录。":
                 "他抓住她手腕，她立即挣开；他挡在门口，后续动作未显现。\n\n“不能现在走”是阻拦离开，还是另有时间安排？现有片段不足以下结论。";
             if(!east&&Has(KZChapter02Flags.Xu))body+="\n\n纸条说要一起走，可他刚才还是抓住了她。那段争执还缺一截。";
+            if (east && !replay && !Has(KZChapter02Flags.East)) KZHud.Say(37, 38);
             KZHud.ShowPage(east?"残响中断 · 东门":"残响回顾 · 尚未完整",body,()=>{Mark(east?KZChapter02Flags.East:KZChapter02Flags.Argument);replay=false;idleSeconds=0;});
         }
         public void ExitReplay(){if(!IsReplay)return;if(sequence!=null)StopCoroutine(sequence);CleanupEcho();replay=false;}

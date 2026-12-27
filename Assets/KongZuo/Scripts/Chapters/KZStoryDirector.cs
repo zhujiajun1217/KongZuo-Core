@@ -44,6 +44,7 @@ namespace KongZuo
         private Transform leftLeaf, rightLeaf;
 
         public bool IsBusy { get { return busy; } }
+        internal bool PlayingMemory => echoInProgress || dimming;
 
         public string Objective
         {
@@ -141,7 +142,10 @@ namespace KongZuo
                     session.RemoveFlag(KZFlags.EchoStarted); // 中断恢复，不永久卡关
                 Mark(KZFlags.ChapterOneStarted);
                 if (player != null && session.TryConsumeTransitionPose(out Vector3 position, out Quaternion rotation))
+                {
                     player.Teleport(position, rotation);
+                    KZHud.Say(10); // The HUD waits until the continuous title shot releases the camera.
+                }
             }
         }
 
@@ -262,13 +266,14 @@ namespace KongZuo
                     }
                     break;
                 case KZActionKind.Phone:
+                    if (KZHud.IsModal) break;
                     KZExplorationHints.Current?.PhonePickedUp();
                     KZAudioFeedback.PlayCue(KZSoundCue.ReceiverUp);
-                    KZHud.ShowPage(item.DisplayName, "你拿起听筒。\n\n" + item.body, () =>
+                    KZHud.PlayPhoneCall(() =>
                     {
                         KZAudioFeedback.PlayCue(KZSoundCue.ReceiverDown);
+                        session.RecordReadFile(item.DisplayName, "你拿起听筒。\n\n" + item.body);
                         Mark(KZFlags.Phone);
-                        KZHud.ShowToast("何文斌挂断了电话。", 2.5f);
                     });
                     break;
                 case KZActionKind.Seat07:
@@ -313,7 +318,10 @@ namespace KongZuo
                     break;
                 case KZActionKind.OldPhoto:
                     if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                    KZHud.ShowEvidence(item, () => Mark(KZFlags.Photo));
+                    KZHud.ShowEvidence(item, () =>
+                    {
+                        if (session.TryAddFlag(KZFlags.Photo)) KZHud.Say(16, 17);
+                    });
                     break;
                 case KZActionKind.Ticket:
                     if (!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(KZSoundCue.Paper);
@@ -330,7 +338,7 @@ namespace KongZuo
                 case KZActionKind.RelicDecision:
                     if (!Has(KZFlags.PhotoAligned) || !Has(KZFlags.WorkRecord))
                     {
-                        KZHud.ShowToast("旧照片和场务记录还没有全部核对。");
+                        KZHud.Say(7);
                         return;
                     }
                     if (Has(KZFlags.RelicIdentified))
@@ -341,8 +349,12 @@ namespace KongZuo
                     KZHud.ShowRelicChoice(() =>
                     {
                         if (session.TryAddFlag(KZFlags.RelicIdentified))
+                        {
                             KZHud.ShowToast("线索吻合：周明生留下的是戏楼钥匙。回到七号座。", 6f);
+                            KZHud.Say(20);
+                        }
                     });
+                    KZHud.Say(19);
                     break;
                 case KZActionKind.BackstageDoor:
                     if (!isPrologue && Has(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
@@ -400,6 +412,7 @@ namespace KongZuo
         private IEnumerator PlayAnomaly(bool resolving)
         {
             busy = dimming = true;
+            KZHud.BeginMemory();
             if (player != null) player.SetFreezeWalking(true);
             lampBeforeDim = stageLamp == null ? 0f : stageLamp.intensity;
             try
@@ -416,9 +429,7 @@ namespace KongZuo
             {
                 EndDimming();
             }
-            KZHud.ShowToast(resolving
-                ? "人影不见了。七号座上留下了一张纸条。"
-                : "观众厅暗了一瞬。第一排七座上，似乎坐着一个人……", 5f);
+            if (!resolving) KZHud.Say(5);
         }
 
         private IEnumerator FadeAuditorium(float from, float to, float seconds)
@@ -487,6 +498,7 @@ namespace KongZuo
         {
             if (!session.TryAddFlag(KZFlags.EchoStarted)) yield break;
             echoInProgress = true;
+            KZHud.BeginMemory(preserveStoryLines: true);
             busy = true;
             if (player != null)
             {
@@ -495,7 +507,6 @@ namespace KongZuo
                     player.Teleport(echoPlayerView.position + Vector3.up * .85f, echoPlayerView.rotation);
             }
             KZAudioFeedback.PlayCue(KZSoundCue.Gong);
-            KZHud.ShowToast("咚—— 一声锣响。\n戏楼的光线慢慢消失。", 3f);
             if (stageLamp != null) stageLamp.intensity = 0f;
             yield return new WaitForSeconds(1.1f);
 
@@ -512,7 +523,6 @@ namespace KongZuo
             }
             RenderSettings.ambientLight = KZMainlineTheatre.EchoAmbientLight;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 2f;
-            KZHud.ShowToast("【1992 · 残响】观众坐满戏楼，台上又传来唱腔。", 5f);
             yield return new WaitForSeconds(1.3f);
 
             if (performer && echoRoute != null && echoRoute.Length >= 7 &&
@@ -536,6 +546,7 @@ namespace KongZuo
                 "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
                 "这段记忆并不说明她为何这么做。\n\n" +
                 ChapterOneExitHint);
+            KZHud.Say(21);
         }
 
         private IEnumerator PlayPlaceholderEcho()
@@ -562,7 +573,6 @@ namespace KongZuo
                 }
             }
 
-            KZHud.ShowToast("穿戏服的女子在一排七座前停下，缓缓坐了下去……", 5f);
             if (echoActress != null)
             {
                 Vector3 start = echoActress.position;
@@ -585,7 +595,6 @@ namespace KongZuo
                             head.rotation = Quaternion.LookRotation(towards, Vector3.up);
                     }
 
-            KZHud.ShowToast("所有观众同时转头看向她。她伸手，做出取钥匙的动作。", 4f);
             yield return new WaitForSeconds(1.8f);
             if (echoKey != null) echoKey.SetActive(false);
             KZAudioFeedback.PlayCue(KZSoundCue.Key);
