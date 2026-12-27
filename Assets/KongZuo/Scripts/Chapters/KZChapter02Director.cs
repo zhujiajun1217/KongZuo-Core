@@ -24,6 +24,8 @@ namespace KongZuo
         public KZChapter02Evidence eastLock;
         public KZChapter02Evidence[] evidence;
         internal const string DefaultPhotoFile = "Chapter02-east-lock.png";
+        const float LockPhotoReach = 3f;
+        const float LockPhotoAimAngle = 17f;
         public string photoFile = DefaultPhotoFile;
         public bool IsBusy => busy;
         public bool IsReplay => busy && replay;
@@ -481,7 +483,44 @@ namespace KongZuo
         public void ExitReplay(){if(!IsReplay)return;if(sequence!=null)StopCoroutine(sequence);CleanupEcho();replay=false;}
         public void Interrupt(){if(sequence!=null)StopCoroutine(sequence);CleanupEcho();replay=false;RestoreProps();}
         bool LookingAtLock(Camera cam)
-        {return cam!=null&&Physics.Raycast(cam.transform.position,cam.transform.forward,out RaycastHit hit,eastLock.GetComponent<KZInteractable>().interactionDistance,~0,QueryTriggerInteraction.Ignore)&&hit.collider.GetComponentInParent<KZChapter02Evidence>()==eastLock;}
+        {
+            if (cam == null || eastLock == null || !eastLock.isActiveAndEnabled) return false;
+            var target = eastLock.GetComponent<KZInteractable>();
+            var collider = target != null ? target.interactionCollider : null;
+            if (collider == null) collider = eastLock.GetComponent<Collider>();
+            if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy) return false;
+
+            Vector3 eye = cam.transform.position;
+            if (HitsEastLock(eye, cam.transform.forward, LockPhotoReach)) return true;
+
+            // Accept a nearby frame around the lock. The lock itself must still be visible.
+            Vector3 toLock = collider.bounds.center - eye;
+            if (toLock.sqrMagnitude < .0001f ||
+                Vector3.Angle(cam.transform.forward, toLock) > LockPhotoAimAngle) return false;
+            Vector3 viewport = cam.WorldToViewportPoint(collider.bounds.center);
+            if (viewport.z <= 0 || viewport.x < .08f || viewport.x > .92f || viewport.y < .08f || viewport.y > .92f)
+                return false;
+            return HitsEastLock(eye, toLock.normalized, LockPhotoReach);
+        }
+
+        bool HitsEastLock(Vector3 eye, Vector3 direction, float distance)
+        {
+            if (!Physics.Raycast(eye, direction, out var hit, distance, ~0, QueryTriggerInteraction.Ignore))
+                return false;
+            if (hit.collider.transform.IsChildOf(player.transform))
+            {
+                // Ignore our own capsule without letting the ray pass scenery.
+                float nearest = float.PositiveInfinity;
+                hit = default;
+                foreach (var candidate in Physics.RaycastAll(eye, direction, distance, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    if (candidate.distance >= nearest || candidate.collider.transform.IsChildOf(player.transform)) continue;
+                    hit = candidate;
+                    nearest = candidate.distance;
+                }
+            }
+            return hit.collider != null && hit.collider.GetComponentInParent<KZChapter02Evidence>() == eastLock;
+        }
         IEnumerator RecordPhoto()
         {
             busy=true;player.SetFreezeWalking(true);KZHud.CaptureHidden=true;yield return null;

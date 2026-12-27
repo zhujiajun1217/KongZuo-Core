@@ -51,6 +51,18 @@ public static class KZExternalPropSetup
    var rs=go.GetComponentsInChildren<Renderer>(true);
    if(rs.Length==1)rs[0].sharedMaterials=mats;
   }
+  // Mesa_Salon uses three UV tiles in descending order. Keep the office copy independent.
+  if(key=="Mesa_Salon" && name=="前厅长桌（装饰）")
+  {
+   var renderer=go.GetComponentInChildren<MeshRenderer>(true);
+   var materials=new[]{1003,1002,1001}.Select(tile=>AssetDatabase.LoadAssetAtPath<Material>(
+    $"Assets/KongZuo/Art/Art01/ExternalMaterials/FoyerTable_Worn_{tile}.mat")).ToArray();
+   if(renderer==null || renderer.sharedMaterials.Length!=materials.Length || materials.Any(m=>m==null))
+    throw new InvalidOperationException("前厅长桌缺少对应的木材材质或网格。");
+   renderer.sharedMaterials=materials;
+   PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+   return go;
+  }
   // Local material assets supplied alongside the imported mesh.
   string folder=Path.GetDirectoryName(path).Replace('\\','/');
   string parent=folder.EndsWith("/source")?folder.Substring(0,folder.Length-7):folder;
