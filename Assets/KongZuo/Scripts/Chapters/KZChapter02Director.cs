@@ -21,6 +21,7 @@ namespace KongZuo
         [SerializeField] private Transform[] realityScenery;
         public AudioSource echoAudio;
         public ParticleSystem smoke;
+        KZEastDoorFire eastFire;
         public KZChapter02Evidence eastLock;
         public KZInteractable MirrorInteraction { get; private set; }
         KZInteractable mirrorLatch;
@@ -462,10 +463,17 @@ namespace KongZuo
                 RestoreGatePose();
                 yield return HoldEchoBlackout();
                 EnterEchoTheatre();
-                actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
+                actors.Prepare(east, eastLock ? eastLock.transform : null);
+                echoLight.transform.position=actors.transform.position+Vector3.up*2;
                 echoLight.enabled=true;
+                if (east)
+                {
+                    // Older chapter scenes still contain the single-puff placeholder.
+                    if (smoke) smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    eastFire = new KZEastDoorFire(echoCamera, actors.eastOrigin, eastLock ? eastLock.transform : null);
+                }
                 yield return FadeEcho(0f);
-                if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
+                if (echoAudio) echoAudio.Play();
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {
                     // Empty and date-labelled beats are staging directions. Keep their time, sound and motion.
@@ -505,7 +513,11 @@ namespace KongZuo
                                 t += Time.deltaTime;
                                 actors.Animate(beat.motion, Mathf.Clamp01(t / duration), duration);
                             }
-                            if (east) EastFireTime += Time.deltaTime;
+                            if (east)
+                            {
+                                EastFireTime += Time.deltaTime;
+                                eastFire?.Sample(EastFireTime);
+                            }
                         }
                         yield return null;
                     }
@@ -596,13 +608,15 @@ namespace KongZuo
 
         void RestoreEchoView()
         {
+            eastFire?.Dispose();
+            eastFire = null;
             EastFireTime = 0f;
             RestoreEchoTheatre();
             gateClosedForEcho = false;
             if (session != null) RestoreGatePose();
             echoViewActive=false;
             if(actors!=null)actors.Hide();if(echoLight!=null)echoLight.enabled=false;
-            if(echoAudio!=null)echoAudio.Stop();if(smoke!=null)smoke.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            if(echoAudio!=null)echoAudio.Stop();
             Subtitle = "";
         }
 

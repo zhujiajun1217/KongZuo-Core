@@ -19,6 +19,7 @@ namespace KongZuo
         public Camera view;
         public KZHandState State { get; private set; }
         public KZItemDefinition ActiveDefinition=>definition;
+        internal bool StowsOnClose => fromBag || (definition && definition.disposition == KZItemDisposition.Collect);
         public bool IsInspecting=>State==KZHandState.Inspecting;
         public GameObject HeldModel=>held;
         // A fixed pocket can reopen a saved item in the scene without collecting it again.
@@ -329,7 +330,7 @@ namespace KongZuo
             bool completed=false;
             try
             {
-                bool collect=fromBag||definition.disposition==KZItemDisposition.Collect;
+                bool collect=StowsOnClose;
                 State=collect?KZHandState.Stowing:KZHandState.Returning;hands.Play(collect?"Stow":"Return");
                 Vector3 start=visual.position;Quaternion startRotation=visual.rotation;
                 for(float t=0;t<definition.stowSeconds;t+=Time.deltaTime)

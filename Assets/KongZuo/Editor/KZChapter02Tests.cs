@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -73,7 +73,7 @@ public static class KZChapter02Tests
     {
         if(!ok)throw new Exception(message);
         log.AppendLine("PASS "+message);
-        File.WriteAllText(KZChapter02Paths.Report("b2-playtests.txt"), log.ToString());
+        File.WriteAllText(KZChapter02Paths.Report(ReportName), log.ToString());
     }
     [MenuItem("Tools/空座/第二章/运行B2实际播放回归（隔离进度）")]
     public static void Run()
@@ -85,6 +85,34 @@ public static class KZChapter02Tests
         KZChapter02Debug.SetFreshProgress();EditorSceneManager.OpenScene(KZSceneNames.ChapterTwoPath);EditorApplication.isPlaying=true;
     }
     public static void CommandLine(){SessionState.SetBool(Key+"Batch",true);Run();}
+    static readonly System.Collections.Generic.HashSet<AudioClip> observedVoices = new();
+    static bool ExitTest => SessionState.GetBool(Key+"Exit",false);
+    static string ReportName => ExitTest ? "chapter-exit-playtest.txt" : SessionState.GetBool(Key+"Voices",false) ? "echo-voice-playtests.txt" : "b2-playtests.txt";
+
+    public static void ChapterExitCommandLine()
+    {
+        KZProgressGuard.Begin("chapter-exit");
+        SessionState.SetString(Key+"Scene",SceneManager.GetActiveScene().path);
+        SessionState.SetBool(Key+"Batch",true);
+        SessionState.SetBool(Key+"Exit",true);
+        SessionState.SetBool(Key,true);
+        KZChapter02Debug.SetFreshProgress();
+        EditorSceneManager.OpenScene(KZSceneNames.ChapterOnePath);
+        EditorApplication.isPlaying=true;
+    }
+
+    public static void VoiceCommandLine()
+    {
+        KZProgressGuard.Begin("echo-voices");
+        SessionState.SetString(Key+"Scene",SceneManager.GetActiveScene().path);
+        SessionState.SetBool(Key+"Batch",true);
+        SessionState.SetBool(Key+"Voices",true);
+        SessionState.SetBool(Key,true);
+        KZChapter02Debug.SetStandaloneProgress();
+        EditorSceneManager.OpenScene(KZSceneNames.ChapterTwoPath);
+        EditorApplication.isPlaying=true;
+    }
+
     public static void PrologueCommandLine()
     {
         KZProgressGuard.Begin("prologue-anomaly");
@@ -109,6 +137,13 @@ public static class KZChapter02Tests
                 stage = 300;
                 deadline = next + 90;
             }
+            if (SessionState.GetBool(Key+"Voices",false))
+            {
+                observedVoices.Clear();
+                stage=700;
+                deadline=next+120;
+            }
+            if (ExitTest) { stage=108; deadline=next+140; }
             EditorApplication.update+=Tick;
         }
         if(state==PlayModeStateChange.EnteredEditMode)
@@ -117,10 +152,16 @@ public static class KZChapter02Tests
             KZProgressGuard.End();
             SessionState.SetBool(Key, false);
             SessionState.SetBool(Key+"Prologue", false);
+            SessionState.SetBool(Key+"Voices", false);
+            SessionState.SetBool(Key+"Exit", false);
             string scene=SessionState.GetString(Key+"Scene","");if(!string.IsNullOrEmpty(scene)&&File.Exists(scene))EditorSceneManager.OpenScene(scene);
             if(SessionState.GetBool(Key+"Batch",false))EditorApplication.Exit(SessionState.GetBool(Key+"Pass",false)?0:1);
         }
     }
+    static bool NarrationPlaying(string clipName) =>
+        Object.FindFirstObjectByType<KZHud>().GetComponents<AudioSource>().Any(source =>
+            source.isPlaying && source.clip && source.clip.name == clipName);
+
     static void Close(){var hud=Object.FindFirstObjectByType<KZHud>();if(KZHud.HasReadingPage)typeof(KZHud).GetMethod("ClosePage",Private).Invoke(hud,null);}
     static KZChapter02Evidence E(string id)=>d.evidence.Single(x=>x.evidenceId==id);
     static void Near(string id)
@@ -340,6 +381,36 @@ public static class KZChapter02Tests
             if(EditorApplication.timeSinceStartup>deadline)throw new TimeoutException("stage="+stage+" read="+readStep+" hand="+hands?.State);
             switch(stage)
             {
+                case 700:
+                    d=KZChapter02Director.Current;
+                    session=KZGameSession.EnsureExists();
+                    foreach(string flag in KZChapter02Flags.Core) session.TryAddFlag(flag);
+                    session.TryAddFlag(KZChapter02Flags.East);
+                    Close();
+                    Time.timeScale=2f;
+                    d.BeginEcho(false);
+                    Check(d.IsEcho,"argument replay starts");
+                    stage=701;break;
+                case 701:
+                case 702:
+                    var beats=stage==701?d.data.argument:d.data.eastDoor;
+                    if(d.IsEcho)
+                    {
+                        foreach(var voice in d.GetComponents<AudioSource>())
+                            if(voice.clip && voice.isPlaying && beats.Any(b=>b.audio==voice.clip && b.subtitle==d.Subtitle))
+                                observedVoices.Add(voice.clip);
+                        break;
+                    }
+                    foreach(var beat in beats.Where(b=>b.speaker=="沈芸"||b.speaker=="许承山"||b.speaker=="林砚"))
+                        Check(beat.audio && observedVoices.Contains(beat.audio),"subtitle and playing clip: "+beat.speaker+" / "+beat.subtitle);
+                    if(stage==701)
+                    {
+                        d.BeginEcho(true);
+                        Check(d.IsEcho,"east door replay starts");
+                        stage=702;
+                    }
+                    else {passed=true;Finish();}
+                    break;
                 case 0:
                     PureRules();
                     session = KZGameSession.EnsureExists();
@@ -538,6 +609,14 @@ public static class KZChapter02Tests
                     typeof(KZHud).GetMethod("SubmitRelic", Private).Invoke(hud, null);
                     stage = 104;
                     break;
+                case 108:
+                    session=KZGameSession.EnsureExists();
+                    session.TryAddFlag(KZFlags.RelicIdentified);
+                    var gameViewType=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+                    EditorWindow.GetWindow(gameViewType).Focus();
+                    Time.timeScale=3f;
+                    mainlineTheatre=GameObject.Find("KZ_MainlineTheatre");
+                    Close();stage=104;break;
                 case 104:
                     if (KZHud.IsModal) return;
                     Check(session.HasFlag(KZFlags.RelicIdentified) && !session.HasFlag(KZFlags.EchoFinished),
@@ -557,21 +636,36 @@ public static class KZChapter02Tests
                     Check(chapterOneHistoricalModel != null, "chapter one echo uses the original historical theatre");
                     Check(session.HasFlag(KZFlags.EchoFinished) && session.HasFlag(KZFlags.ChapterOneDone),
                         "actual chapter one echo writes both completion flags");
-                    Check(KZHud.HasReadingPage && KZHud.LastReadBody.Contains("木梯顶部") &&
-                        KZHud.LastReadBody.Contains("第二章《人》") && !KZHud.LastReadBody.Contains("原型"),
-                        "chapter one ending page gives the correct direction");
+                    Check(!KZHud.HasReadingPage, "echo returns directly to exploration");
                     var hint = (string)typeof(KZHud).GetMethod("LocationHint", Private)
                         .Invoke(Object.FindFirstObjectByType<KZHud>(), null);
                     Check(hint == KZStoryDirector.ChapterOneExitHint, "journal gives the same route after the echo");
-                    Close();
-                    stage = 106;
+                    var exitHud=Object.FindFirstObjectByType<KZHud>();
+                    var lineField=typeof(KZHud).GetField("storyLine",Private);
+                    var queued=(System.Collections.Generic.Queue<int>)typeof(KZHud).GetField("followingLines",Private).GetValue(exitHud);
+                    Check((int)lineField.GetValue(exitHud)==21 && queued.Contains(22),
+                        "completion schedules narration 21 followed by 22; focused="+Application.isFocused);
+                    Time.timeScale=1f;
+                    if (Application.isBatchMode && !Application.isFocused)
+                    {
+                        // In a windowless editor the HUD pauses speech. Exercise its normal dequeue path.
+                        typeof(KZHud).GetMethod("AdvanceStoryLine",Private).Invoke(exitHud,null);
+                        Check((int)lineField.GetValue(exitHud)==22,"second narration becomes current without door interaction");
+                        stage=110;break;
+                    }
+                    stage = 109;
                     break;
+                case 109:
+                    if (!NarrationPlaying("21")) return;
+                    stage=106;break;
                 case 106:
-                    if (KZHud.IsModal) return;
+                    if (!NarrationPlaying("22")) return;
+                    Check(!KZHud.IsModal,"lines 21 and 22 play in sequence before the door is used");
+                    goto case 110;
+                case 110:
                     Object.FindObjectsByType<KZInteractable>(FindObjectsSortMode.None)
                         .Single(i => i.action == KZActionKind.BackstageDoor).Interact();
-                    Check(KZHud.HasReadingPage, "completed chapter one opens the backstage entrance page");
-                    Close();
+                    Check(!KZHud.HasReadingPage, "backstage door starts transition without a reading page");
                     stage = 107;
                     break;
                 case 107:
@@ -584,6 +678,7 @@ public static class KZChapter02Tests
                     d=Object.FindFirstObjectByType<KZChapter02Director>();if(d==null)return;
                     if (KZTitleTransition.IsPlaying) return;
                     Check(SceneManager.GetActiveScene().name==KZSceneNames.ChapterTwo,"actual chapter1 backstage E -> chapter2 scene transition");
+                    if (ExitTest) { passed=true; Finish(); break; }
                     Check(mainlineTheatre != null && GameObject.Find("KZ_MainlineTheatre") == mainlineTheatre &&
                         mainlineTheatre.transform.Find("Reality2004").gameObject.activeInHierarchy,
                         "the 2004 theatre persists from prologue to chapter two");
@@ -808,7 +903,7 @@ public static class KZChapter02Tests
     }
     static void Finish()
     {
-        EditorApplication.update-=Tick;File.WriteAllText(KZChapter02Paths.Report("b2-playtests.txt"),log.ToString());
+        EditorApplication.update-=Tick;File.WriteAllText(KZChapter02Paths.Report(ReportName),log.ToString());
         SessionState.SetBool(Key+"Pass",passed);EditorApplication.isPlaying=false;
     }
 }

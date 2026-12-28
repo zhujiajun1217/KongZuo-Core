@@ -14,7 +14,7 @@ namespace KongZuo
         public string positionHint;
     }
 
-    public enum KZChapter02Motion { Pack, Enter, Approach, GrabWrist, PullAway, BlockDoor, RunToDoor, TurnLatch, Knock, Cut }
+    public enum KZChapter02Motion { Pack, Enter, Approach, GrabWrist, PullAway, BlockDoor, RunToDoor, TurnLatch, Knock, Cut, HoldPose }
 
     [Serializable]
     public sealed class KZChapter02Beat

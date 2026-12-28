@@ -8,11 +8,11 @@ namespace KongZuo
         // Each entry corresponds to one voice clip, in conversation order.
         private static readonly (string text, float seconds, string resource)[] PhoneLines =
         {
-            ("到了？", 1.4f, "Arrived"),
-            ("刚到。", 1.5f, null),
-            ("值钱的早搬走了，剩下的照表登记。后台烧过，木头也朽了，别乱钻。", 7.5f, "Instructions"),
-            ("档案也登记？", 1.8f, null),
-            ("登记数量就行。十二年前那些东西……没什么整理价值。", 6.3f, "ArchiveReply")
+            ("到了？", 1.4f, "He_01_Arrived"),
+            ("刚到。", 1.5f, "Lin_02_Arrived"),
+            ("值钱的早搬走了，剩下的照表登记。后台烧过，木头也朽了，别乱钻。", 7.5f, "He_03_Inventory"),
+            ("档案也登记？", 1.8f, "Lin_04_Archive"),
+            ("登记数量就行。十二年前那些东西……没什么整理价值。", 6.3f, "He_05_Quantities")
         };
 
         [Header("序章电话配音（按台词顺序）")]
@@ -58,11 +58,10 @@ namespace KongZuo
             }
 
             phoneLineAge = 0f;
-            AudioClip voice = phoneVoices != null && phoneLineIndex < phoneVoices.Length
-                ? phoneVoices[phoneLineIndex] : null;
             var line = PhoneLines[phoneLineIndex];
-            if (!voice && line.resource != null)
-                voice = Resources.Load<AudioClip>("KZVoice/Phone/" + line.resource);
+            AudioClip voice = Resources.Load<AudioClip>("KZPhoneVoices/" + line.resource);
+            if (!voice && phoneVoices != null && phoneLineIndex < phoneVoices.Length)
+                voice = phoneVoices[phoneLineIndex];
             phoneLineDuration = voice ? voice.length : line.seconds;
             if (!voice) return;
 

@@ -17,7 +17,7 @@ namespace KongZuo
             [7] = "再多收集一点线索吧",
             [8] = "凭空出现的节目单...怎么可能会有这种事？",
             [9] = "这里究竟发生过什么?",
-            [10] = "1992年7月17日的留座戏……或许我得再去前厅看看。",
+            [10] = "九二年七月十七日的留座戏……或许我得再去前厅看看。",
             [11] = "“七号座未售”？可为什么她会坐在七号座上 ...",
             [12] = "“中央座位不可坐人”，看来她违反了这条规则",
             [13] = "“活人占座，死人带走”，她坐的是死人的位置？",
@@ -34,7 +34,7 @@ namespace KongZuo
             [24] = "这个人 ...跟刚刚看到的人长得好像",
             [25] = "又是她",
             [26] = "这面镜子好像跟其他的不一样。",
-            [27] = "这里面好像夹着什么... 拿出来看看",
+            [27] = "这里面好像夹着什么……拿出来看看。",
             [28] = "这应该也是她的东西，真是无处不在",
             [29] = "买了当晚的车票，她要离开临槐镇？",
             [30] = "这封信没写完，应该是写给与她合照的那名女子的",
@@ -44,7 +44,7 @@ namespace KongZuo
             [34] = "许承山，他是当年的木工复核",
             [35] = "什么声音？！",
             [36] = "门锁为什么突然动了",
-            [37] = "那晚的门为什么是锁住的，她后面又去了哪？",
+            [37] = "那一晚的门为什么是锁住的？她后面又去到哪儿？",
             [38] = "看来，那个女人是沈芸没错了。十二年前的失踪者。",
             [39] = "我得把这门锁拍下来。",
             [40] = "芸……当年失踪的女演员也叫这名字。",
@@ -151,6 +151,12 @@ namespace KongZuo
             current.toastUntil = current.explorationSubtitleUntil = 0;
         }
 
+        void EndInspectionSpeech()
+        {
+            detailUntil = 0f;
+            StopStoryLines();
+        }
+
         void StopStoryLines()
         {
             SetStoryLine(0);
@@ -168,7 +174,7 @@ namespace KongZuo
         // Share the same E press with the world interactor and HUD, regardless of their update order.
         internal static bool TrySkipStoryLine()
         {
-            if (!current || !current.CanShowStoryLine || !KZInput.ConsumeInteract()) return false;
+            if (!current || current.heldReading || !current.CanShowStoryLine || !KZInput.ConsumeInteract()) return false;
             current.AdvanceStoryLine();
             return true;
         }

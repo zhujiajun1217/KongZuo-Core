@@ -57,6 +57,7 @@ namespace KongZuo
         void DrawGuide(KZExplorationHints hints,float w,float h)
         {
             if(Event.current.type!=EventType.Repaint||!hints.TryGuide(out var view,out bool inventory))return;
+            if (!guideGlow) guideGlow = Resources.Load<Texture2D>("KZGuideGlow");
             if (hints.TryGroundRoute(out var route, out int first, out var camera))
                 DrawGroundRoute(route, first, camera, w, h);
             if(inventory)
@@ -77,6 +78,15 @@ namespace KongZuo
             GUI.matrix=old*Matrix4x4.TRS(pos,Quaternion.Euler(0,0,angle),Vector3.one);
             var gold=new Color(1,.82f,.45f);
             var shadow=new Color(.12f,.06f,.03f,.9f);
+            if (guideGlow)
+            {
+                var tint = GUI.color;
+                float radius = visible ? 24f : 19f;
+                float pulse = .54f + .14f * Mathf.Sin(Time.unscaledTime * 2.8f);
+                GUI.color = tint * new Color(1f, .72f, .36f, pulse);
+                GUI.DrawTexture(new Rect(-radius, -radius, 2f * radius, 2f * radius), guideGlow);
+                GUI.color = tint;
+            }
             if(visible)
             {
                 Fill(new Rect(-10,-10,20,20),shadow);
@@ -95,15 +105,20 @@ namespace KongZuo
             GUI.matrix=old;
         }
 
+        Texture2D guideGlow;
+
         void DrawGroundRoute(Vector3[] route, int first, Camera camera, float w, float h)
         {
             var previous = GUI.color;
+            if (!guideGlow) return;
+            float travelled = 0f;
             var origin = camera.transform.position;
             origin.y = 0f;
             for (int i = first; i < route.Length; i++)
             {
                 var endpoint = route[i];
-                int dots = Mathf.CeilToInt(Vector3.Distance(origin, endpoint) / .48f);
+                float length = Vector3.Distance(origin, endpoint);
+                int dots = Mathf.CeilToInt(length / .42f);
                 for (int dot = 1; dot <= dots; dot++)
                 {
                     var point = Vector3.Lerp(origin, endpoint, (float)dot / dots) + Vector3.up * .12f;
@@ -112,9 +127,14 @@ namespace KongZuo
                     if (Physics.Linecast(camera.transform.position, point, out var hit, ~0, QueryTriggerInteraction.Ignore) &&
                         !hit.collider.transform.IsChildOf(camera.transform.root) && Vector3.Distance(hit.point, point) > .2f)
                         continue;
-                    float size = Mathf.Clamp(25f / view.z, 2f, 8f);
-                    Fill(new Rect(view.x * w - size * .5f, (1f - view.y) * h, size, size * .45f), new Color(1f, .77f, .4f, .8f));
+                    float distance = travelled + length * dot / dots;
+                    float crest = Mathf.Pow(.5f + .5f * Mathf.Cos(distance * 2.8f - Time.unscaledTime * 3.2f), 3f);
+                    float size = Mathf.Clamp((54f + 18f * crest) / view.z, 4f, 22f);
+                    GUI.color = previous * new Color(1f, .73f + .18f * crest, .38f, .52f + .45f * crest);
+                    GUI.DrawTexture(new Rect(view.x * w - size * .5f, (1f - view.y) * h - size * .3f,
+                        size, size * .6f), guideGlow);
                 }
+                travelled += length;
                 origin = endpoint;
             }
             GUI.color = previous;
@@ -164,6 +184,8 @@ namespace KongZuo
                 if (held != null && held.SceneInspection)
                 {
                     DrawInspectionDetails(held, w, h, scale);
+                    if (!closing && !KZPauseMenu.BlocksInput)
+                        DrawSubtitle(new Rect(0, h - 57f, w, 40f), "F 翻面  ·  E / Esc 收起", Ease(visibility));
                     if (CanShowStoryLine) DrawStoryLine(w, h);
                     return;
                 }
@@ -288,14 +310,15 @@ namespace KongZuo
             var item=IsHeldReading?KZHandInteraction.Current.ActiveDefinition:null;
             string displayed=item!=null && !KZHandInteraction.Current.PresentingWorksheet ? item.frontText : renderedBody;
             if(item!=null&&KZHandInteraction.Current.ShowingBack&&!string.IsNullOrWhiteSpace(item.backText))displayed=item.backText;
-            Texture2D image=item==null?null:KZHandInteraction.Current.ShowingBack?item.backImage:item.frontImage;
+            bool showBackImage = item != null && KZHandInteraction.Current.ShowingBack && item.backImage;
+            Texture2D image = item == null ? null : showBackImage ? item.backImage : item.frontImage;
             float imageHeight=image!=null?Mathf.Min(180,area.height*.25f):0;
             if(image!=null)
             {
                 var imageRect=new Rect(area.x+38,area.y+205,area.width-76,imageHeight);
                 if(item.imageIsAtlas)
                 {
-                    Rect uv=KZHandInteraction.Current.ShowingBack?item.backUV:item.frontUV;
+                    Rect uv = showBackImage ? item.backUV : item.frontUV;
                     Vector2 size=new Vector2(image.width*uv.width,image.height*uv.height);
                     if(size.x>0&&size.y>0)
                     {

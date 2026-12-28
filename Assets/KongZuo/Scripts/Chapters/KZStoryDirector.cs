@@ -34,6 +34,9 @@ namespace KongZuo
         private KZGameSession session;
         private bool busy;
         private bool echoInProgress;
+        private KZSeat07Performance seatPerformance;
+        private KZSeat07Dissolve dissolve;
+        internal static bool DirectingEcho => Current && Current.echoInProgress;
         private bool dimming;
         private float lampBeforeDim;
         public float AuditoriumDarkness { get; private set; }
@@ -196,7 +199,11 @@ namespace KongZuo
                             StartCoroutine(PlayEcho());
                         else if (Has(KZFlags.EchoFinished))
                             KZHud.ShowToast("一排七座已经空了，戏楼又回到2004年。");
-                        else KZHud.ShowPage(item.DisplayName, item.body);
+                        else
+                        {
+                            session.RecordReadFile(item.DisplayName, item.body);
+                            KZHud.Say(10);
+                        }
                     }
                     else if (Has(KZFlags.AnomalyResolved) && !Has(KZFlags.Program))
                     {
@@ -207,13 +214,9 @@ namespace KongZuo
                     else
                     {
                         KZAudioFeedback.PlayCue(KZSoundCue.BumpWood);
-                        if (!Has(KZFlags.Seat))
-                        {
-                            KZHud.Say(3);
-                            session.RecordReadFile(item.DisplayName, item.body);
-                            Mark(KZFlags.Seat);
-                        }
-                        else KZHud.ShowPage(item.DisplayName, item.body);
+                        KZHud.Say(3);
+                        session.RecordReadFile(item.DisplayName, item.body);
+                        Mark(KZFlags.Seat);
                     }
                     break;
                 case KZActionKind.Register:
@@ -270,12 +273,8 @@ namespace KongZuo
                     KZHud.Say(19);
                     break;
                 case KZActionKind.BackstageDoor:
-                    if (!isPrologue && Has(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
-                    {
-                        KZHud.Say(22);
-                        KZHud.ShowPage("后台入口", "关闭这页，进入第二章《人》。",
-                            () => StartCoroutine(EnterSecondChapter()));
-                    }
+                    if (CanEnterSecondChapter)
+                        StartCoroutine(EnterSecondChapter());
                     else KZHud.ShowPage(item.DisplayName,item.body);
                     break;
                 case KZActionKind.Poster:
@@ -339,19 +338,41 @@ namespace KongZuo
             StartCoroutine(PlayAnomaly(true));
         }
 
-        // Seconds, darkness. Two voltage drops half a second apart, then power cuts.
-        // Zero tangents round off the peaks. The house lights and HUD sample the same curve.
-        private static readonly AnimationCurve PowerLoss = new AnimationCurve(
-            new Keyframe(0f, 0f),
-            new Keyframe(.055f, .47f),
-            new Keyframe(.22f, 0f),
-            new Keyframe(.49f, 0f),
-            new Keyframe(.55f, .56f),
-            new Keyframe(.735f, .025f),
-            new Keyframe(.785f, .025f),
-            new Keyframe(.86f, 1f));
+        // The two brownouts start 15 frames apart in the 30 fps reference.
+        // Each snaps down to ~40% brightness and recovers over five frames.
+        private const float SecondDip = .5f;
+        private const float PowerCut = 25f / 30f;
+        private const float BlackoutSeconds = .60f;
+        private static readonly AnimationCurve PowerDip = new AnimationCurve(
+            new Keyframe(0f, .60f),
+            new Keyframe(.05f, .44f, -2.6f, -2.6f),
+            new Keyframe(.10f, .27f, -4.5f, -4.5f),
+            new Keyframe(5f / 30f, 0f));
         private static readonly AnimationCurve SteadyPowerLoss = AnimationCurve.EaseInOut(0f, 0f, .22f, 1f);
-        private static readonly AnimationCurve PowerReturn = AnimationCurve.EaseInOut(0f, 1f, .39f, 0f);
+        private static readonly AnimationCurve PowerReturn = new AnimationCurve(
+            new Keyframe(0f, 1f),
+            new Keyframe(.10f, .80f, -3f, -3f),
+            new Keyframe(.20f, .37f, -5f, -5f),
+            new Keyframe(.27f, .09f, -3f, -3f),
+            new Keyframe(.30f, 0f));
+
+        private IEnumerator LosePower()
+        {
+            // Sample both onsets even if a slow frame spans the second drop.
+            bool second = false;
+            for (float t = 0f; t < PowerCut; t += Mathf.Min(Time.unscaledDeltaTime, .05f))
+            {
+                float age = t;
+                if (t >= SecondDip)
+                {
+                    age = second ? t - SecondDip : 0f;
+                    second = true;
+                }
+                SetAuditoriumDarkness(PowerDip.Evaluate(age));
+                yield return null;
+            }
+            SetAuditoriumDarkness(1f);
+        }
 
         private IEnumerator PlayAnomaly(bool resolving)
         {
@@ -362,12 +383,12 @@ namespace KongZuo
             try
             {
                 bool steady = PlayerPrefs.GetInt(KZBootstrapEntry.MotionKey, 0) != 0;
-                yield return FadeAuditorium(steady ? SteadyPowerLoss : PowerLoss);
+                yield return steady ? FadeAuditorium(SteadyPowerLoss) : LosePower();
                 // Present at least one dark frame before swapping the two world objects.
                 yield return null;
                 Mark(resolving ? KZFlags.AnomalyResolved : KZFlags.AnomalyStarted);
                 RefreshAnomaly();
-                yield return new WaitForSecondsRealtime(.22f);
+                yield return new WaitForSecondsRealtime(steady ? .22f : BlackoutSeconds);
                 yield return FadeAuditorium(PowerReturn);
             }
             finally
@@ -380,7 +401,6 @@ namespace KongZuo
         private IEnumerator FadeAuditorium(AnimationCurve curve)
         {
             float duration = curve[curve.length - 1].time;
-            // Limit advances during a long frame so neither dip is skipped.
             for (float t = 0f; t < duration; t += Mathf.Min(Time.unscaledDeltaTime, .05f))
             {
                 SetAuditoriumDarkness(curve.Evaluate(t));
@@ -402,6 +422,9 @@ namespace KongZuo
             busy = dimming = false;
         }
 
+        internal bool CanEnterSecondChapter => !isPrologue && Has(KZFlags.ChapterOneDone) &&
+            KZChapter02Progress.HasChapterOneEvidence(session.HasFlag);
+
         private IEnumerator EnterSecondChapter()
         {
             if (busy) yield break;
@@ -414,7 +437,7 @@ namespace KongZuo
             if (player != null) player.SetFreezeWalking(true);
             try
             {
-                while (KZHud.HasPendingStoryLine) yield return null;
+                KZHud.BeginMemory();
                 KZAudioFeedback.PlayCue(KZSoundCue.Door);
                 yield return KZTitleTransition.PlayChapterCard(KZSceneNames.ChapterTwo, "第二章 · 人");
             }
@@ -452,53 +475,60 @@ namespace KongZuo
             echoInProgress = true;
             KZHud.BeginMemory(preserveStoryLines: true);
             busy = true;
-            if (player != null)
-            {
-                player.BeginObservation();
-                if (echoPlayerView != null)
-                    player.Teleport(echoPlayerView.position + Vector3.up * .85f, echoPlayerView.rotation);
-            }
+            if (player) player.BeginObservation();
             KZAudioFeedback.PlayCue(KZSoundCue.Gong);
-            if (stageLamp != null) stageLamp.intensity = 0f;
-            yield return new WaitForSeconds(1.1f);
-
-            // 这里是双时代模型组开关，之后可接 Unity Timeline 与 URP Volume。
+            var camera = player ? player.GetComponentInChildren<Camera>() : Camera.main;
+            bool hasSeat = performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[6];
+            Vector3 seat = hasSeat ? echoRoute[6].position + KZShenYun.SeatOffset : Vector3.zero;
+            Vector3 anchor = seat + Vector3.up * 1.02f;
+            dissolve = new KZSeat07Dissolve(camera);
+            dissolve.Capture(anchor, showYear: true);
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
-            if (echoKey != null) echoKey.SetActive(false);
+            if (echoKey) echoKey.SetActive(false);
             crowdHeads = KZAudienceFit.Build(crowdHeads);
-            if (performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[0] && echoRoute[1] && echoRoute[6])
-            {
-                echoActress.position = echoRoute[0].position;
-                echoActress.rotation = Quaternion.LookRotation(echoRoute[1].position - echoActress.position);
-                performer.BindKey(null, echoRoute[6].position + KZShenYun.SeatOffset);
-            }
             RenderSettings.ambientLight = KZMainlineTheatre.EchoAmbientLight;
-            if (stageLamp != null) stageLamp.intensity = originalLampIntensity * 2f;
-            yield return new WaitForSeconds(1.3f);
-
-            if (performer && echoRoute != null && echoRoute.Length >= 7 &&
-                System.Array.TrueForAll(echoRoute, point => point != null))
+            if (stageLamp) stageLamp.intensity = originalLampIntensity * 2f;
+            if (hasSeat) seatPerformance = KZSeat07Performance.TryCreate(performer, camera, seat);
+            if (seatPerformance != null)
             {
-                // 正式剧情沿用观众席第一人称视角；排练场景的取景逻辑不接管玩家相机。
-                // 保留原有观察点、鼠标环视、人物动作、观众转头及钥匙音效。
-                yield return KZShenYunSequence.Echo(performer, null, echoRoute, crowdHeads, echoKey, true);
+                yield return dissolve.Reveal(2.6f, keepPlayerView: true);
+                yield return seatPerformance.Play(crowdHeads, dissolve);
+                Restore2004(keepObservation: true);
             }
             else
             {
-                yield return PlayPlaceholderEcho();
+                yield return dissolve.Reveal(1.2f);
+                yield return FadeEchoReturn(1f);
+                yield return PlayFallbackEcho(hasSeat);
+                yield return FadeEchoReturn(1f);
+                Restore2004(keepObservation: true);
+                if (player) player.RestoreObservationPose();
+                yield return FadeEchoReturn(0f);
             }
-
-            // 无论正式 Timeline 后续怎样改，必须恢复原始时空与玩家输入。
-            yield return FadeEchoReturn(1f);
-            Restore2004(keepObservation: true);
-            if (player) player.RestoreObservationPose();
-            yield return FadeEchoReturn(0f);
+            dissolve.Release();
+            dissolve = null;
+            echoInProgress = false;
             if (player) player.EndObservation();
             busy = false;
             Mark(KZFlags.EchoFinished);
             Mark(KZFlags.ChapterOneDone);
-            KZHud.Say(21);
+            KZHud.Say(21, 22);
+        }
+
+        private IEnumerator PlayFallbackEcho(bool hasSeat)
+        {
+            // Keep a live fallback for rehearsal scenes without the final take.
+            Debug.LogWarning("七号座演出资源不完整，改用原场内动作。", this);
+            if (player && echoPlayerView)
+                player.Teleport(echoPlayerView.position + Vector3.up * .85f, echoPlayerView.rotation);
+            bool hasRoute = hasSeat && System.Array.TrueForAll(echoRoute, point => point != null);
+            if (hasRoute) performer.BindKey(null, echoRoute[6].position + KZShenYun.SeatOffset);
+            yield return FadeEchoReturn(0f);
+            if (hasRoute)
+                yield return KZShenYunSequence.Echo(performer, null, echoRoute, crowdHeads, echoKey, true);
+            else
+                yield return PlayPlaceholderEcho();
         }
 
         private IEnumerator PlayPlaceholderEcho()
@@ -584,13 +614,17 @@ namespace KongZuo
 
         private void Restore2004(bool keepObservation = false)
         {
+            seatPerformance?.Release();
+            seatPerformance = null;
             if (echoKey != null) echoKey.SetActive(false);
             SetEchoEnvironment(false);
             if (echoInProgress) RenderSettings.fog = originalFog;
-            echoInProgress = false;
             if (stageLamp != null) stageLamp.intensity = originalLampIntensity;
             RenderSettings.ambientLight = originalAmbient;
             if (keepObservation) return;
+            dissolve?.Release();
+            dissolve = null;
+            echoInProgress = false;
             if (player != null) player.EndObservation();
             busy = false;
         }

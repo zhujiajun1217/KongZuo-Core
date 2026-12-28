@@ -16,7 +16,7 @@ MonoBehaviour:
   title: "\u89c2\u4f17\u5385\u65e7\u7167\u7247"
   category: 1
   grip: 0
-  disposition: 0
+  disposition: 1
   inspectionModel: {fileID: 7147071424432178766, guid: 9753b318d10a40fd81511a13eb68e0ca, type: 3}
   longestSide: 0.28
   inspectPosition: {x: -0.14, y: -0.08, z: 0.48}

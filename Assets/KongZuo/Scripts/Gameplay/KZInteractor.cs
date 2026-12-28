@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace KongZuo
 {
-    [DisallowMultipleComponent]
+    [DefaultExecutionOrder(-1), DisallowMultipleComponent]
     public sealed class KZInteractor : MonoBehaviour
     {
         private const string AudienceSeatPrefix = "chinese_yoke-back_armchair_-_the_squire_armchair";
@@ -84,8 +84,15 @@ namespace KongZuo
                 return;
             }
 
-            if (KZHud.TrySkipStoryLine()) return;
             KZInteractable target=ResolveTarget(out var hit,out bool tooFar);
+            // Let the open backstage door take the same E press before the HUD skips a spoken line.
+            if (target && target.action == KZActionKind.BackstageDoor &&
+                KZStoryDirector.Current && KZStoryDirector.Current.CanEnterSecondChapter && KZInput.ConsumeInteract())
+            {
+                target.Interact();
+                return;
+            }
+            if (KZHud.TrySkipStoryLine()) return;
             Focus(target);
             if (KZChapter02Director.Current && KZChapter02Director.Current.CanRecordLock(viewCamera))
                 KZHud.SetHint("[F] 拍摄门锁与划痕");
