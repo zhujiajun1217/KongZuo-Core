@@ -30,7 +30,7 @@ namespace KongZuo
             new Detail(12, "evidence.seatrecord", false, 0.505f, 0.601f),
             new Detail(13, "evidence.ritual", true, 0.490f, 0.797f),
             new Detail(14, "evidence.oldphoto", true, 0.196f, 0.613f),
-            new Detail(15, "evidence.oldphoto", false, 0.560f, 0.872f),
+            new Detail(15, "evidence.stagephoto", false, 0.550f, 0.918f),
             new Detail(24, "c2.portrait", false, 0.680f, 0.204f),
             new Detail(25, "c2.friend", false, 0.769f, 0.248f),
             new Detail(27, "c2.program", true, 0.617f, 0.757f),
@@ -151,21 +151,23 @@ namespace KongZuo
         {
             // Unnumbered clues use the existing item text, without adding new dialogue.
             var item = held.ActiveDefinition;
-            if (point.number == 27)
+            if (point.number == 27 && !KZGameSession.EnsureExists().HasFlag(KZChapter02Flags.Compartment))
             {
+                detailUntil = 0f;
                 held.PerformInspectionAction();
                 return;
             }
             if (point.number != 0)
             {
                 detailUntil = 0f;
-                if (point.number == 40) Say(47, 40);
-                else Say(point.number);
+                if (point.number == 40) PlayInspectionLine(47, 40);
+                else PlayInspectionLine(point.number);
             }
             else
             {
                 detailLine = point.back ? item.backText : item.frontText;
                 if (string.IsNullOrEmpty(detailLine)) return;
+                StopStoryLines();
                 detailLine = detailLine.Replace("\n", " ").Trim();
                 detailUntil = Time.unscaledTime + Mathf.Max(3f, detailLine.Length * .14f);
             }

@@ -228,6 +228,7 @@ namespace KongZuo
                     if(packs==1) return Mathf.Lerp(6,55,t);
                     if(packs==2) return Mathf.Lerp(115,180,t);
                     return Mathf.Lerp(284,381,t);
+                case KZChapter02Motion.HoldPose: return frame;
                 case KZChapter02Motion.Enter: return Mathf.Lerp(55,115,t);
                 case KZChapter02Motion.Approach: return Mathf.Lerp(180,284,t);
                 case KZChapter02Motion.GrabWrist: return Mathf.Lerp(381,427,t);

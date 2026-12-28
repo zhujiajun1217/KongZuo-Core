@@ -273,12 +273,8 @@ namespace KongZuo
                     KZHud.Say(19);
                     break;
                 case KZActionKind.BackstageDoor:
-                    if (!isPrologue && Has(KZFlags.ChapterOneDone) && KZChapter02Progress.HasChapterOneEvidence(session.HasFlag))
-                    {
-                        KZHud.Say(22);
-                        KZHud.ShowPage("后台入口", "关闭这页，进入第二章《人》。",
-                            () => StartCoroutine(EnterSecondChapter()));
-                    }
+                    if (CanEnterSecondChapter)
+                        StartCoroutine(EnterSecondChapter());
                     else KZHud.ShowPage(item.DisplayName,item.body);
                     break;
                 case KZActionKind.Poster:
@@ -426,6 +422,9 @@ namespace KongZuo
             busy = dimming = false;
         }
 
+        internal bool CanEnterSecondChapter => !isPrologue && Has(KZFlags.ChapterOneDone) &&
+            KZChapter02Progress.HasChapterOneEvidence(session.HasFlag);
+
         private IEnumerator EnterSecondChapter()
         {
             if (busy) yield break;
@@ -438,7 +437,7 @@ namespace KongZuo
             if (player != null) player.SetFreezeWalking(true);
             try
             {
-                while (KZHud.HasPendingStoryLine) yield return null;
+                KZHud.BeginMemory();
                 KZAudioFeedback.PlayCue(KZSoundCue.Door);
                 yield return KZTitleTransition.PlayChapterCard(KZSceneNames.ChapterTwo, "第二章 · 人");
             }
@@ -514,11 +513,7 @@ namespace KongZuo
             busy = false;
             Mark(KZFlags.EchoFinished);
             Mark(KZFlags.ChapterOneDone);
-            KZHud.ShowPage("第一章结束 · 座",
-                "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
-                "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
-                "这段记忆并不说明她为何这么做。\n\n" +
-                ChapterOneExitHint, () => KZHud.Say(21));
+            KZHud.Say(21, 22);
         }
 
         private IEnumerator PlayFallbackEcho(bool hasSeat)
