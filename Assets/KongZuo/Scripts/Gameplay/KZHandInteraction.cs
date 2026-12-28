@@ -25,8 +25,6 @@ namespace KongZuo
         // A fixed pocket can reopen a saved item in the scene without collecting it again.
         bool sceneReview;
         internal bool SceneInspection => IsInspecting && !PresentingWorksheet && (!fromBag || sceneReview);
-        internal bool HasReverse => definition && (definition.backImage || !string.IsNullOrWhiteSpace(definition.backText)
-            || !string.IsNullOrEmpty(definition.inspectionAction));
         Vector3 inspectionSize;
 
         // Coordinates are measured from the top left of the visible face, including after a flip.
@@ -301,6 +299,8 @@ namespace KongZuo
                 else KZHud.ShowPage(definition.title,definition.frontText);
                 if(!KZHud.HasReadingPage)throw new InvalidOperationException("此物件尚未提供阅读内容，已恢复原位。");
                 reachedUI=true;
+                if (definition.id == "c2.program")
+                    held.AddComponent<KZProgramLining>().Initialize(this, inspectionSize);
                 MarkSide(false);
             }
             finally

@@ -181,6 +181,8 @@ namespace KongZuo
                     return;
                 }
                 var held = heldReading && IsHeldReading ? KZHandInteraction.Current : null;
+                if (held && !closing && !KZPauseMenu.BlocksInput)
+                    DrawSubtitle(new Rect(32f, h - 57f, 156f, 40f), "F  翻面", Ease(visibility));
                 if (ShowStowHint && !KZPauseMenu.BlocksInput)
                     DrawSubtitle(new Rect(w - 188f, h - 57f, 156f, 40f), "E  收起", Ease(visibility));
                 if (held != null && held.SceneInspection)
@@ -238,7 +240,7 @@ namespace KongZuo
                     if(renderDocument) DrawDocument(area);
                     else if(renderRelic) DrawRelic(area);
                     else DrawJournal(area);
-                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · F 翻面 · R 复位"+(ShowStowHint?"":" · E / Esc 收起"):"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
+                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · R 复位"+(ShowStowHint?"":" · E / Esc 收起"):"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
                     if(!holding&&Button(new Rect(area.xMax-254,area.yMax-58,108,30),textSize>=23?"标准字号":"大字阅读"))
                     {textSize=textSize>=23?19:24;PlayerPrefs.SetInt("KongZuo.UI.TextSize",textSize);}
                     if(!holding&&Button(new Rect(area.xMax-136,area.yMax-58,104,30),reducedMotion?"弱动效":"标准动效"))
@@ -246,7 +248,7 @@ namespace KongZuo
                     GUI.color=color;GUI.enabled=enabled;
                 }
                 // Inventory documents keep the archive beside their inspection hotspots.
-                if (held != null && held.ActiveDefinition.id is "c2.voucher" or "c2.letter" or "c2.program" or "c2.xuNote")
+                if (held != null)
                     DrawInspectionDetails(held, w, h, scale);
                 if (speaking) DrawStoryLine(w,h);
                 else if (exploring) DrawExplorationSubtitle(w,h);

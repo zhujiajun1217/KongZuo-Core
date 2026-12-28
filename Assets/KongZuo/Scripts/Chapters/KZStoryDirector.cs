@@ -59,7 +59,7 @@ namespace KongZuo
                 {
                     if(!Has(KZFlags.Worksheet))return "查看戏楼前资产清点表";
                     if(!Has(KZFlags.Phone))return DelayedExplorationObjective("自由探索戏楼","p.phone","推开戏楼正门，到前厅办公室接听正在响的电话。");
-                    if(!Has(KZFlags.Seat))return DelayedExplorationObjective("自由探索戏楼","p.seat","到观众厅探索第一排七号座位。");
+                    if(!Has(KZFlags.Seat))return DelayedExplorationObjective("自由探索戏楼","p.seat","到观众厅探索");
                     if(!Has(KZFlags.Register))return DelayedExplorationObjective("自由探索戏楼","p.register","去售票口核对1992年的座位登记表。");
                     if(!Has(KZFlags.AnomalyStarted))
                         return DelayedExplorationObjective("自由探索戏楼",Has(KZFlags.AudienceLeft)?"p.return":"p.foyer",
