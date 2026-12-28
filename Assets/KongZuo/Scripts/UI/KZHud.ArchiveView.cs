@@ -67,6 +67,12 @@ namespace KongZuo
                 return;
             }
 
+            DrawGuideMarker(view, w, h);
+        }
+
+        private void DrawGuideMarker(Vector3 view, float w, float h)
+        {
+            if (!guideGlow) guideGlow = Resources.Load<Texture2D>("KZGuideGlow");
             var center=new Vector2(w,h)*.5f;
             var offset=new Vector2((view.x-.5f)*w,(.5f-view.y)*h);
             bool visible=view.z>0&&Mathf.Abs(offset.x)<center.x-40&&Mathf.Abs(offset.y)<center.y-80;
@@ -200,10 +206,11 @@ namespace KongZuo
                     Fill(new Rect(28,26,3,70),Red);
                     GUI.Label(new Rect(45,24,560,28),chapterName,sectionStyle);
                     var exploration=KZExplorationHints.Current;
+                    bool surveyGuide = showHints && DrawSurveyGuide(w, h);
                     if(showHints&&exploration!=null&&exploration.Opacity>0&&!string.IsNullOrEmpty(exploration.Text))
                     {
                         GUI.color=new Color(1,1,1,exploration.Opacity);
-                        DrawGuide(exploration,w,h);
+                        if (!surveyGuide) DrawGuide(exploration,w,h);
                         GUI.Label(new Rect(45,55,620,75),"提示  ·  "+exploration.Text,sectionStyle);
                         GUI.color=color;
                     }
@@ -265,6 +272,18 @@ namespace KongZuo
             }
             finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
         }
+        private bool DrawSurveyGuide(float w, float h)
+        {
+            var checklist = KZMainlineTheatre.Checklist;
+            var camera = KZHandInteraction.Current ? KZHandInteraction.Current.view : null;
+            if (Event.current.type != EventType.Repaint || !camera || checklist == null ||
+                !checklist.TryGuideTarget(out var item, out var point)) return false;
+            DrawGuideMarker(camera.WorldToViewportPoint(point), w, h);
+            GUI.Label(new Rect(45, 85, 620, 29), "清点 · " + KZAssetChecklist.Name(item) + " / " +
+                KZAssetChecklist.Location(item), sectionStyle);
+            return true;
+        }
+
         private bool CanShowExplorationSubtitle => !string.IsNullOrEmpty(explorationSubtitle) &&
             Time.unscaledTime < explorationSubtitleUntil && !IsModal && !KZInventoryUI.IsOpen;
 

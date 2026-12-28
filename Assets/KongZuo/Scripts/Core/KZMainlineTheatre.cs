@@ -10,6 +10,7 @@ namespace KongZuo
         internal static GameObject Instance { get; private set; }
         private static GameObject reality;
         private static GameObject echo;
+        internal static KZAssetChecklist Checklist { get; private set; }
         private static readonly List<Collider> chapterTwoColliders = new();
         private static readonly List<GameObject> chapterTwoBackstage = new();
 
@@ -116,6 +117,7 @@ namespace KongZuo
 
             reality = Instance.transform.Find("Reality2004").gameObject;
             echo = Instance.transform.Find("Echo1992").gameObject;
+            Checklist = new KZAssetChecklist(reality.transform);
             Entrance = System.Array.Find(reality.GetComponentsInChildren<KZInteractable>(true),
                 item => item.action == KZActionKind.FrontDoor);
             // Direct chapter loads bypass the prologue. Keep the entrance open there.
@@ -204,6 +206,7 @@ namespace KongZuo
                 Object.Destroy(Instance);
             }
             Entrance = null;
+            Checklist = null;
             Instance = null;
             reality = null;
             echo = null;
