@@ -32,6 +32,8 @@ namespace KongZuo
             current.RestoreCursor();
         }
         bool heldReading;
+        private bool ShowStowHint => heldReading && pageTitle != null && !closing && IsHeldReading &&
+            !KZHandInteraction.Current.PresentingWorksheet && KZHandInteraction.Current.StowsOnClose;
 
         private string toast = "", pageTitle;
         private Action pageClosed, relicSolved, afterClose;

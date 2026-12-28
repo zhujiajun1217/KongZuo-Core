@@ -87,7 +87,7 @@ public static class KZChapter02Tests
     public static void CommandLine(){SessionState.SetBool(Key+"Batch",true);Run();}
     static readonly System.Collections.Generic.HashSet<AudioClip> observedVoices = new();
     static bool ExitTest => SessionState.GetBool(Key+"Exit",false);
-    static string ReportName => ExitTest ? "chapter-exit-playtest.txt" : SessionState.GetBool(Key+"Voices",false) ? "echo-voice-playtests.txt" : "b2-playtests.txt";
+    static string ReportName => SessionState.GetBool(Key+"Lining",false) ? "program-lining-playtest.txt" : ExitTest ? "chapter-exit-playtest.txt" : SessionState.GetBool(Key+"Voices",false) ? "echo-voice-playtests.txt" : "b2-playtests.txt";
 
     public static void ChapterExitCommandLine()
     {
@@ -99,6 +99,60 @@ public static class KZChapter02Tests
         KZChapter02Debug.SetFreshProgress();
         EditorSceneManager.OpenScene(KZSceneNames.ChapterOnePath);
         EditorApplication.isPlaying=true;
+    }
+
+    public static void LiningCommandLine()
+    {
+        SessionState.SetBool(Key+"Lining",true);
+        VoiceCommandLine();
+    }
+
+    internal static void ClickProgramDetail(KZHandInteraction held)
+    {
+        var hud=Object.FindFirstObjectByType<KZHud>();
+        var points=(System.Array)typeof(KZHud).GetField("details",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
+        var point=points.Cast<object>().Single(p=>(int)p.GetType().GetField("number").GetValue(p)==27);
+        typeof(KZHud).GetMethod("SelectDetail",Private).Invoke(hud,new[]{(object)held,point});
+    }
+
+    static void ExerciseLining()
+    {
+        var lining=hands.HeldModel.GetComponent<KZProgramLining>();
+        Check(lining && lining.transform.Find("可撕内衬"),"paper lining on held model");
+        Vector2 Project(Vector2 uv)
+        {
+            object[] args={uv,Vector2.zero};
+            Check((bool)typeof(KZHandInteraction).GetMethod("ProjectDetail",Private).Invoke(hands,args),"back-cover projection");
+            return (Vector2)args[1];
+        }
+        var start=Project(new Vector2(.82f,.82f));
+        var end=Project(new Vector2(.24f,.34f));
+        void Mouse(EventType type,Vector2 at)
+        {
+            var mouse=new Event { type=type, button=0, mousePosition=at };
+            typeof(KZProgramLining).GetMethod("HandleDrag",Private).Invoke(lining,new object[]{mouse,1f,session});
+        }
+        Check((start-end).sqrMagnitude>1f,"drag endpoints "+start+" -> "+end+" viewport "+Screen.width+"x"+Screen.height);
+        Mouse(EventType.MouseDown,start);
+        Mouse(EventType.MouseDrag,end);
+        Check(!session.HasFlag(KZChapter02Flags.Compartment) && !(bool)typeof(KZProgramLining).GetField("dragging",Private).GetValue(lining),
+            "drag locked before magnifier dialogue");
+        ClickProgramDetail(hands);
+        Check(session.HasFlag("Inspection.c2.program.back.27"),"magnifier unlocks lining");
+        Mouse(EventType.MouseDown,start);
+        Check((bool)typeof(KZProgramLining).GetField("dragging",Private).GetValue(lining),"corner captures mouse");
+        Mouse(EventType.MouseDrag,Vector2.Lerp(start,end,.3f));
+        Check((float)typeof(KZProgramLining).GetField("peel",Private).GetValue(lining)>.2f,"drag curls the mesh");
+        Mouse(EventType.MouseUp,start);
+        Check(!session.HasFlag(KZChapter02Flags.Compartment) && session.FindItem("c2.voucher")==null,"partial tear gives no evidence");
+        Mouse(EventType.MouseDown,start);
+        Mouse(EventType.MouseDrag,end);
+        Mouse(EventType.MouseUp,end);
+        Mouse(EventType.MouseDown,start);
+        Mouse(EventType.MouseDrag,end);
+        Check(session.HasFlag(KZChapter02Flags.Compartment) &&
+            session.Inventory.Count(x=>x.id=="c2.voucher")==1 && session.Inventory.Count(x=>x.id=="c2.letter")==1,
+            "complete drag takes both documents exactly once: "+hands.ActiveDefinition.inspectionAction+" / "+session.HasFlag(KZChapter02Flags.Compartment)+" / "+string.Join(",",session.Inventory.Select(x=>x.id)));
     }
 
     public static void VoiceCommandLine()
@@ -143,6 +197,7 @@ public static class KZChapter02Tests
                 stage=700;
                 deadline=next+120;
             }
+            if (SessionState.GetBool(Key+"Lining",false)) { stage=710; deadline=next+40; }
             if (ExitTest) { stage=108; deadline=next+140; }
             EditorApplication.update+=Tick;
         }
@@ -153,6 +208,7 @@ public static class KZChapter02Tests
             SessionState.SetBool(Key, false);
             SessionState.SetBool(Key+"Prologue", false);
             SessionState.SetBool(Key+"Voices", false);
+            SessionState.SetBool(Key+"Lining", false);
             SessionState.SetBool(Key+"Exit", false);
             string scene=SessionState.GetString(Key+"Scene","");if(!string.IsNullOrEmpty(scene)&&File.Exists(scene))EditorSceneManager.OpenScene(scene);
             if(SessionState.GetBool(Key+"Batch",false))EditorApplication.Exit(SessionState.GetBool(Key+"Pass",false)?0:1);
@@ -381,6 +437,21 @@ public static class KZChapter02Tests
             if(EditorApplication.timeSinceStartup>deadline)throw new TimeoutException("stage="+stage+" read="+readStep+" hand="+hands?.State);
             switch(stage)
             {
+                case 710:
+                    hands=KZHandInteraction.Current;
+                    session=KZGameSession.EnsureExists();
+                    var program=hands.catalog.Find("c2.program");
+                    var book=new KZInventoryRecord{id=program.id,title=program.title,body=program.frontText,category=program.category};
+                    session.AddItem(book);
+                    Check(hands.InspectSaved(book),"inventory opens old program");
+                    stage=711;break;
+                case 711:
+                    if(!hands.IsInspecting)return;
+                    typeof(KZHandInteraction).GetField("flip",Private).SetValue(hands,180f);
+                    stage=712;next=EditorApplication.timeSinceStartup+.8;break;
+                case 712:
+                    ExerciseLining();
+                    passed=true;Finish();break;
                 case 700:
                     d=KZChapter02Director.Current;
                     session=KZGameSession.EnsureExists();
@@ -713,7 +784,7 @@ public static class KZChapter02Tests
                     Check(session.FindItem("c2.program")!=null,"program persists in existing inventory");hands.InspectSaved(session.FindItem("c2.program"));stage++;break;
                 case 9:
                     if(!hands.IsInspecting)return;
-                    typeof(KZHandInteraction).GetField("flip",Private).SetValue(hands,180f);hands.PerformInspectionAction();hands.PerformInspectionAction();
+                    typeof(KZHandInteraction).GetField("flip",Private).SetValue(hands,180f);ClickProgramDetail(hands);hands.PerformInspectionAction();hands.PerformInspectionAction();
                     Check(session.Inventory.Count(x=>x.id=="c2.voucher")==1&&session.Inventory.Count(x=>x.id=="c2.letter")==1,"back pocket from bag adds separate voucher/letter once, retries idempotent");
                     Check(!session.HasFlag(KZChapter02Flags.Voucher)&&!session.HasFlag(KZChapter02Flags.Letter),"acquisition distinct from reading");Close();stage++;break;
                 case 10:if(readStep==0&&(KZHud.IsModal||hands.State!=KZHandState.Idle))return;if(ReadBag("letter"))stage++;break;

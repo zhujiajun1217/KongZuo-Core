@@ -97,7 +97,7 @@ namespace KongZuo
                     authored.SetActive(false);
                     Object.Destroy(authored);
                 }
-                if (scene.name == KZSceneNames.ChapterTwo) UseChapterTwoLayout(Instance);
+                ApplySceneLayout(scene);
                 return;
             }
 
@@ -127,6 +127,15 @@ namespace KongZuo
             Object.DontDestroyOnLoad(Instance);
             SceneManager.sceneLoaded -= ReleaseOutsideMainline;
             SceneManager.sceneLoaded += ReleaseOutsideMainline;
+            ApplySceneLayout(scene);
+        }
+
+        private static Transform StagePhoto => reality ? reality.transform.Find("1992留座戏现场照") : null;
+
+        private static void ApplySceneLayout(Scene scene)
+        {
+            var photo = StagePhoto;
+            if (photo) photo.gameObject.SetActive(scene.name != KZSceneNames.Prologue);
             if (scene.name == KZSceneNames.ChapterTwo) UseChapterTwoLayout(Instance);
         }
 
@@ -134,7 +143,7 @@ namespace KongZuo
 
         internal static KZInteractable EnableStagePhoto()
         {
-            var photo = reality ? reality.transform.Find("1992留座戏现场照") : null;
+            var photo = StagePhoto;
             if (!photo) return null;
             if (!photo.TryGetComponent(out KZInteractable interaction))
             {

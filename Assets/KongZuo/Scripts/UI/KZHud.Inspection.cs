@@ -8,17 +8,20 @@ namespace KongZuo
         readonly struct Detail
         {
             public readonly int number;
-            public readonly string id;
+            public readonly string id, seenFlag;
             public readonly bool back;
             public readonly Vector2 uv;
             public Detail(int number, string id, bool back, float x, float y)
             {
                 this.number = number;
                 this.id = id;
+                seenFlag = number == 27 ? ProgramLiningExamined : $"Inspection.{id}.{(back ? "back" : "front")}.{number}";
                 this.back = back;
                 uv = new Vector2(x, y);
             }
         }
+
+        internal const string ProgramLiningExamined = "Inspection.c2.program.back.27";
 
         static readonly Detail[] details =
         {
@@ -96,6 +99,9 @@ namespace KongZuo
             var item = held.ActiveDefinition;
             float alpha = Ease(visibility);
             var mouse = Event.current;
+            var session = KZGameSession.EnsureExists();
+            if (item.id == "c2.program" && held.ShowingBack && held.HeldModel.TryGetComponent(out KZProgramLining lining))
+                lining.HandleDrag(mouse, scale, session);
             if (mouse.type != EventType.Repaint && mouse.type != EventType.MouseDown) return;
             int nearest = -1;
             float best = 29f * 29f;
@@ -125,10 +131,19 @@ namespace KongZuo
                 bool hover = i == nearest;
                 GUI.color = new Color(1, .96f, .84f, alpha * .79f);
                 GUI.DrawTexture(rect, detailIcon);
-                if (hover)
+                bool seen = session.HasFlag(point.seenFlag) ||
+                    (point.number == 27 && session.HasFlag(KZChapter02Flags.Compartment));
+                if (!seen)
+                {
+                    if (!guideGlow) guideGlow = Resources.Load<Texture2D>("KZGuideGlow");
+                    float pulse = reducedMotion ? .75f : .7f + .2f * Mathf.Sin(Time.unscaledTime * 3f);
+                    GUI.color = new Color(1, .73f, .31f, alpha * (hover ? 1f : pulse));
+                    if (guideGlow) GUI.DrawTexture(new Rect(center.x-23, center.y-23, 46, 46), guideGlow);
+                }
+                if (!seen || hover)
                 {
                     if (!detailHighlight) detailHighlight = CreateDetailIcon(true);
-                    rect.y -= 1.5f;
+                    if (hover) rect.y -= 1.5f;
                     GUI.color = new Color(1, .95f, .76f, alpha);
                     GUI.DrawTexture(rect, detailHighlight);
                 }
@@ -149,12 +164,6 @@ namespace KongZuo
         {
             // Unnumbered clues use the existing item text, without adding new dialogue.
             var item = held.ActiveDefinition;
-            if (point.number == 27 && !KZGameSession.EnsureExists().HasFlag(KZChapter02Flags.Compartment))
-            {
-                detailUntil = 0f;
-                held.PerformInspectionAction();
-                return;
-            }
             if (point.number != 0)
             {
                 detailUntil = 0f;
@@ -169,6 +178,7 @@ namespace KongZuo
                 detailLine = detailLine.Replace("\n", " ").Trim();
                 detailUntil = Time.unscaledTime + Mathf.Max(3f, detailLine.Length * .14f);
             }
+            KZGameSession.EnsureExists().TryAddFlag(point.seenFlag);
         }
     }
 }
