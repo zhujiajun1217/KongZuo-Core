@@ -22,6 +22,10 @@ namespace KongZuo
         public AudioSource echoAudio;
         public ParticleSystem smoke;
         public KZChapter02Evidence eastLock;
+        public KZInteractable MirrorInteraction { get; private set; }
+        KZInteractable mirrorLatch;
+        Collider mirrorCollider;
+        bool compartmentPlaying, mirrorPlaying;
         public KZChapter02Evidence[] evidence;
         internal const string DefaultPhotoFile = "Chapter02-east-lock.png";
         public string photoFile = DefaultPhotoFile;
@@ -51,6 +55,7 @@ namespace KongZuo
         Coroutine sequence;
         bool busy, replay, echoRunning, eastEcho, endingScheduled;
         bool gateClosedForEcho;
+        AudioSource echoVoice;
         bool echoTheatreActive, fogBeforeEcho;
         Color ambientBeforeEcho;
         readonly List<Renderer> hiddenRealityRenderers = new();
@@ -106,6 +111,8 @@ namespace KongZuo
             }
             // Started flags describe an interrupted performance, never a permanent lock.
             session.RemoveFlag(KZChapter02Flags.ArgumentStarted);session.RemoveFlag(KZChapter02Flags.EastStarted);
+            ConfigureMirror();
+            AddWardrobeColliders();
             Reconcile();RestoreProps();
             if (entry != null)
             {
@@ -118,10 +125,84 @@ namespace KongZuo
             }
             if(Has(KZChapter02Flags.Photo)&&!File.Exists(PhotoPath)&&!Has(KZChapter02Flags.Done))session.RemoveFlag(KZChapter02Flags.Photo);
             if(Has(KZChapter02Flags.Done)){EndingVisible=true;player.SetFreezeWalking(true);return;}
-            if(session.TryAddFlag(KZChapter02Flags.Started))KZHud.ShowPage("第二章 · 人","先到舞台右侧通道调查维修工具箱，取得2004年的临时维修钥匙，再返回左侧打开后台工作门。\n\n普通工作区开放；档案室、配电室和地下楼梯仍然关闭。\n\n用屏幕中心的小点对准物件，出现提示后按 E 调查。拿起物件打开检视即记录正面内容，F 翻面查看背面或记录门锁，长按 B 打开背包，Tab 调查笔记。");
-            else if (Has(KZChapter02Flags.Key) && !Has(KZChapter02Flags.Done))
+            bool firstVisit = session.TryAddFlag(KZChapter02Flags.Started);
+            if (!firstVisit && Has(KZChapter02Flags.Key) && !Has(KZChapter02Flags.Done))
                 KZHud.ShowToast("维修钥匙已在背包中。" + (Has(KZChapter02Flags.Open) ? "继续查看当前调查目标。" : "对准后台工作门按 E 开门。"), 7);
         }
+        void ConfigureMirror()
+        {
+            var cue = Array.Find(evidence, item => item && item.evidenceId == "latch");
+            if (!cue || !cue.TryGetComponent(out mirrorLatch)) return;
+            var target = new GameObject("破镜检视");
+            target.transform.SetParent(transform, true);
+            target.transform.position = cue.transform.position + new Vector3(-.12f, .03f, -.31f);
+            var box = target.AddComponent<BoxCollider>();
+            box.size = new Vector3(.19f, .62f, .49f);
+            mirrorCollider = box;
+            MirrorInteraction = target.AddComponent<KZInteractable>();
+            MirrorInteraction.action = KZActionKind.ChapterTwo;
+            MirrorInteraction.displayName = "破镜";
+            MirrorInteraction.interactionDistance = mirrorLatch.interactionDistance;
+            MirrorInteraction.interactionCollider = box;
+            MirrorInteraction.blocksWalking = false;
+            MirrorInteraction.RefreshCollisionPolicy();
+            var clue = target.AddComponent<KZChapter02Evidence>();
+            clue.evidenceId = "mirror";
+            clue.director = this;
+            RefreshMirror();
+        }
+
+        IEnumerator InspectMirror()
+        {
+            mirrorPlaying = true;
+            KZHud.Say(26);
+            while (KZHud.IsStoryLinePending(26)) yield return null;
+            Mark(KZChapter02Flags.Mirror);
+            mirrorPlaying = false;
+            RefreshMirror();
+        }
+
+        void RefreshMirror()
+        {
+            if (!mirrorLatch) return;
+            bool inspected = Has(KZChapter02Flags.Mirror) || Has(KZChapter02Flags.Latch) || Has(KZChapter02Flags.Cache);
+            mirrorLatch.enabled = inspected;
+            var hit = mirrorLatch.interactionCollider ? mirrorLatch.interactionCollider : mirrorLatch.GetComponent<Collider>();
+            if (hit) hit.enabled = inspected;
+            MirrorInteraction.enabled = !inspected;
+            mirrorCollider.enabled = !inspected;
+            if (inspected) mirrorLatch.RefreshCollisionPolicy();
+        }
+
+        void AddWardrobeColliders()
+        {
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+            foreach (var wardrobe in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (wardrobe.name != "Wardrobe2004") continue;
+                foreach (Transform group in wardrobe)
+                {
+                    if (group.name.StartsWith("衣箱", StringComparison.Ordinal))
+                    {
+                        foreach (var mesh in group.GetComponentsInChildren<MeshFilter>())
+                        {
+                            if (!mesh.sharedMesh || mesh.GetComponent<Collider>()) continue;
+                            if (mesh.name is not ("乌木" or "红酸枝" or "朱漆")) continue;
+                            mesh.gameObject.AddComponent<MeshCollider>().sharedMesh = mesh.sharedMesh;
+                        }
+                    }
+                    else if (group.Find("雕漆衣柜") is Transform cabinet &&
+                             cabinet.TryGetComponent(out MeshFilter mesh) && mesh.sharedMesh && !cabinet.GetComponent<Collider>())
+                    {
+                        var box = cabinet.gameObject.AddComponent<BoxCollider>();
+                        box.center = mesh.sharedMesh.bounds.center;
+                        box.size = mesh.sharedMesh.bounds.size;
+                    }
+                }
+                return;
+            }
+        }
+
         void Progressed(string flag){if(flag.StartsWith("C2.",StringComparison.Ordinal)){idleSeconds=0;hintStage=0;if(hintLight!=null)hintLight.enabled=false;}}
         void Reconcile()
         {
@@ -142,9 +223,21 @@ namespace KongZuo
         {
             var held=KZHandInteraction.Current;
             if(action!="c2.program.compartment"||held==null||held.ActiveDefinition==null||held.ActiveDefinition.id!="c2.program"||!held.ShowingBack)return;
-            if(Has(KZChapter02Flags.Compartment)){KZHud.ShowToast("夹层里的东西已经收好了，可以在背包重看。");return;}
-            Mark(KZChapter02Flags.Compartment);AddDocument("voucher");AddDocument("letter");
-            KZAudioFeedback.PlayCue(KZSoundCue.Paper);KZHud.ShowToast("封底口袋打开：购票凭证、未寄出的信已分别收入背包。关闭节目册后，长按 B 阅读。",8);
+            if (Has(KZChapter02Flags.Compartment) || compartmentPlaying) return;
+            StartCoroutine(OpenProgramCompartment());
+        }
+
+        IEnumerator OpenProgramCompartment()
+        {
+            compartmentPlaying = true;
+            KZHud.PlayInspectionLine(27);
+            while (KZHud.IsStoryLinePending(27)) yield return null;
+            compartmentPlaying = false;
+            Mark(KZChapter02Flags.Compartment);
+            AddDocument("voucher");
+            AddDocument("letter");
+            KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+            KZHud.ShowInspectionNotice("未寄出的信、购票凭证已收入背包。");
         }
         void Update()
         {
@@ -207,7 +300,7 @@ namespace KongZuo
             if(!Has(KZChapter02Flags.Key))return "从舞台上走到右侧通道，木梯顶部的维修工具箱里有2004年临时维修钥匙。";
             if(!Has(KZChapter02Flags.Open))return "用维修钥匙打开侧台到后台的普通工作门。";
             if(!Has(KZChapter02Flags.Program))return "化妆间已有主化妆台：右抽屉便签可翻面。墙镜右边铜扣向右拨，再打开小背板取出节目册；便签不是硬性前提。";
-            if(!Has(KZChapter02Flags.Compartment))return "长按 B，取出旧节目册，F 翻至封底，点击‘揭开封底夹层’。";
+            if(!Has(KZChapter02Flags.Compartment))return "长按 B，取出旧节目册，F 翻至封底，点击封底上的放大镜。";
             if(!Has(KZChapter02Flags.Voucher)||!Has(KZChapter02Flags.Letter))return "背包分别取出购票凭证、未寄信；打开即记录正面内容，看完直接收纳即可。";
             if(!Has(KZChapter02Flags.Argument))return "主动检查化妆台桌角旧红线。背面路费账不是残响硬性条件。";
             if(!Has(KZChapter02Flags.Identity)||!Has(KZChapter02Flags.Friend))return "化妆间镜旁的旧剧照与生活合照，翻面确认姓名；打开检视和翻面都会自动记录。";
@@ -223,7 +316,7 @@ namespace KongZuo
             string id=item.evidenceId;
             if(id=="gate")
             {
-                if(!Has(KZChapter02Flags.Key)){KZAudioFeedback.PlayCue(KZSoundCue.Latch);KZHud.ShowToast("普通维修锁。临时维修钥匙在舞台右侧通道工具箱，找到后返回这扇门。");return;}
+                if(!Has(KZChapter02Flags.Key)){KZAudioFeedback.PlayCue(KZSoundCue.Latch);KZHud.Say(23);KZHud.ShowToast("普通维修锁。临时维修钥匙在舞台右侧通道工具箱，找到后返回这扇门。");return;}
                 if(Has(KZChapter02Flags.Open)){KZHud.ShowToast("普通工作区已开放。档案室、配电室和地下楼梯仍然关闭。");return;}
                 sequence=StartCoroutine(OpenGate());return;
             }
@@ -232,8 +325,14 @@ namespace KongZuo
                 if(session.TryAddFlag(KZChapter02Flags.Drawer)) KZAudioFeedback.PlayCue(KZSoundCue.Drawer);
                 RestoreProps();
                 KZHud.ShowToast("[木轨摩擦] 右抽屉里露出一张便签，可以拿起翻面。");return;}
+            if (id == "mirror")
+            {
+                if (!mirrorPlaying && !Has(KZChapter02Flags.Mirror)) StartCoroutine(InspectMirror());
+                return;
+            }
             if(id=="latch")
             {
+                if (!Has(KZChapter02Flags.Mirror) && !Has(KZChapter02Flags.Latch) && !Has(KZChapter02Flags.Cache)) return;
                 if(session.TryAddFlag(KZChapter02Flags.Latch)) KZAudioFeedback.PlayCue(KZSoundCue.Latch);
                 RestoreProps();
                 KZHud.ShowToast("[铜扣轻响] 铜扣已经向右拨开。现在可以打开镜背小背板。");return;}
@@ -250,19 +349,23 @@ namespace KongZuo
                 if(!progress.CoreReady){KZHud.ShowToast("先核对人物身份、凭证、争执、工作服纸条和戏箱钥匙用途。");return;}
                 if(!Has(KZChapter02Flags.East))
                 {
-                    KZHud.ShowPage("东侧工作门 · 2004","门内侧的门闩和旧痕迹，让周围的声音慢了下来。",()=>BeginEcho(true));
                     KZHud.Say(36);
+                    BeginEcho(true);
                 }
                 else
                 {
-                    KZHud.ShowPage("门锁与划痕 · 2004","门锁和门把手旁留有旧划痕。那段记忆中，她曾从里面尝试开门。\n\n现有证据没有说明谁锁了门，也没有说明她最终去了哪里。\n\n关闭检视后，对准真实门锁按 F，用清点相机记录。",()=>{Mark(KZChapter02Flags.Lock);if(Has(KZChapter02Flags.Photo))ShowConclusion();});
-                    if (!Has(KZChapter02Flags.Photo)) KZHud.Say(39);
+                    session.RecordReadFile("门锁与划痕 · 2004",
+                        "门锁和门把手旁留有旧划痕。那段记忆中，她曾从里面尝试开门。\n\n现有证据没有说明谁锁了门，也没有说明她最终去了哪里。");
+                    Mark(KZChapter02Flags.Lock);
+                    if (Has(KZChapter02Flags.Photo)) ShowConclusion();
+                    else KZHud.Say(43);
                 }
                 return;
             }
             var doc=data.Find(id);if(doc==null){KZHud.ShowToast("此处资料未配置。");return;}
             if(!KZHud.IsHeldReading) KZAudioFeedback.PlayCue(id=="maintenance"?KZSoundCue.Key:KZSoundCue.Paper);
             KZHud.ShowPage(doc.title,doc.front);
+            if (id == "life") KZHud.Say(28);
         }
         IEnumerator OpenGate()
         {
@@ -352,9 +455,12 @@ namespace KongZuo
             {
                 // Capture/freeze the player before switching off the current era floor.
                 player.BeginObservation();
+                if (east && !replay)
+                    while (KZHud.HasPendingStoryLine) yield return null;
                 yield return FadeEcho(1f);
                 gateClosedForEcho = true;
                 RestoreGatePose();
+                yield return HoldEchoBlackout();
                 EnterEchoTheatre();
                 actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
                 echoLight.enabled=true;
@@ -371,19 +477,40 @@ namespace KongZuo
                     }
                     Subtitle = spoken ? beat.subtitle?.Trim() ?? "" : "";
                     if (Subtitle.Length > 0) Transcript += Subtitle + "\n";
-                    actors.BeginBeat(beat.motion, beat.audio == null || echoAudio == null);
-                    if(beat.audio!=null&&echoAudio!=null)echoAudio.PlayOneShot(beat.audio);
+                    bool reflection = !east && beat.speaker == "林砚" && !replay;
+                    actors.BeginBeat(beat.motion, !beat.audio || reflection);
                     float duration = Mathf.Max(.1f, beat.seconds);
-                    for (float t = 0; t < duration;)
+                    if (reflection)
+                    {
+                        KZHud.Say(31);
+                        Subtitle = "";
+                        while (KZHud.HasPendingStoryLine) yield return null;
+                        continue;
+                    }
+                    bool voiced = spoken && beat.audio;
+                    if (voiced) PlayEchoVoice(beat.audio);
+                    else if (beat.audio && echoAudio) echoAudio.PlayOneShot(beat.audio);
+                    for (float t = 0f; Paused || t < duration || (voiced && echoVoice.isPlaying);)
                     {
                         if (!Paused)
                         {
-                            t += Time.deltaTime;
+                            if (Subtitle.Length > 0 &&
+                                ((voiced && !echoVoice.isPlaying) || KZInput.ConsumeInteract()))
+                            {
+                                Subtitle = "";
+                                if (voiced) StopEchoVoice();
+                            }
+                            if (t < duration)
+                            {
+                                t += Time.deltaTime;
+                                actors.Animate(beat.motion, Mathf.Clamp01(t / duration), duration);
+                            }
                             if (east) EastFireTime += Time.deltaTime;
-                            actors.Animate(beat.motion, Mathf.Clamp01(t / duration), duration);
                         }
                         yield return null;
                     }
+                    Subtitle = "";
+                    if (voiced) StopEchoVoice();
                 }
                 yield return FadeEcho(1f);
                 RestoreEchoView();
@@ -444,6 +571,15 @@ namespace KongZuo
             hiddenRealityLights.Clear();
         }
 
+        IEnumerator HoldEchoBlackout()
+        {
+            for (float remaining = .18f; remaining > 0f;)
+            {
+                if (!Paused) remaining -= Time.unscaledDeltaTime;
+                yield return null;
+            }
+        }
+
         IEnumerator FadeEcho(float target)
         {
             float start = EchoBlackout;
@@ -470,8 +606,33 @@ namespace KongZuo
             Subtitle = "";
         }
 
+        void PlayEchoVoice(AudioClip clip)
+        {
+            if (!echoVoice)
+            {
+                echoVoice = gameObject.AddComponent<AudioSource>();
+                echoVoice.playOnAwake = false;
+                echoVoice.spatialBlend = 0f;
+                if (echoAudio)
+                {
+                    echoVoice.volume = echoAudio.volume;
+                    echoVoice.outputAudioMixerGroup = echoAudio.outputAudioMixerGroup;
+                }
+            }
+            echoVoice.clip = clip;
+            echoVoice.Play();
+        }
+
+        void StopEchoVoice()
+        {
+            if (!echoVoice) return;
+            echoVoice.Stop();
+            echoVoice.clip = null;
+        }
+
         void CleanupEcho()
         {
+            StopEchoVoice();
             EchoBlackout = 0f;
             RestoreEchoView();
             if(player!=null)player.EndObservation();
@@ -481,7 +642,13 @@ namespace KongZuo
             Subtitle="";busy=echoRunning=Paused=SkipConfirmation=false;sequence=null;idleSeconds=0;
         }
         public void TogglePause(){if(!IsEcho)return;Paused=!Paused;SkipConfirmation=false;SetPauseAudio();}
-        void SetPauseAudio(){if(echoAudio!=null){if(Paused)echoAudio.Pause();else echoAudio.UnPause();}if(smoke!=null){if(Paused)smoke.Pause();else if(eastEcho && echoTheatreActive && EastFireTime > 0f)smoke.Play();}Cursor.lockState=Paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=Paused;}
+        void SetPauseAudio(){
+            if (echoVoice && echoVoice.clip)
+            {
+                if (Paused) echoVoice.Pause();
+                else echoVoice.UnPause();
+            }
+            if(echoAudio!=null){if(Paused)echoAudio.Pause();else echoAudio.UnPause();}if(smoke!=null){if(Paused)smoke.Pause();else if(eastEcho && echoTheatreActive && EastFireTime > 0f)smoke.Play();}Cursor.lockState=Paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=Paused;}
         public void RequestSkip(){if(!IsEcho)return;Paused=SkipConfirmation=true;SetPauseAudio();}
         public void ConfirmSkip()
         {
@@ -490,16 +657,38 @@ namespace KongZuo
         }
         void EchoSummary(bool east)
         {
-            string body=east?"约20:15，沈芸从后台通廊内侧冲向东门。她试图开门，敲门求救，门没有打开。残响在此中断。\n\n回到2004年后，必须重新检视门锁，并用清点相机记录。":
-                "他抓住她手腕，她立即挣开；他挡在门口，后续动作未显现。\n\n“不能现在走”是阻拦离开，还是另有时间安排？现有片段不足以下结论。";
-            if(!east&&Has(KZChapter02Flags.Xu))body+="\n\n纸条说要一起走，可他刚才还是抓住了她。那段争执还缺一截。";
-            if (east && !replay && !Has(KZChapter02Flags.East)) KZHud.Say(37, 38);
-            KZHud.ShowPage(east?"残响中断 · 东门":"残响回顾 · 尚未完整",body,()=>{Mark(east?KZChapter02Flags.East:KZChapter02Flags.Argument);replay=false;idleSeconds=0;});
+            var flag = east ? KZChapter02Flags.East : KZChapter02Flags.Argument;
+            bool first = !replay && !Has(flag);
+            Mark(flag);
+            replay = false;
+            idleSeconds = 0f;
+            if (!first) return;
+            if (east) KZHud.Say(37, 38);
+            else KZHud.Say(32, 33);
         }
         public void ExitReplay(){if(!IsReplay)return;if(sequence!=null)StopCoroutine(sequence);CleanupEcho();replay=false;}
         public void Interrupt(){if(sequence!=null)StopCoroutine(sequence);CleanupEcho();replay=false;RestoreProps();}
+        internal bool CanRecordLock(Camera cam) => session != null && Has(KZChapter02Flags.East) &&
+            Has(KZChapter02Flags.Lock) && !Has(KZChapter02Flags.Photo) && LookingAtLock(cam);
+
         bool LookingAtLock(Camera cam)
-        {return cam!=null&&Physics.Raycast(cam.transform.position,cam.transform.forward,out RaycastHit hit,eastLock.GetComponent<KZInteractable>().interactionDistance,~0,QueryTriggerInteraction.Ignore)&&hit.collider.GetComponentInParent<KZChapter02Evidence>()==eastLock;}
+        {
+            if (!cam || !eastLock || !eastLock.TryGetComponent(out KZInteractable target)) return false;
+            var collider = target.interactionCollider;
+            if (!collider) return false;
+            var bounds = collider.bounds;
+            var aim = new Bounds(bounds.center + Vector3.up * .14f,
+                bounds.size + new Vector3(.22f, .46f, .23f));
+            var ray = new Ray(cam.transform.position, cam.transform.forward);
+            if (!aim.IntersectRay(ray, out float distance) || distance > target.interactionDistance + .35f)
+                return false;
+
+            if (!Physics.Raycast(ray, out var hit, distance, ~0, QueryTriggerInteraction.Ignore))
+                return true;
+            return hit.collider.transform.IsChildOf(player.transform) ||
+                   hit.collider.transform.IsChildOf(eastLock.transform) ||
+                   aim.Contains(hit.point);
+        }
         IEnumerator RecordPhoto()
         {
             busy=true;player.SetFreezeWalking(true);KZHud.CaptureHidden=true;yield return null;
@@ -519,13 +708,39 @@ namespace KongZuo
             }
             catch(Exception e){Debug.LogWarning("[第二章] 门锁照片保存失败："+e.Message);KZHud.ShowToast("照片未保存，请对准门锁再按 F 重试。");}
             finally{if(image!=null)Destroy(image);cam.aspect=aspect;RenderTexture.active=previous;if(target!=null)RenderTexture.ReleaseTemporary(target);KZHud.CaptureHidden=false;player.SetFreezeWalking(false);busy=false;sequence=null;}
-            if(saved){KZAudioFeedback.PlayCue(KZSoundCue.Paper);ShowConclusion();}
+            if (saved)
+            {
+                KZAudioFeedback.PlayCue(KZSoundCue.Paper);
+                ShowConclusion();
+            }
         }
         void ShowConclusion()
         {
             if(!progress.CanFinish||Has(KZChapter02Flags.Done)||endingScheduled)return;
-            endingScheduled=true;KZHud.ShowPage("结案笔记 · 尚未结案","已确认：女子是沈芸。她购买了临槐到江州23:40的离镇凭证，但是否登车仍未知。许承山纸条约十一点后门会合、一同去车站。周明生铜钥匙与旧戏箱有用途关联。\n\n约20:15，她从通廊内侧尝试打开东门，当时门没有打开。门锁与旧划痕已拍照记录。\n\n未解：门为什么没有打开？她最终去了哪里？现有材料没有揭示锁门者或起火原因。",()=>
-            {endingScheduled=false;if(!progress.CanFinish)return;Mark(KZChapter02Flags.Done);EndingVisible=true;player.SetFreezeWalking(true);});
+            endingScheduled = true;
+            busy = true;
+            player.SetFreezeWalking(true);
+            sequence = StartCoroutine(PlayConclusion());
+        }
+
+        IEnumerator PlayConclusion()
+        {
+            KZHud.Say(44, 45);
+            yield return null;
+            while (KZHud.IsStoryLinePending(44) || KZHud.IsStoryLinePending(45))
+                yield return null;
+
+            sequence = null;
+            endingScheduled = false;
+            busy = false;
+            if (!progress.CanFinish)
+            {
+                player.SetFreezeWalking(false);
+                yield break;
+            }
+            session.RecordReadFile("结案笔记 · 尚未结案","已确认：女子是沈芸。她购买了临槐到江州23:40的离镇凭证，但是否登车仍未知。许承山纸条约十一点后门会合、一同去车站。周明生铜钥匙与旧戏箱有用途关联。\n\n约20:15，她从通廊内侧尝试打开东门，当时门没有打开。门锁与旧划痕已拍照记录。\n\n未解：门为什么没有打开？她最终去了哪里？现有材料没有揭示锁门者或起火原因。");
+            Mark(KZChapter02Flags.Done);
+            EndingVisible = true;
         }
         public void SetHypothesis(int value)
         {
@@ -555,7 +770,7 @@ namespace KongZuo
         void OnDisable()
         {
             KZHandInteraction.InspectionActionRequested-=InspectionAction;if(session!=null)session.FlagAdded-=Progressed;
-            Interrupt();KZHud.CaptureHidden=false;EndingVisible=false;if(player!=null)player.SetFreezeWalking(false);if(Current==this)Current=null;
+            Interrupt();endingScheduled=false;KZHud.CaptureHidden=false;EndingVisible=false;if(player!=null)player.SetFreezeWalking(false);if(Current==this)Current=null;
         }
     }
 }

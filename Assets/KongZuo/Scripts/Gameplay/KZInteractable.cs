@@ -6,7 +6,7 @@ namespace KongZuo
     {
         Worksheet, FrontDoor, Phone, Seat07, Register, Program,
         Ritual, OldPhoto, Ticket, SeatRecord, BackstageDoor, Poster,
-        WorkRecord, RelicDecision, ChapterTwo
+        WorkRecord, RelicDecision, ChapterTwo, StagePhoto
     }
 
     [DisallowMultipleComponent]

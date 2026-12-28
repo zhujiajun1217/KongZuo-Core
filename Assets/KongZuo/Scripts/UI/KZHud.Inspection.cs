@@ -8,49 +8,59 @@ namespace KongZuo
         readonly struct Detail
         {
             public readonly int number;
-            public readonly string id, line;
+            public readonly string id;
             public readonly bool back;
             public readonly Vector2 uv;
-            public Detail(int number, string id, bool back, float x, float y, string line)
+            public Detail(int number, string id, bool back, float x, float y)
             {
                 this.number = number;
                 this.id = id;
                 this.back = back;
                 uv = new Vector2(x, y);
-                this.line = line;
             }
         }
 
         static readonly Detail[] details =
         {
-            new Detail(1, "evidence.register", false, 0.864f, 0.343f, "这些名字都严重受潮，看不清了......"),
-            new Detail(2, "evidence.register", false, 0.759f, 0.658f, "这一行被人反复描过，唯独七号空着"),
-            new Detail(8, "evidence.program", false, 0.680f, 0.405f, "凭空出现的节目单...怎么可能会有这种事？"),
-            new Detail(9, "evidence.program", true, 0.740f, 0.884f, "这里究竟发生过什么?"),
-            new Detail(11, "evidence.ticket", false, 0.719f, 0.642f, "“七号座未售”？可为什么她会坐在七号座上 ..."),
-            new Detail(12, "evidence.seatrecord", false, 0.505f, 0.601f, "“中央座位不可坐人”，看来她违反了这条规则"),
-            new Detail(13, "evidence.ritual", true, 0.490f, 0.797f, "“活人占座，死人带走”，她坐的是死人的位置？"),
-            new Detail(14, "evidence.oldphoto", true, 0.196f, 0.613f, "周明生，留座戏就是为他开的"),
-            new Detail(15, "evidence.oldphoto", false, 0.560f, 0.872f, "这张照片是在观众厅拍的...这个红色的包是..."),
-            new Detail(23, "c2.portrait", false, 0.680f, 0.204f, "这个人 ...跟刚刚看到的人长得好像"),
-            new Detail(24, "c2.friend", false, 0.769f, 0.248f, "又是她"),
-            new Detail(26, "c2.program", true, 0.617f, 0.757f, "这里面好像夹着什么... 拿出来看看"),
-            new Detail(27, "c2.life", false, 0.207f, 0.494f, "这应该也是她的东西，真是无处不在"),
-            new Detail(28, "c2.voucher", false, 0.768f, 0.428f, "买了当晚的车票，她要离开临槐镇？"),
-            new Detail(29, "c2.letter", false, 0.169f, 0.322f, "这封信没写完，应该是写给与她合照的那名女子的"),
-            new Detail(32, "c2.label", true, 0.462f, 0.601f, "许承山，他是当年的木工复核"),
-            new Detail(33, "c2.xuNote", false, 0.165f, 0.171f, "这是许承山写给她的信，芸...当年失踪的女演员也叫这个名字"),
-            new Detail(34, "c2.xuNote", false, 0.465f, 0.638f, "他跟她约好一起去车站，可为什么又去阻拦她？"),
-            new Detail(0, "evidence.workrecord", false, 0.814f, 0.296f, null),
-            new Detail(0, "c2.hint", false, 0.510f, 0.480f, null),
-            new Detail(0, "c2.hint", true, 0.509f, 0.377f, null),
-            new Detail(0, "c2.maintenance", false, 0.340f, 0.500f, null),
-            new Detail(0, "c2.portrait", true, 0.500f, 0.500f, null),
+            new Detail(1, "evidence.register", false, 0.864f, 0.343f),
+            new Detail(2, "evidence.register", false, 0.759f, 0.658f),
+            new Detail(8, "evidence.program", false, 0.680f, 0.405f),
+            new Detail(9, "evidence.program", true, 0.740f, 0.884f),
+            new Detail(11, "evidence.ticket", false, 0.719f, 0.642f),
+            new Detail(12, "evidence.seatrecord", false, 0.505f, 0.601f),
+            new Detail(13, "evidence.ritual", true, 0.490f, 0.797f),
+            new Detail(14, "evidence.oldphoto", true, 0.196f, 0.613f),
+            new Detail(15, "evidence.oldphoto", false, 0.560f, 0.872f),
+            new Detail(24, "c2.portrait", false, 0.680f, 0.204f),
+            new Detail(25, "c2.friend", false, 0.769f, 0.248f),
+            new Detail(27, "c2.program", true, 0.617f, 0.757f),
+            new Detail(28, "c2.life", false, 0.207f, 0.494f),
+            new Detail(29, "c2.voucher", false, 0.768f, 0.428f),
+            new Detail(30, "c2.letter", false, 0.169f, 0.322f),
+            new Detail(34, "c2.label", true, 0.462f, 0.601f),
+            new Detail(40, "c2.xuNote", false, 0.165f, 0.171f),
+            new Detail(41, "c2.xuNote", false, 0.465f, 0.638f),
+            new Detail(0, "evidence.workrecord", false, 0.814f, 0.296f),
+            new Detail(0, "c2.hint", false, 0.510f, 0.480f),
+            new Detail(0, "c2.hint", true, 0.509f, 0.377f),
+            new Detail(0, "c2.maintenance", false, 0.340f, 0.500f),
         };
 
         Texture2D detailIcon, detailHighlight;
         string detailLine;
         float detailUntil;
+
+        internal static void ShowInspectionNotice(string message)
+        {
+            if (!current) return;
+            if (!IsHeldReading || current.closing)
+            {
+                ShowToast(message, 6f);
+                return;
+            }
+            current.detailLine = message;
+            current.detailUntil = Time.unscaledTime + 6f;
+        }
 
         // Antialiased outline, without depending on a symbol font or an extra material.
         static Texture2D CreateDetailIcon(bool highlight = false)
@@ -141,12 +151,26 @@ namespace KongZuo
         {
             // Unnumbered clues use the existing item text, without adding new dialogue.
             var item = held.ActiveDefinition;
-            detailLine = point.line ?? (point.back ? item.backText : item.frontText);
-            if (string.IsNullOrEmpty(detailLine)) return;
-            if (point.line == null) detailLine = detailLine.Replace("\n", " ").Trim();
-            detailUntil = Time.unscaledTime + Mathf.Max(3f, detailLine.Length * .14f);
-            if (point.number == 26 && !KZGameSession.EnsureExists().HasFlag(KZChapter02Flags.Compartment))
+            if (point.number == 27 && !KZGameSession.EnsureExists().HasFlag(KZChapter02Flags.Compartment))
+            {
+                detailUntil = 0f;
                 held.PerformInspectionAction();
+                return;
+            }
+            if (point.number != 0)
+            {
+                detailUntil = 0f;
+                if (point.number == 40) PlayInspectionLine(47, 40);
+                else PlayInspectionLine(point.number);
+            }
+            else
+            {
+                detailLine = point.back ? item.backText : item.frontText;
+                if (string.IsNullOrEmpty(detailLine)) return;
+                StopStoryLines();
+                detailLine = detailLine.Replace("\n", " ").Trim();
+                detailUntil = Time.unscaledTime + Mathf.Max(3f, detailLine.Length * .14f);
+            }
         }
     }
 }

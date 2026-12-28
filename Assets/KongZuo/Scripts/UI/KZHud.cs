@@ -70,6 +70,7 @@ namespace KongZuo
         private void OnDisable()
         {
             CancelPhoneCall();
+            StopStoryLines();
             RestoreCursor();
         }
         private void OnDestroy()
@@ -206,7 +207,11 @@ namespace KongZuo
 
         private void Update()
         {
-            if (KZPauseMenu.BlocksInput) return;
+            if (KZPauseMenu.BlocksInput)
+            {
+                PauseStoryVoice();
+                return;
+            }
             if (PhonePlaying)
             {
                 UpdatePhoneCall();
@@ -214,7 +219,7 @@ namespace KongZuo
             }
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f);
             if (DetailSubtitleVisible && CanShowStoryLine) detailUntil += Time.unscaledDeltaTime;
-            UpdateStoryLine(dt);
+            UpdateStoryLine(Time.unscaledDeltaTime);
             contentAge += dt;
             bool active = pageTitle != null || journalOpen || relicOpen;
             float duration = reducedMotion ? .10f : (closing ? .22f : .38f);

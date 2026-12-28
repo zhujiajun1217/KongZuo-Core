@@ -28,8 +28,8 @@ namespace KongZuo
         public void ToggleAlignment()
         {
             if(session==null)session=KZGameSession.EnsureExists();
-            if(session.HasFlag(KZFlags.PhotoAligned))return;
-            if(!session.HasFlag(KZFlags.Photo)||!session.HasFlag(KZFlags.Ticket))return;
+            if(session.HasFlag(KZFlags.PhotoAligned) || KZHud.IsStoryLinePending(16) || KZHud.IsStoryLinePending(17))return;
+            if(!session.HasFlag(KZFlags.Photo)||!session.HasFlag(KZFlags.StagePhoto))return;
             if(KZHud.IsModal||KZHandInteraction.BlocksWorld||KZInventoryUI.IsOpen)return;
             active=!active;IsAnyActive=active;hold=0;presentation=0;
             if(active)KZHandInteraction.Current?.BeginPhotoReference();
@@ -53,7 +53,7 @@ namespace KongZuo
         private void Update()
         {
             if (session.HasFlag(KZFlags.PhotoAligned)) return;
-            if (!session.HasFlag(KZFlags.Photo) || !session.HasFlag(KZFlags.Ticket)) return;
+            if (!session.HasFlag(KZFlags.Photo) || !session.HasFlag(KZFlags.StagePhoto)) return;
             if (KZStoryDirector.Current == null || KZStoryDirector.Current.isPrologue ||
                 KZStoryDirector.Current.IsBusy || KZHud.IsModal || KZHandInteraction.BlocksWorld || KZInventoryUI.IsOpen) return;
 
@@ -81,8 +81,6 @@ namespace KongZuo
             IsAnyActive = false;
             session.TryAddFlag(KZFlags.PhotoAligned);
             KZHandInteraction.Current?.EndPhotoReference();
-            KZHud.ShowPage("旧照片对位完成",
-                "舞台两侧立柱与侧梯的位置吻合。照片里被留出的中央座位，正是第一排七座。");
             KZHud.Say(18);
             KZAudioFeedback.PlayCue(KZSoundCue.PuzzleSuccess);
         }

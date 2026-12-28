@@ -84,15 +84,23 @@ namespace KongZuo
                 return;
             }
 
+            if (KZHud.TrySkipStoryLine()) return;
             KZInteractable target=ResolveTarget(out var hit,out bool tooFar);
             Focus(target);
+            if (KZChapter02Director.Current && KZChapter02Director.Current.CanRecordLock(viewCamera))
+                KZHud.SetHint("[F] 拍摄门锁与划痕");
             bool distant = tooFar && hit.collider.GetComponentInParent<KZPickupItem>() != null;
             KZHud.SetDistantPickup(distant);
-            if(tooFar && !distant)KZHud.SetHint("靠近一点，再按 E 调查");
+            if (tooFar)
+            {
+                if (!distant) KZHud.SetHint("靠近一点，再按 E 调查");
+                if (KZInput.ConsumeInteract()) KZHud.Say(6);
+                return;
+            }
             if (target == null && !tooFar && hit.distance <= 2f && IsOrdinaryAudienceSeat(hit.collider))
             {
                 KZHud.SetHint("[E] 查看座位");
-                if (KZInput.ConsumeInteract()) KZHud.ShowExplorationSubtitle("这并没有什么特殊的");
+                if (KZInput.ConsumeInteract()) KZHud.Say(4);
                 return;
             }
             if (target != null && KZInput.ConsumeInteract())

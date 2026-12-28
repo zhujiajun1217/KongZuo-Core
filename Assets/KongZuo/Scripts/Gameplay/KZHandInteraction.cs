@@ -140,7 +140,7 @@ namespace KongZuo
         public void BeginPhotoReference()
         {
             if(State!=KZHandState.Idle||catalog==null||hands==null)return;
-            definition=catalog.Find("evidence.oldphoto");if(definition==null||definition.inspectionModel==null)return;
+            definition=Resources.Load<KZItemDefinition>("KZStagePhoto/StagePhoto");if(definition==null||definition.inspectionModel==null)return;
             oldLock=Cursor.lockState;oldVisible=Cursor.visible;
             held=new GameObject("对景手持旧照片");visual=held.transform;visual.SetParent(view.transform,false);
             CloneVisual(definition.inspectionModel.transform,visual);
@@ -191,7 +191,7 @@ namespace KongZuo
         bool InspectRecord(KZInventoryRecord saved, bool inScene)
         {
             if(State!=KZHandState.Idle||saved==null||hands==null)return false;
-            definition=catalog==null?null:catalog.Find(saved.id);
+            definition=catalog?.Find(saved.id);
             if(definition==null||definition.inspectionModel==null){KZHud.ShowToast("该物品的检视模型尚未配置。");return false;}
             source=null;record=saved;fromBag=true;sceneReview=inScene;interrupted=false;oldLock=Cursor.lockState;oldVisible=Cursor.visible;
             sequence=StartCoroutine(Take());return true;

@@ -69,7 +69,9 @@ namespace KongZuo
                 KZUiTheme.DrawBackdrop(new Rect(0,0,w,h));
                 var style=new GUIStyle(titleStyle){alignment=TextAnchor.MiddleCenter};
                 GUI.Label(new Rect(80,h*.40f,w-160,80),d.data.endingLine,style);
-                GUI.Label(new Rect(80,h*.57f,w-160,80),d.data.endingTitle,style);return;
+                GUI.Label(new Rect(80,h*.57f,w-160,80),d.data.endingTitle,style);
+                if (CanShowStoryLine) DrawStoryLine(w, h);
+                return;
             }
             if(!d.IsEcho)return;
             if (d.EastFireTime > 0f) DrawEastFire(w, h, d.EastFireTime);
@@ -81,9 +83,9 @@ namespace KongZuo
                 KZUiTheme.DrawBackdrop(new Rect(0,0,w,h));
                 var area=new Rect(w*.5f-470,90,940,h-180);Sheet(area);
                 GUI.Label(new Rect(area.x+30,area.y+30,880,40),d.SkipConfirmation?"确认跳过这段残响？":"残响已暂停 · 字幕回看",titleStyle);
-                TextBody(new Rect(area.x+30,area.y+100,880,area.height-230),d.SkipConfirmation?"跳过后将展示关键动作摘要。阅读摘要并返回2004年后，才记录残响完成。":d.Transcript);
+                TextBody(new Rect(area.x+30,area.y+100,880,area.height-230),d.SkipConfirmation?"跳过残响，返回2004年并记录调查进度。":d.Transcript);
                 if(Button(new Rect(area.x+30,area.yMax-105,400,55),"继续观看"))d.TogglePause();
-                if(Button(new Rect(area.x+460,area.yMax-105,450,55),d.SkipConfirmation?"确认跳过并阅读摘要":"跳过…"))
+                if(Button(new Rect(area.x+460,area.yMax-105,450,55),d.SkipConfirmation?"确认跳过":"跳过…"))
                 {if(d.SkipConfirmation)d.ConfirmSkip();else d.RequestSkip();}
             }
         }
