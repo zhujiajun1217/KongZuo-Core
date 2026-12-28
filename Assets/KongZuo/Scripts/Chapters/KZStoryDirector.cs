@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
 namespace KongZuo
 {
@@ -33,6 +34,9 @@ namespace KongZuo
         private KZGameSession session;
         private bool busy;
         private bool echoInProgress;
+        private VideoPlayer echoMovie;
+        private bool movieFinished, movieFailed;
+        internal static bool ShowingEchoMovie => Current != null && Current.echoMovie != null;
         private bool dimming;
         private float lampBeforeDim;
         public float AuditoriumDarkness { get; private set; }
@@ -518,10 +522,83 @@ namespace KongZuo
             if (stageLamp != null) stageLamp.intensity = 0f;
             yield return new WaitForSeconds(1.1f);
 
-            // 这里是双时代模型组开关，之后可接 Unity Timeline 与 URP Volume。
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
             if (echoKey != null) echoKey.SetActive(false);
+            movieFinished = false;
+            var clip = Resources.Load<VideoClip>("ChapterOneEcho");
+            if (clip != null) yield return PlayEchoMovie(clip);
+            if (!movieFinished) yield return PlayLiveEcho();
+
+            // 影片和现场演出共用同一套章节收尾逻辑。
+            Restore2004();
+            Mark(KZFlags.EchoFinished);
+            Mark(KZFlags.ChapterOneDone);
+            KZHud.ShowPage("第一章结束 · 座",
+                "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
+                "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
+                "这段记忆并不说明她为何这么做。\n\n" +
+                ChapterOneExitHint);
+        }
+
+        private IEnumerator PlayEchoMovie(VideoClip clip)
+        {
+            movieFailed = false;
+            var video = echoMovie = gameObject.AddComponent<VideoPlayer>();
+            video.playOnAwake = false;
+            video.isLooping = false;
+            video.waitForFirstFrame = true;
+            video.renderMode = VideoRenderMode.APIOnly;
+            video.audioOutputMode = VideoAudioOutputMode.Direct;
+            video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+            video.errorReceived += OnMovieError;
+            video.loopPointReached += OnMovieEnd;
+            video.clip = clip;
+            video.Prepare();
+            double deadline = Time.realtimeSinceStartupAsDouble + 8;
+            while (!movieFailed && !video.isPrepared && Time.realtimeSinceStartupAsDouble < deadline)
+                yield return null;
+            if (!movieFailed && video.isPrepared)
+            {
+                video.Play();
+                deadline = Time.realtimeSinceStartupAsDouble + clip.length + 8;
+                while (!movieFailed && !movieFinished && Time.realtimeSinceStartupAsDouble < deadline)
+                    yield return null;
+            }
+            if (!movieFailed && !movieFinished) Debug.LogWarning("第一章影片超时，切回现场演出。");
+            StopEchoMovie();
+        }
+
+        private void OnMovieError(VideoPlayer video, string message)
+        {
+            movieFailed = true;
+            Debug.LogWarning("第一章影片无法播放，切回现场演出。" + message);
+        }
+
+        private void OnMovieEnd(VideoPlayer video) => movieFinished = !movieFailed;
+
+        private void StopEchoMovie()
+        {
+            if (echoMovie == null) return;
+            echoMovie.errorReceived -= OnMovieError;
+            echoMovie.loopPointReached -= OnMovieEnd;
+            echoMovie.Stop();
+            Destroy(echoMovie);
+            echoMovie = null;
+        }
+
+        internal void DrawEchoMovie()
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            GUI.depth = -10000;
+            var screen = new Rect(0, 0, Screen.width, Screen.height);
+            GUI.DrawTexture(screen, Texture2D.blackTexture);
+            if (echoMovie.texture != null)
+                GUI.DrawTexture(screen, echoMovie.texture, ScaleMode.ScaleToFit, false);
+        }
+
+        private IEnumerator PlayLiveEcho()
+        {
             crowdHeads = KZAudienceFit.BuildEchoAudience(crowdHeads);
             if (performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[0] && echoRoute[1] && echoRoute[6])
             {
@@ -545,16 +622,6 @@ namespace KongZuo
             {
                 yield return PlayPlaceholderEcho();
             }
-
-            // 无论正式 Timeline 后续怎样改，必须恢复原始时空与玩家输入。
-            Restore2004();
-            Mark(KZFlags.EchoFinished);
-            Mark(KZFlags.ChapterOneDone);
-            KZHud.ShowPage("第一章结束 · 座",
-                "灯光重新亮起，戏楼又是2004年的破败模样。\n\n" +
-                "你目睹一个穿戏服的女子坐上一排七座，从椅上取走钥匙。\n" +
-                "这段记忆并不说明她为何这么做。\n\n" +
-                ChapterOneExitHint);
         }
 
         private IEnumerator PlayPlaceholderEcho()
@@ -625,6 +692,7 @@ namespace KongZuo
 
         private void Restore2004()
         {
+            StopEchoMovie();
             if (echoKey != null) echoKey.SetActive(false);
             SetEchoEnvironment(false);
             if (echoInProgress) RenderSettings.fog = originalFog;

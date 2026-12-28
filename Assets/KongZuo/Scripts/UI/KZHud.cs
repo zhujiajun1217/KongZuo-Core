@@ -48,7 +48,7 @@ namespace KongZuo
         }
 
         public static bool IsModal => KZPauseMenu.BlocksInput || HasOtherModal;
-        internal static bool HasOtherModal => ChapterModal || KZTitleTransition.IsPlaying || (current != null &&
+        internal static bool HasOtherModal => ChapterModal || KZTitleTransition.IsPlaying || KZStoryDirector.ShowingEchoMovie || (current != null &&
             (current.pageTitle != null || current.journalOpen || current.relicOpen ||
              current.closing || current.visibility > 0f || Time.frameCount <= current.blockThroughFrame));
 
@@ -205,7 +205,7 @@ namespace KongZuo
                 if (visibility <= 0f) CompleteClose();
                 return;
             }
-            if (KZTitleTransition.IsPlaying) return;
+            if (KZTitleTransition.IsPlaying || KZStoryDirector.ShowingEchoMovie) return;
             if (pageTitle != null)
             {
                 if (Time.frameCount != pageOpenedFrame && (KZInput.ConsumeInteract() || KZInput.ConsumeEscape())) ClosePage();
