@@ -18,7 +18,7 @@ namespace KongZuo.Cast61Editor
         const string Menu = "KongZuo/Characters/";
         void OnPreprocessModel()
         {
-            if (assetPath != Solo && assetPath != Pair) return;
+            if (assetPath != Solo && assetPath != Pair && assetPath != Base + "EastShenYun.fbx") return;
             var m = (ModelImporter)assetImporter;
             m.animationType = ModelImporterAnimationType.Generic;
             m.importAnimation = true;
@@ -91,6 +91,7 @@ namespace KongZuo.Cast61Editor
             foreach (var slot in r.sharedMaterials)
             {
                 Require(slot,"空材质槽 "+r.name);
+                if (path==Pair && new[]{"Canvas","Walnut","DarkWood","Cord","Belt","Stitch","Pocket","Button"}.Contains(slot.name)) continue;
                 var mapped=AssetDatabase.LoadAssetAtPath<Material>(Base+"Looks/"+slot.name+".mat");
                 Require(mapped && mapped.shader && mapped.shader.isSupported && mapped.shader.name!="Hidden/InternalErrorShader",
                         "请检查 URP 材质 "+slot.name);
@@ -116,15 +117,16 @@ namespace KongZuo.Cast61Editor
             }
             else
             {
-                var take=clips.FirstOrDefault(c=>Mathf.Abs(c.length-5.8f)<.04f);
-                Require(take && take.frameRate>=59f,"双人动画时长或帧率");
+                var take=clips.FirstOrDefault(c=>Mathf.Abs(c.length-575f/24f)<.04f);
+                Require(take && Mathf.Abs(take.frameRate-24f)<.01f,"双人动画时长或帧率");
                 Require(nodes.Any(n=>n.name.StartsWith("XuChengshan_V4_Stage",StringComparison.Ordinal)),"缺少许承山外层节点");
-                for(int k=1;k<=7;k++) Require(Shape("Drape0"+k),"双人裙摆形态 "+k);
+                Require(nodes.Any(n=>n.name=="ShenYun_ContinuousQipao") && nodes.Any(n=>n.name=="ShenYun_Hands"),"连袖旗袍或连续掌腕模型缺失");
+                Require(Shape("肩袖随动 01") && Shape("握腕 · 袖口内收"),"肩袖和腕部修正缺失");
                 Transform Hand(string rig,string bone) => nodes.First(n=>n.name.StartsWith(rig,StringComparison.Ordinal))
                     .GetComponentsInChildren<Transform>(true).First(n=>n.name.EndsWith(bone,StringComparison.Ordinal));
                 var left=Hand("ShenYun_Rig","LeftHand"); var right=Hand("XuChengshan_Rig","RightHand");
                 float Span(float t) { take.SampleAnimation(go,t); return Vector3.Distance(left.position,right.position); }
-                float start=Span(0), close=Span(1.65f), end=Span(3f);
+                float start=Span(0), close=Span(409f/24f), end=Span(470f/24f);
                 Require(start>.28f && close>.025f && close<.13f && end>.42f,"两人手腕轨迹异常，请检查动画导入");
             }
         }

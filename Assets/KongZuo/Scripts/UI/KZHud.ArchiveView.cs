@@ -124,11 +124,6 @@ namespace KongZuo
         {
             if(CaptureHidden)return;
             if(current!=this||KZTitleTransition.IsPlaying)return;
-            if (KZStoryDirector.ShowingEchoMovie)
-            {
-                KZStoryDirector.Current.DrawEchoMovie();
-                return;
-            }
             PrepareStyles();
             Matrix4x4 previous=GUI.matrix;Color color=GUI.color;bool enabled=GUI.enabled;
             // Scale the whole layout uniformly, including scroll and button hit regions.

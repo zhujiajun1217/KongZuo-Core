@@ -11,16 +11,12 @@ namespace KongZuo
     internal sealed class KZArgument63 : IDisposable
     {
         const string Source="KZCast61/Pair";
-        const float Scale=2.262f/1.717f;
-        const float Walk=.91f;
-        const float Near=.29f;
+        const float Scale=1.23f;
+        const float LastFrame=576f;
         readonly KZChapter02Echo owner;
-        readonly KZPose62 pose=new KZPose62();
         KZChapter02Director director;
         GameObject model;
-        Transform stage, shen, xu, sh, xh, faceA, faceB, outerElbow;
-        KZPacking62 hands;
-        KZStep63 feet;
+        Transform stage, shen, xu, sh, faceA, faceB, outerElbow, wrist, fingers;
         AnimationClip clip;
         Renderer[] xuParts;
         readonly List<Material> refinedMaterials=new List<Material>();
@@ -29,14 +25,11 @@ namespace KongZuo
         Light lamp;
         Vector3 originalLamp;
         bool movedLamp, framed, disposed, opened, sawXu, backing;
-        float yaw, pitch, zLimit, roomFloor;
-        Vector3 center, towardDoor, eye, firstAim, twoAim;
+        float yaw, pitch, zLimit, roomFloor, frame;
+        Vector3 center, towardDoor, eye;
         int packs;
-        float mix;
         KZChapter02Motion motion;
-        readonly List<Transform> boundary=new List<Transform>();
-        float clearance=float.PositiveInfinity;
-        const string Log="[空座 6.3] ";
+        const string Log="[空座 · 双人抓腕] ";
 
         internal KZArgument63(KZChapter02Echo echo) { owner=echo; }
         internal static AnimationClip GetTake()
@@ -45,9 +38,9 @@ namespace KongZuo
             foreach (var c in Resources.LoadAll<AnimationClip>(Source))
             {
                 if(!c || c.name.StartsWith("__preview__",StringComparison.OrdinalIgnoreCase)) continue;
-                if(Mathf.Abs(c.length-5.8f)<.08f) { match=c; break; }
+                if(Mathf.Abs(c.length-(LastFrame-1)/24f)<.03f) { match=c; break; }
             }
-            if(!match) throw new InvalidOperationException("Pair.fbx 缺少 5.8 秒双人片段。请检查 Import Animation 和片段范围。");
+            if(!match) throw new InvalidOperationException("Pair.fbx 缺少 576 帧双人片段。请检查 Import Animation 和片段范围。");
             return match;
         }
 
@@ -85,7 +78,7 @@ namespace KongZuo
             if(!asset) throw new InvalidOperationException("找不到 Resources/KZCast61/Pair.fbx。");
             clip=GetTake();
             roomFloor=owner.argumentOrigin.position.y;
-            stage=new GameObject("KZ 6.3 · 化妆间双人演出").transform;
+            stage=new GameObject("化妆间 · 双人抓腕演出").transform;
             stage.SetParent(owner.transform,false);
             stage.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
             stage.localScale=Vector3.one*Scale;
@@ -96,109 +89,80 @@ namespace KongZuo
             foreach(var legacy in model.GetComponentsInChildren<Animation>(true)) legacy.enabled=false;
             shen=Rig(model.transform,"ShenYun"); xu=Rig(model.transform,"XuChengshan");
             ShowBranch(shen,stage); ShowBranch(xu,stage);
-            sh=Need(shen,"Hips"); xh=Need(xu,"Hips");
+            sh=Need(shen,"Hips");
             faceA=Need(shen,"Head"); faceB=Need(xu,"Head");
             outerElbow=Need(xu,"LeftForeArm");
-            hands=new KZPacking62(shen);
-            if(!hands.Valid) throw new InvalidOperationException("沈芸的双臂骨骼不完整。");
-            feet=new KZStep63(xu,xh);
-            foreach(var rig in new[]{shen,xu}) foreach(var name in new[]{"Hips","Head","Spine2",
-                "LeftArm","RightArm","LeftForeArm","RightForeArm","LeftHand","RightHand",
-                "LeftHandMiddle3","RightHandMiddle3","LeftFoot","RightFoot","LeftToeBase","RightToeBase"})
-            {
-                var joint=Bone(rig,name);
-                if(joint) boundary.Add(joint);
-            }
+            wrist=Need(shen,"LeftHand");
+            fingers=Need(xu,"RightHandMiddle1");
             ApplyLooks();
             clip.SampleAnimation(model,0);
-            Vector3 across=Vector3.ProjectOnPlane(xh.position-sh.position,Vector3.up);
-            if(across.magnitude<.5f || across.magnitude>2f)
-                throw new InvalidOperationException("Pair.fbx 角色间距异常。检查模型的 Scale Factor 与原 6.1 导入设置。");
-            // The wrapper owns only yaw and translation. Sampling the child cannot overwrite them.
+            // The FBX carries both actors and the animated bag in the same space.
+            // Orient it once. Per-actor offsets would move fingers off the wrist.
+            var origin=Need(model.transform,"StageOrigin");
+            var axis=Need(model.transform,"DoorAxis").position-origin.position;
+            if(Mathf.Abs(axis.magnitude-Scale)>.02f)
+                throw new InvalidOperationException("Pair.fbx 导入比例与化妆间不符。");
             towardDoor=Quaternion.Euler(0,4,0)*Vector3.back;
-            stage.rotation=Quaternion.FromToRotation(across.normalized,towardDoor);
+            stage.rotation=Quaternion.FromToRotation(axis.normalized,towardDoor);
             SetRoom();
-            Vector3 pivot=(sh.position+xh.position)*.5f;
-            stage.position+=center-Vector3.ProjectOnPlane(pivot,Vector3.up);
-            firstAim=Vector3.Lerp(sh.position,faceA.position,.45f)+towardDoor*.09f;
-            firstAim.y=roomFloor+1.48f;
-            hands.Load(owner.transform);
+            stage.position+=center-origin.position;
             lamp=director.echoLight;
             if(lamp) originalLamp=lamp.transform.position;
             if(owner.bag) owner.bag.gameObject.SetActive(false);
             opened=true;
-            Debug.Log(Log+"Pair 已接管争执，双手和梅花包袱已绑定，门侧保护线 Z="+zLimit.ToString("F2")+"，相机 "+eye,owner);
+            motion=KZChapter02Motion.Cut;
+            Sample(0);
+            Debug.Log(Log+"已绑定双人模型、连袖旗袍和包裹。"+clip.name,owner);
         }
+
+        static readonly Dictionary<string, Color> Tints=new Dictionary<string, Color>
+        {
+            {"Canvas",new Color(.36f,.39f,.32f)}, {"Walnut",new Color(.40f,.23f,.13f)},
+            {"DarkWood",new Color(.22f,.13f,.09f)}, {"Cord",new Color(.66f,.08f,.055f)},
+            {"Stitch",new Color(.20f,.28f,.30f)}, {"Belt",new Color(.31f,.18f,.105f)},
+            {"Pocket",new Color(.38f,.49f,.51f)}, {"Button",new Color(.77f,.76f,.63f)},
+            {"Skin_legs",new Color(.91f,.70f,.60f)}, {"IndigoBinding",new Color(.08f,.13f,.41f)},
+            {"QipaoPrint",Color.white}
+        };
 
         void ApplyLooks()
         {
-            var looks=new Dictionary<string,Material>(StringComparer.OrdinalIgnoreCase);
-            var refined=new Dictionary<Material,Material>();
-            foreach(var mat in Resources.LoadAll<Material>("KZCast61/Looks")) if(mat) looks[mat.name]=mat;
-            int restored=0;
-            var man=new List<Renderer>();
-            foreach(var r in model.GetComponentsInChildren<Renderer>(true))
+            var map=new Dictionary<string,Material>(StringComparer.Ordinal);
+            foreach(var m in Resources.LoadAll<Material>("KZCast61/Looks")) if(m)map[m.name]=m;
+            var print=Resources.Load<Texture2D>("QingHua");
+            if(!print || !map.TryGetValue("Skin_legs",out var basic))
+                throw new InvalidOperationException("缺少青花贴图或演出材质。");
+            foreach(var item in Tints)
             {
-                var skin=r as SkinnedMeshRenderer;
+                var copy=new Material(map.TryGetValue(item.Key,out var m) ? m : basic);
+                refinedMaterials.Add(copy);
+                copy.name=item.Key;
+                copy.SetTexture("_BaseMap",item.Key=="QipaoPrint" ? print : Texture2D.whiteTexture);
+                copy.SetColor("_BaseColor",item.Value);
+                copy.SetFloat("_Smoothness",.21f);
+                copy.SetFloat("_Cull",0f);
+                copy.DisableKeyword("_NORMALMAP");
+                map[item.Key]=copy;
+            }
+            var man=new List<Renderer>();
+            foreach(var part in model.GetComponentsInChildren<Renderer>(true))
+            {
+                var skin=part as SkinnedMeshRenderer;
                 if(skin) skin.updateWhenOffscreen=true;
-                bool his=r.transform.IsChildOf(xu) || (skin && skin.rootBone && skin.rootBone.IsChildOf(xu))
-                    || r.name.StartsWith("Xu",StringComparison.OrdinalIgnoreCase);
-                bool isShen=r.transform.IsChildOf(shen) || (skin && skin.rootBone && skin.rootBone.IsChildOf(shen))
-                    || r.name.StartsWith("ShenYun",StringComparison.OrdinalIgnoreCase);
-                if(his) man.Add(r);
-                var mats=r.sharedMaterials;
-                for(int k=0;k<mats.Length;k++)
+                if(part.transform.IsChildOf(xu) || (skin && skin.rootBone && skin.rootBone.IsChildOf(xu))
+                   || part.name.StartsWith("Xu",StringComparison.Ordinal)) man.Add(part);
+                var slots=part.sharedMaterials;
+                for(int i=0;i<slots.Length;i++)
                 {
-                    if(!mats[k]) continue;
-                    string key=mats[k].name.Replace(" (Instance)","");
-                    looks.TryGetValue(key,out Material actual);
-#if UNITY_EDITOR
-                    if(!actual) actual=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(
-                        "Assets/KongZuo/Cast61/Resources/KZCast61/Looks/"+key+".mat");
-#endif
-                    if(actual)
-                    {
-                        if(isShen)
-                        {
-                            if(!refined.TryGetValue(actual,out Material copy))
-                            {
-                                copy=new Material(actual) { name=actual.name+" (Refined)" };
-                                if(actual.name.StartsWith("Std_Skin_",StringComparison.Ordinal) || actual.name=="Skin_legs")
-                                {
-                                    if(copy.HasProperty("_BaseColor")) copy.SetColor("_BaseColor",new Color(1f,.93f,.89f,1));
-                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.2f);
-                                    if(copy.HasProperty("_BumpScale")) copy.SetFloat("_BumpScale",.34f);
-                                }
-                                else if(actual.name.StartsWith("Std_Eye_",StringComparison.Ordinal))
-                                {
-                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.71f);
-                                }
-                                else if(actual.name=="QipaoPrint" || actual.name=="IndigoBinding")
-                                {
-                                    if(actual.name=="QipaoPrint" && copy.HasProperty("_BaseColor"))
-                                        copy.SetColor("_BaseColor",new Color(.79f,.85f,.89f,1));
-                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.2f);
-                                    if(copy.HasProperty("_BumpScale")) copy.SetFloat("_BumpScale",.52f);
-                                }
-                                else if(actual.name.Contains("Transparency") || actual.name=="TempleSilk")
-                                {
-                                    if(copy.HasProperty("_Smoothness")) copy.SetFloat("_Smoothness",.22f);
-                                    if(copy.HasProperty("_Cutoff")) copy.SetFloat("_Cutoff",.2f);
-                                }
-                                refined.Add(actual,copy);
-                                refinedMaterials.Add(copy);
-                            }
-                            mats[k]=copy;
-                        }
-                        else mats[k]=actual;
-                        restored++;
-                    }
+                    if(!slots[i] || !map.TryGetValue(slots[i].name,out var actual))
+                        throw new InvalidOperationException("未绑定的演出材质 "+part.name+" / "+slots[i]?.name);
+                    slots[i]=actual;
                 }
-                r.sharedMaterials=mats;
+                part.sharedMaterials=slots;
             }
             xuParts=man.ToArray();
-            if(xuParts.Length==0) throw new InvalidOperationException("缺少许承山蒙皮网格。");
-            if(restored==0) Debug.LogWarning(Log+"没有找到 Looks 材质，沿用模型原材质。",owner);
+            if(xuParts.Length==0 || !KZCastFit61.Bone(model.transform,"ShenYun_ContinuousQipao"))
+                throw new InvalidOperationException("化妆间双人模型版本不符。");
         }
 
         void SetRoom()
@@ -218,14 +182,13 @@ namespace KongZuo
                    b.max.y<.38f || b.min.y>2.4f) continue;
                 zLimit=Mathf.Max(zLimit,b.max.z+.27f);
             }
-            // Full 349-sample mesh envelope in the forward direction is under 0.94 m.
             // Reserve the entire retreat as well, before moving either actor.
-            center=new Vector3(-7.19f,roomFloor,Mathf.Max(19.08f,zLimit+Walk+1.18f));
+            center=new Vector3(-7.19f,roomFloor,Mathf.Max(19.18f,zLimit+2.22f));
             float best=float.PositiveInfinity;
             foreach(float x in new[]{ -9.04f,-8.91f,-8.76f,-8.61f })
             foreach(float dz in new[]{-.22f,-.04f,-.42f,.16f,.36f,-.63f,.61f})
             {
-                Vector3 test=new Vector3(x,roomFloor+2.03f,center.z+dz);
+                Vector3 test=new Vector3(x,roomFloor+1.79f,center.z+dz);
                 float cost=5*Mathf.Abs(x+9.04f)+Mathf.Abs(dz+.22f);
                 foreach(var r in scenery)
                 {
@@ -254,80 +217,42 @@ namespace KongZuo
             if(m==KZChapter02Motion.Pack) packs++;
             if(m==KZChapter02Motion.Enter) sawXu=true;
             if(m==KZChapter02Motion.BlockDoor) backing=true;
-            hands.Begin(m);
         }
 
-        // Source samples are numbered 0..348 at 60 Hz. The story coroutine supplies
-        // normalized time for each beat, so pause, replay and skip use its clock.
+        // Match the existing story beats. Time still belongs to the story director.
         float SourceFrame(float t)
         {
             switch(motion)
             {
                 case KZChapter02Motion.Pack:
-                    if(packs==1) return Mathf.Lerp(5,10,t);
-                    if(packs==2) return Mathf.Lerp(26,33,t);
-                    return Mathf.Lerp(47,54,t);
-                case KZChapter02Motion.Enter: return Mathf.Lerp(10,26,t);
-                case KZChapter02Motion.Approach: return Mathf.Lerp(33,47,t);
-                case KZChapter02Motion.GrabWrist:
-                    return t<.48f ? Mathf.Lerp(54,91,t/.48f) : Mathf.Lerp(91,119,(t-.48f)/.52f);
-                case KZChapter02Motion.PullAway:
-                    return t<.32f ? Mathf.Lerp(119,166,t/.32f) : Mathf.Lerp(166,229,(t-.32f)/.68f);
-                case KZChapter02Motion.BlockDoor: return Mathf.Lerp(229,307,t);
-                default: return backing ? Mathf.Lerp(307,348,t) : Mathf.Lerp(0,5,t);
+                    if(packs==1) return Mathf.Lerp(6,55,t);
+                    if(packs==2) return Mathf.Lerp(115,180,t);
+                    return Mathf.Lerp(284,381,t);
+                case KZChapter02Motion.Enter: return Mathf.Lerp(55,115,t);
+                case KZChapter02Motion.Approach: return Mathf.Lerp(180,284,t);
+                case KZChapter02Motion.GrabWrist: return Mathf.Lerp(381,427,t);
+                case KZChapter02Motion.PullAway: return Mathf.Lerp(427,511,t);
+                case KZChapter02Motion.BlockDoor: return Mathf.Lerp(511,LastFrame,t);
+                default: return backing ? LastFrame : Mathf.Lerp(1,6,t);
             }
         }
 
         internal void Sample(float t)
         {
             if(!opened) return;
-            pose.Restore();
-            // A looping importer must not jump to the first pose on the final sample.
-            clip.SampleAnimation(model,Mathf.Min(clip.length-.0001f,SourceFrame(t)/60f));
-            if(owner.bag && owner.bag.gameObject.activeSelf) owner.bag.gameObject.SetActive(false);
-            foreach(var r in xuParts) if(r) r.forceRenderingOff=!sawXu;
-            mix=sawXu ? (motion==KZChapter02Motion.Enter ? S(0,.29f,t) : 1f) : 0;
-            if(!sawXu) feet.Move(pose,towardDoor,Walk,Walk,0);
-            else if(motion==KZChapter02Motion.Enter) feet.Move(pose,towardDoor,Walk,Near,S(.025f,.41f,t));
-            else if(motion==KZChapter02Motion.Approach) feet.Move(pose,towardDoor,Near,0,S(.11f,.40f,t));
-            else if(motion==KZChapter02Motion.BlockDoor) feet.Move(pose,towardDoor,0,Walk,S(.12f,.75f,t));
-            else if(backing) feet.Move(pose,towardDoor,Walk,Walk,0);
-            else if(packs==2 && motion==KZChapter02Motion.Pack) feet.Move(pose,towardDoor,Near,Near,0);
-            // Track the changing separation with a slight pan. Keep both faces in shot.
-            Vector3 toA=center+new Vector3(.06f,1.45f,.63f)-eye;
-            Vector3 toB=center+new Vector3(-.15f,1.45f,-.57f)+towardDoor*feet.Distance-eye;
-            twoAim=(toA.normalized+toB.normalized).normalized;
-            // The original grasp and release take has no independent actor corrections.
-            hands.Sample(pose,motion,t);
-            KeepClear();
+            frame=SourceFrame(t);
+            clip.SampleAnimation(model,Mathf.Min(clip.length-.0001f,(frame-1)/24f));
+            foreach(var part in xuParts) if(part)part.forceRenderingOff=!sawXu;
 #if UNITY_EDITOR
             CheckRetreat(t);
 #endif
             if(lamp)
             {
                 movedLamp=true;
-                lamp.transform.position=center+new Vector3(-.55f,2.94f,.20f);
+                lamp.transform.position=center+new Vector3(-1.18f,2.28f,.24f);
             }
         }
 
-        void KeepClear()
-        {
-            float near=float.PositiveInfinity, left=float.PositiveInfinity, right=float.NegativeInfinity;
-            foreach(var joint in boundary)
-            {
-                Vector3 v=joint.position;
-                near=Mathf.Min(near,v.z); left=Mathf.Min(left,v.x); right=Mathf.Max(right,v.x);
-            }
-            float dz=Mathf.Max(0,zLimit+.18f-near);
-            float dx=Mathf.Max(0,-8.44f-left)-Mathf.Max(0,right+6.28f);
-            if(dz>0 || Mathf.Abs(dx)>.0001f)
-            {
-                // Shift the actor wrapper AND parcel together, only on unexpected room/rig variants.
-                pose.Save(owner.transform);
-                owner.transform.position+=new Vector3(dx,0,dz);
-            }
-            clearance=Mathf.Min(clearance,near+dz-zLimit);
-        }
         float Fit(Quaternion inv,Vector3 pt,float margin=.29f)
         {
             Vector3 local=inv*(pt-eye);
@@ -341,19 +266,27 @@ namespace KongZuo
             var ct=cam.transform;
             if(!framed) { framed=true; yaw=ct.eulerAngles.y; pitch=ct.eulerAngles.x; }
             float lookX=Mathf.DeltaAngle(yaw,ct.eulerAngles.y),lookY=Mathf.DeltaAngle(pitch,ct.eulerAngles.x);
-            var aim=Vector3.Lerp((firstAim-eye).normalized,twoAim,mix);
-            var basis=Quaternion.LookRotation(aim,Vector3.up);
+            float mix=S(55,85,frame);
+            var pair=(faceA.position+faceB.position)*.5f-Vector3.up*.36f;
+            var solo=Vector3.Lerp(sh.position,faceA.position,.42f)+towardDoor*.10f;
+            var aim=Vector3.Lerp(solo,pair,mix);
+            var basis=Quaternion.LookRotation(aim-eye,Vector3.up);
             var inv=Quaternion.Inverse(basis);
-            float tangent=Mathf.Lerp(.438f,.614f,mix);
-            tangent=Mathf.Max(tangent,Fit(inv,faceA.position+Vector3.up*.314f));
+            float tangent=Mathf.Lerp(.48f,.58f,mix);
+            tangent=Mathf.Max(tangent,Fit(inv,faceA.position+Vector3.up*.30f));
             if(sawXu)
             {
-                tangent=Mathf.Max(tangent,mix*Fit(inv,faceB.position+Vector3.up*.31f));
+                tangent=Mathf.Max(tangent,mix*Fit(inv,faceB.position+Vector3.up*.30f));
                 tangent=Mathf.Max(tangent,mix*Fit(inv,outerElbow.position,.12f));
             }
+            float detail=S(395,407,frame)*(1-S(440,459,frame));
+            var grip=Vector3.Lerp(wrist.position,fingers.position,.32f);
+            basis=Quaternion.Slerp(basis,Quaternion.LookRotation(grip-eye,Vector3.up),detail);
+            float wide=Mathf.Clamp(2*Mathf.Rad2Deg*Mathf.Atan(tangent),47,95);
+            float close=2*Mathf.Rad2Deg*Mathf.Atan(Mathf.Max(.295f,.46f/cam.aspect)/Mathf.Max(.5f,(grip-eye).magnitude));
             early.Capture(cam);
             ct.SetPositionAndRotation(eye,Quaternion.AngleAxis(lookX,Vector3.up)*basis*Quaternion.Euler(lookY,0,0));
-            cam.fieldOfView=Mathf.Clamp(2*Mathf.Rad2Deg*Mathf.Atan(tangent),47,95);
+            cam.fieldOfView=Mathf.Lerp(wide,close,detail);
         }
 #if UNITY_EDITOR
         // Only the disposable in-game checkpoint review pays for mesh sampling.
@@ -399,7 +332,7 @@ namespace KongZuo
             catch(Exception e)
             {
                 review=false;
-                Debug.LogWarning("[空座 6.3] 已停用网格抽查，演出继续。"+e.Message,owner);
+                Debug.LogWarning(Log+"已停用网格抽查，演出继续。"+e.Message,owner);
             }
         }
 #endif
@@ -409,9 +342,7 @@ namespace KongZuo
             if(disposed) return;
             disposed=true;
             if(early) early.Release();
-            pose.Restore();
             if(movedLamp && lamp) lamp.transform.position=originalLamp;
-            hands?.Close();
             if(stage) { stage.gameObject.SetActive(false); Object.Destroy(stage.gameObject); }
             foreach(var material in refinedMaterials) if(material) Object.Destroy(material);
             refinedMaterials.Clear();
@@ -423,8 +354,6 @@ namespace KongZuo
                 if(meshMargin<0) Debug.LogWarning(result+" 有顶点超过保护线。",owner);
                 else Debug.Log(result,owner);
             }
-            else if(framed && !float.IsInfinity(clearance))
-                Debug.Log(Log+"演出结束。所测骨点距门侧保护线最小余量 "+clearance.ToString("F3")+" m。",owner);
 #endif
             opened=false;
         }

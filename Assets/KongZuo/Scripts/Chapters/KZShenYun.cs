@@ -44,6 +44,8 @@ namespace KongZuo
         Quaternion gripRotation;
         bool ready;
         float shadowTime;
+        KZSeat07Performance apparition;
+        internal bool UsesSeat07Model => apparition != null;
 
         public void SetPrologue() => prologue = true;
         void ApplyAppearance()
@@ -105,6 +107,7 @@ namespace KongZuo
 
         void OnDestroy()
         {
+            apparition?.Release();
             foreach (Material material in refinedMaterials)
                 if (material) Destroy(material);
         }
@@ -112,6 +115,16 @@ namespace KongZuo
         internal bool Prepare()
         {
             if (ready) return true;
+            if (prologue)
+            {
+                apparition = KZSeat07Performance.TryCreateApparition(this);
+                if (apparition != null)
+                {
+                    ready = true;
+                    return true;
+                }
+                Debug.LogWarning("[空座] 序章七号座模型加载失败，使用备用人物。", this);
+            }
             string path = ModelPath;
             var source = Resources.Load<GameObject>(path);
             if (!source) { path = "ShenYun/ShenYun"; source = Resources.Load<GameObject>(path); }
@@ -209,14 +222,16 @@ namespace KongZuo
         {
             if (!Prepare()) return;
             shadowTime = 0;
-            Pose(prologue ? "Seat07" : "Idle", prologue ? SeatFrame : 0);
+            if (UsesSeat07Model) apparition.SampleApparition(0f);
+            else Pose(prologue ? "Seat07" : "Idle", prologue ? SeatFrame : 0);
         }
 
         void Update()
         {
             if (!ready || !prologue) return;
             shadowTime += Time.deltaTime;
-            Pose("Seat07", SeatFrame + .22f * (1f - Mathf.Cos(shadowTime * 1.6f)));
+            if (UsesSeat07Model) apparition.SampleApparition(shadowTime);
+            else Pose("Seat07", SeatFrame + .22f * (1f - Mathf.Cos(shadowTime * 1.6f)));
         }
 
         internal void BindKey(Transform slot, Vector3 anchor)
