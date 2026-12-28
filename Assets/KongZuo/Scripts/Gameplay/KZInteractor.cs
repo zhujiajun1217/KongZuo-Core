@@ -5,10 +5,27 @@ namespace KongZuo
     [DisallowMultipleComponent]
     public sealed class KZInteractor : MonoBehaviour
     {
+        private const string AudienceSeatPrefix = "chinese_yoke-back_armchair_-_the_squire_armchair";
         [SerializeField] private Camera viewCamera;
         [SerializeField, Min(0.5f)] private float reach = 3.3f;
         [SerializeField] private LayerMask raycastMask = ~0;
         private KZInteractable focused;
+
+        private bool IsOrdinaryAudienceSeat(Collider collider)
+        {
+            if (collider == null || !KZMainlineTheatre.IsMainlineScene(gameObject.scene.name)) return false;
+            for (Transform current = collider.transform; current != null; current = current.parent)
+            {
+                string name = current.name;
+                if (name.Length == 7 && name[0] == 'R' && name[3] == '_' && name[4] == 'S' &&
+                    char.IsDigit(name[1]) && char.IsDigit(name[2]) &&
+                    char.IsDigit(name[5]) && char.IsDigit(name[6]))
+                    return name != "R01_S07";
+                if (name.StartsWith(AudienceSeatPrefix, System.StringComparison.Ordinal))
+                    return name != AudienceSeatPrefix + " (6)";
+            }
+            return false;
+        }
         // Shared by live input and scene reachability tests. The first solid hit
         // wins: a small prop must never be selectable through a wall or table.
         public KZInteractable ResolveTarget(out RaycastHit hit,out bool outOfReach)
@@ -46,7 +63,7 @@ namespace KongZuo
             if (viewCamera == null) viewCamera = GetComponentInChildren<Camera>();
         }
 
-        private void OnDisable() { Focus(null); }
+        private void OnDisable() { Focus(null); KZHud.SetDistantPickup(false); }
 
         private void Focus(KZInteractable item)
         {
@@ -63,12 +80,28 @@ namespace KongZuo
                 (KZStoryDirector.Current != null && KZStoryDirector.Current.IsBusy))
             {
                 Focus(null);
+                KZHud.SetDistantPickup(false);
                 return;
             }
 
-            KZInteractable target=ResolveTarget(out _,out bool tooFar);
+            KZInteractable target=ResolveTarget(out var hit,out bool tooFar);
             Focus(target);
-            if(tooFar)KZHud.SetHint("靠近一点，再按 E 调查");
+            if (KZChapter02Director.Current && KZChapter02Director.Current.CanRecordLock(viewCamera))
+                KZHud.SetHint("[F] 拍摄门锁与划痕");
+            bool distant = tooFar && hit.collider.GetComponentInParent<KZPickupItem>() != null;
+            KZHud.SetDistantPickup(distant);
+            if (tooFar)
+            {
+                if (!distant) KZHud.SetHint("靠近一点，再按 E 调查");
+                if (KZInput.ConsumeInteract()) KZHud.Say(6);
+                return;
+            }
+            if (target == null && !tooFar && hit.distance <= 2f && IsOrdinaryAudienceSeat(hit.collider))
+            {
+                KZHud.SetHint("[E] 查看座位");
+                if (KZInput.ConsumeInteract()) KZHud.Say(4);
+                return;
+            }
             if (target != null && KZInput.ConsumeInteract())
                 target.Interact();
         }

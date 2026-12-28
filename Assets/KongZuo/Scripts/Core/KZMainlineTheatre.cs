@@ -40,13 +40,15 @@ namespace KongZuo
             var foyer = realityRoot.Find("长明戏楼·停业/前厅 · 清点未毕");
             var officeDesk = foyer?.Find("办公室·原案/办公室木桌（装饰）");
             var ticketDesk = foyer?.Find("售票处·原案/售票资料台（装饰）");
+            var upperFloor = realityRoot.Find(BuildingName + "/第二层");
             foreach (Collider collider in theatre.GetComponentsInChildren<Collider>(true))
             {
                 if (!collider.enabled) continue;
                 if ((officeDesk != null && collider.transform.IsChildOf(officeDesk)) ||
                     (ticketDesk != null && collider.transform.IsChildOf(ticketDesk)) ||
                     (dressingRoom != null && collider.transform.IsChildOf(dressingRoom)) ||
-                    (stageCrates != null && collider.transform.IsChildOf(stageCrates))) continue;
+                    (stageCrates != null && collider.transform.IsChildOf(stageCrates)) ||
+                    (upperFloor != null && collider.transform.IsChildOf(upperFloor))) continue;
                 chapterTwoColliders.Add(collider);
                 collider.enabled = false;
             }
@@ -129,6 +131,35 @@ namespace KongZuo
         }
 
         internal static KZInteractable Entrance { get; private set; }
+
+        internal static KZInteractable EnableStagePhoto()
+        {
+            var photo = reality ? reality.transform.Find("1992留座戏现场照") : null;
+            if (!photo) return null;
+            if (!photo.TryGetComponent(out KZInteractable interaction))
+            {
+                var definition = Resources.Load<KZItemDefinition>("KZStagePhoto/StagePhoto");
+                if (!definition || !photo.TryGetComponent(out MeshFilter paper) || !paper.sharedMesh) return null;
+                var collider = photo.gameObject.AddComponent<BoxCollider>();
+                var bounds = paper.sharedMesh.bounds;
+                collider.center = bounds.center;
+                collider.size = new Vector3(bounds.size.x, bounds.size.y, .035f);
+                interaction = photo.gameObject.AddComponent<KZInteractable>();
+                interaction.action = KZActionKind.StagePhoto;
+                interaction.displayName = definition.title;
+                interaction.body = definition.frontText;
+                interaction.blocksWalking = false;
+                interaction.interactionCollider = collider;
+                var pickup = photo.gameObject.AddComponent<KZPickupItem>();
+                pickup.definition = definition;
+                pickup.interaction = interaction;
+                pickup.visualRoot = photo;
+            }
+            interaction.enabled = true;
+            interaction.interactionCollider.enabled = true;
+            interaction.RefreshCollisionPolicy();
+            return interaction;
+        }
 
         internal static bool IsEchoActive => echo != null && echo.activeInHierarchy;
 

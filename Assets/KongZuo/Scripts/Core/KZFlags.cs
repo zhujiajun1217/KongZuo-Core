@@ -21,6 +21,7 @@ namespace KongZuo
         public const string AudienceVisited = "AUDIENCE_VISITED";
         public const string AudienceLeft = "AUDIENCE_LEFT_AFTER_VISIT";
         public const string ChapterOneStarted = "CHAPTER1_STARTED";
+        public const string StagePhoto = "STAGE_PHOTO_INSPECTED";
         public const string PhotoAligned = "PHOTO_ALIGNED";
         public const string RelicIdentified = "RELIC_IDENTIFIED";
         public const string WorkRecord = "WORK_RECORD_READ";

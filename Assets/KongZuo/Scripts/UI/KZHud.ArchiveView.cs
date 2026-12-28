@@ -4,7 +4,7 @@ namespace KongZuo
 {
     public sealed partial class KZHud
     {
-        private GUIStyle bodyStyle, titleStyle, smallStyle, buttonStyle, sectionStyle;
+        private GUIStyle bodyStyle, titleStyle, smallStyle, buttonStyle, sectionStyle, explorationSubtitleStyle;
         private static readonly Color Ink = KZUiTheme.Ink;
         private static readonly Color Muted = KZUiTheme.Muted;
         private static readonly Color Red = KZUiTheme.Red;
@@ -57,6 +57,8 @@ namespace KongZuo
         void DrawGuide(KZExplorationHints hints,float w,float h)
         {
             if(Event.current.type!=EventType.Repaint||!hints.TryGuide(out var view,out bool inventory))return;
+            if (hints.TryGroundRoute(out var route, out int first, out var camera))
+                DrawGroundRoute(route, first, camera, w, h);
             if(inventory)
             {
                 Fill(new Rect(44,134,150,34),KZUiTheme.Panel);
@@ -93,6 +95,31 @@ namespace KongZuo
             GUI.matrix=old;
         }
 
+        void DrawGroundRoute(Vector3[] route, int first, Camera camera, float w, float h)
+        {
+            var previous = GUI.color;
+            var origin = camera.transform.position;
+            origin.y = 0f;
+            for (int i = first; i < route.Length; i++)
+            {
+                var endpoint = route[i];
+                int dots = Mathf.CeilToInt(Vector3.Distance(origin, endpoint) / .48f);
+                for (int dot = 1; dot <= dots; dot++)
+                {
+                    var point = Vector3.Lerp(origin, endpoint, (float)dot / dots) + Vector3.up * .12f;
+                    var view = camera.WorldToViewportPoint(point);
+                    if (view.z < .5f || view.x < 0f || view.x > 1f || view.y < 0f || view.y > 1f) continue;
+                    if (Physics.Linecast(camera.transform.position, point, out var hit, ~0, QueryTriggerInteraction.Ignore) &&
+                        !hit.collider.transform.IsChildOf(camera.transform.root) && Vector3.Distance(hit.point, point) > .2f)
+                        continue;
+                    float size = Mathf.Clamp(25f / view.z, 2f, 8f);
+                    Fill(new Rect(view.x * w - size * .5f, (1f - view.y) * h, size, size * .45f), new Color(1f, .77f, .4f, .8f));
+                }
+                origin = endpoint;
+            }
+            GUI.color = previous;
+        }
+
         private void OnGUI()
         {
             if(CaptureHidden)return;
@@ -111,29 +138,57 @@ namespace KongZuo
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
             try
             {
-                // Cover baked light, emissive materials and the sky during the swap.
-                var story = KZStoryDirector.Current;
-                if (story != null && story.WalkingToEntrance)
+                if (PhonePlaying)
                 {
-                    if (story.OpeningShade > 0f)
-                        Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.OpeningShade));
+                    DrawPhoneCall(w, h);
                     return;
                 }
+                // Cover baked light, emissive materials and the sky during the swap.
+                var story = KZStoryDirector.Current;
                 if (story != null && story.AuditoriumDarkness > 0f)
                     Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.AuditoriumDarkness));
+                if (story && story.EchoReturnBlackout > 0f)
+                {
+                    Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, story.EchoReturnBlackout));
+                    return;
+                }
+                if (story && story.PlayingMemory)
+                {
+                    if (CanShowStoryLine) DrawStoryLine(w, h);
+                    return;
+                }
+                var chapter = KZChapter02Director.Current;
+                if (chapter && (chapter.IsEcho || chapter.EndingVisible))
+                {
+                    DrawChapterOverlay(w,h);
+                    if (chapter.EchoBlackout > 0f && !chapter.Paused)
+                        Fill(new Rect(0,0,w,h),new Color(0,0,0,chapter.EchoBlackout));
+                    return;
+                }
+                var held = heldReading && IsHeldReading ? KZHandInteraction.Current : null;
+                if (held != null && held.SceneInspection)
+                {
+                    DrawInspectionDetails(held, w, h, scale);
+                    if (CanShowStoryLine) DrawStoryLine(w, h);
+                    return;
+                }
+                bool speaking = CanShowStoryLine;
+                bool exploring = CanShowExplorationSubtitle;
+                bool tooFar = distantPickup && !IsModal && !KZInventoryUI.IsOpen;
+                bool showHints = !speaking && !exploring && !tooFar && !DetailSubtitleVisible;
                 if(visibility<.05f && !KZHandInteraction.BlocksWorld && !KZInventoryUI.IsOpen && !ChapterModal)
                 {
                     Fill(new Rect(28,26,3,70),Red);
                     GUI.Label(new Rect(45,24,560,28),chapterName,sectionStyle);
                     var exploration=KZExplorationHints.Current;
-                    if(exploration!=null&&exploration.Opacity>0&&!string.IsNullOrEmpty(exploration.Text))
+                    if(showHints&&exploration!=null&&exploration.Opacity>0&&!string.IsNullOrEmpty(exploration.Text))
                     {
                         GUI.color=new Color(1,1,1,exploration.Opacity);
                         DrawGuide(exploration,w,h);
                         GUI.Label(new Rect(45,55,620,75),"提示  ·  "+exploration.Text,sectionStyle);
                         GUI.color=color;
                     }
-                    if(hintVisibility>0)
+                    if(showHints&&hintVisibility>0)
                     {
                         GUI.color=new Color(1,1,1,hintVisibility);
                         var hintRect=new Rect(w*.5f-230,h-130,460,42);
@@ -143,7 +198,7 @@ namespace KongZuo
                     }
                     GUI.Label(new Rect(w*.5f-7,h*.5f-13,20,25),"·",sectionStyle);
                     string photoControl = KZChapter02Director.Current != null ? "F 翻面 / 记录门锁" : "F 照片对位";
-                    GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   "+photoControl+"   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
+                    if (showHints) GUI.Label(new Rect(30,h-32,w-60,24),"WASD 移动   ·   E 调查   ·   "+photoControl+"   ·   长按 B 背包   ·   Tab 调查笔记",smallStyle);
                 }
                 if(visibility>0)
                 {
@@ -173,8 +228,13 @@ namespace KongZuo
                     {reducedMotion=!reducedMotion;PlayerPrefs.SetInt("KongZuo.UI.ReducedMotion",reducedMotion?1:0);}
                     GUI.color=color;GUI.enabled=enabled;
                 }
-                DrawChapterOverlay(w,h);
-                if(Time.unscaledTime<toastUntil&&!string.IsNullOrEmpty(toast))
+                // Inventory documents keep the archive beside their inspection hotspots.
+                if (held != null && held.ActiveDefinition.id is "c2.voucher" or "c2.letter" or "c2.program" or "c2.xuNote")
+                    DrawInspectionDetails(held, w, h, scale);
+                if (speaking) DrawStoryLine(w,h);
+                else if (exploring) DrawExplorationSubtitle(w,h);
+                else if (tooFar) DrawSubtitle(new Rect(0, h - 112, w, 48), storyLines[6], 1f);
+                if(showHints && Time.unscaledTime<toastUntil&&!string.IsNullOrEmpty(toast))
                 {
                     float a=Mathf.Min(Mathf.Clamp01((Time.unscaledTime-toastStart)/.18f),Mathf.Clamp01((toastUntil-Time.unscaledTime)/.35f));
                     GUI.color=new Color(1,1,1,a);
@@ -183,15 +243,30 @@ namespace KongZuo
                     Fill(new Rect(r.x,r.y,3,r.height),Red);
                     GUI.Label(new Rect(r.x+18,r.y+8,r.width-36,r.height-10),toast,sectionStyle);
                 }
-                var chapter = KZChapter02Director.Current;
-                if (chapter != null && chapter.EchoBlackout > 0f && !chapter.Paused)
-                {
-                    GUI.color = Color.white;
-                    Fill(new Rect(0, 0, w, h), new Color(0, 0, 0, chapter.EchoBlackout));
-                }
             }
             finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
         }
+        private bool CanShowExplorationSubtitle => !string.IsNullOrEmpty(explorationSubtitle) &&
+            Time.unscaledTime < explorationSubtitleUntil && !IsModal && !KZInventoryUI.IsOpen;
+
+        private void DrawExplorationSubtitle(float width,float height)
+        {
+            float alpha = Mathf.Clamp01((explorationSubtitleUntil - Time.unscaledTime) / .3f);
+            DrawSubtitle(new Rect(width * .17f, height - 112f, width * .66f, 48f), explorationSubtitle, alpha);
+        }
+
+        private void DrawSubtitle(Rect rect, string line, float alpha)
+        {
+            Color old=GUI.color;
+            GUI.color=new Color(1,1,1,alpha);
+            explorationSubtitleStyle ??= new GUIStyle(sectionStyle){alignment=TextAnchor.MiddleCenter,fontSize=23};
+            explorationSubtitleStyle.normal.textColor=Color.black;
+            GUI.Label(new Rect(rect.x+1,rect.y+2,rect.width,rect.height),line,explorationSubtitleStyle);
+            explorationSubtitleStyle.normal.textColor=KZUiTheme.Ink;
+            GUI.Label(rect,line,explorationSubtitleStyle);
+            GUI.color=old;
+        }
+
         private void RequestClose()
         {
             if(renderDocument)ClosePage();
@@ -245,7 +320,6 @@ namespace KongZuo
                     ?(hasBack?"背面内容已自动记录 · F 翻回正面":"背面没有额外内容，正面内容已记录。")
                     :(hasBack?"正面内容已自动记录 · F 翻面可查看背面":"正面内容已自动记录。");
                 GUI.Label(new Rect(area.x+38,area.yMax-166,area.width-76,38),status,smallStyle);
-                if(back&&!string.IsNullOrEmpty(item.inspectionAction)&&Button(new Rect(area.x+38,area.yMax-120,area.width-76,38),"揭开封底夹层"))KZHandInteraction.Current.PerformInspectionAction();
             }
             GUI.color=old;
         }

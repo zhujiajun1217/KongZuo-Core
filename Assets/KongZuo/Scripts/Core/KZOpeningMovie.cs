@@ -114,6 +114,7 @@ namespace KongZuo
                     return false;
                 }
 
+                picture.GetComponent<AspectRatioFitter>().aspectRatio = (float)clip.width / clip.height;
                 target = new RenderTexture((int)clip.width, (int)clip.height, 0, RenderTextureFormat.ARGB32);
                 target.name = "KZ_OpeningMovie_RT";
                 target.Create();

@@ -43,6 +43,7 @@ namespace KongZuo
     // These IDs use a separate namespace from the previous prototype and chapter one.
     public static class KZChapter02Flags
     {
+        public const string Mirror = "C2.B2.MIRROR_INSPECTED";
         public const string Drawer = "C2.B2.DRAWER_OPEN", Latch = "C2.B2.MIRROR_LATCH_RIGHT", Cache = "C2.B2.MIRROR_CACHE_OPEN", Program = "C2.B2.PROGRAM_ACQUIRED", Compartment = "C2.B2.COMPARTMENT_OPEN";
         public static string Side(string id, bool back) => "C2.V1.SIDE." + id + (back ? ".BACK" : ".FRONT");
         public const string Started = "C2.V1.STARTED";

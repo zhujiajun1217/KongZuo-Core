@@ -160,6 +160,16 @@ public static class KZChapter02Tests
         {
             if (KZHud.IsModal || KZHandInteraction.InputBlockedThisFrame) return false;
             InteractLegacy(action);
+            if (action == KZActionKind.Phone)
+            {
+                var audio = KZAudioFeedback.Current;
+                Check(audio != null && new SerializedObject(audio).FindProperty("phone").objectReferenceValue is AudioClip,
+                    "prologue phone has its original ring sound assigned");
+                Check(KZHud.IsModal && !KZHud.HasReadingPage && !session.HasFlag(flag),
+                    "answering starts the subtitle call before advancing progress");
+                legacyReadStep = 2;
+                return false;
+            }
             legacyReadStep = 1;
             return false;
         }
@@ -173,15 +183,6 @@ public static class KZChapter02Tests
                     InteractLegacy(action);
                 }
                 return false;
-            }
-            if (action == KZActionKind.Phone)
-            {
-                var audio = KZAudioFeedback.Current;
-                Check(audio != null && new SerializedObject(audio).FindProperty("phone").objectReferenceValue is AudioClip,
-                    "prologue phone has its original ring sound assigned");
-                Check(KZHud.LastReadBody.StartsWith("\u4f60\u62ff\u8d77\u542c\u7b52\u3002") &&
-                    KZHud.LastReadBody.Contains("\u4f55\u6587\u658c") && !session.HasFlag(flag),
-                    "answering the phone shows the original dialogue before advancing progress");
             }
             Close();
             legacyReadStep = 2;
