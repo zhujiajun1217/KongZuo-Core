@@ -54,6 +54,45 @@ namespace KongZuo
             GUI.Label(new Rect(0,0,r.width-30,h),text??"",bodyStyle);
             GUI.EndScrollView();
         }
+        void DrawGuide(KZExplorationHints hints,float w,float h)
+        {
+            if(Event.current.type!=EventType.Repaint||!hints.TryGuide(out var view,out bool inventory))return;
+            if(inventory)
+            {
+                Fill(new Rect(44,134,150,34),KZUiTheme.Panel);
+                GUI.Label(new Rect(55,136,136,30),"B  打开背包",sectionStyle);
+                return;
+            }
+
+            var center=new Vector2(w,h)*.5f;
+            var offset=new Vector2((view.x-.5f)*w,(.5f-view.y)*h);
+            bool visible=view.z>0&&Mathf.Abs(offset.x)<center.x-40&&Mathf.Abs(offset.y)<center.y-80;
+            // Perspective reverses the horizontal projection behind the camera.
+            if(view.z<=0)offset=view.x>.5f?Vector2.left:Vector2.right;
+            var pos=visible?center+offset+Vector2.up*30:center+offset.normalized*135;
+            float angle=visible?45:Mathf.Atan2(offset.y,offset.x)*Mathf.Rad2Deg;
+            var old=GUI.matrix;
+            GUI.matrix=old*Matrix4x4.TRS(pos,Quaternion.Euler(0,0,angle),Vector3.one);
+            var gold=new Color(1,.82f,.45f);
+            var shadow=new Color(.12f,.06f,.03f,.9f);
+            if(visible)
+            {
+                Fill(new Rect(-10,-10,20,20),shadow);
+                Fill(new Rect(-8,-8,16,16),gold);
+                Fill(new Rect(-5,-5,10,10),shadow);
+            }
+            else
+            {
+                for(int sign=-1;sign<=1;sign+=2)
+                {
+                    GUI.matrix=old*Matrix4x4.TRS(pos,Quaternion.Euler(0,0,angle+sign*40),Vector3.one);
+                    Fill(new Rect(-20,-4,23,8),shadow);
+                    Fill(new Rect(-18,-2,19,4),gold);
+                }
+            }
+            GUI.matrix=old;
+        }
+
         private void OnGUI()
         {
             if(CaptureHidden)return;
@@ -85,6 +124,7 @@ namespace KongZuo
                     if(exploration!=null&&exploration.Opacity>0&&!string.IsNullOrEmpty(exploration.Text))
                     {
                         GUI.color=new Color(1,1,1,exploration.Opacity);
+                        DrawGuide(exploration,w,h);
                         GUI.Label(new Rect(45,55,620,75),"提示  ·  "+exploration.Text,sectionStyle);
                         GUI.color=color;
                     }

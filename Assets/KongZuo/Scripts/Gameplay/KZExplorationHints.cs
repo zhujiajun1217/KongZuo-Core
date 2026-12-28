@@ -98,19 +98,124 @@ namespace KongZuo
             bool ring=story&&story.isPrologue&&session&&session.HasFlag(KZFlags.Worksheet)&&!session.HasFlag(KZFlags.Phone)&&!phonePickedUp;
             KZAudioFeedback.SetPhoneRinging(ring);
         }
+        BoxCollider audience, approach;
+        Camera guideCamera;
+        KZInteractable target;
+        string targetStep;
+        bool exploring;
+
+        void Start()
+        {
+            if(gameObject.scene.name!=KZSceneNames.Prologue)return;
+            foreach(var root in gameObject.scene.GetRootGameObjects())
+            foreach(var trigger in root.GetComponentsInChildren<KZStoryTrigger>(true))
+            {
+                if(trigger.zone==KZZone.Audience)audience=trigger.GetComponent<BoxCollider>();
+                if(trigger.zone==KZZone.ApproachSeat)approach=trigger.GetComponent<BoxCollider>();
+            }
+        }
+
         bool InFoyer()
         {
-            var story=KZStoryDirector.Current;if(!story||!story.player)return false;
-            foreach(var zone in story.gameObject.scene.GetRootGameObjects())
-            foreach(var trigger in zone.GetComponentsInChildren<KZStoryTrigger>())
-            {
-                if(trigger.zone!=KZZone.Audience)continue;
-                var box=trigger.GetComponent<BoxCollider>();
-                var point=trigger.transform.InverseTransformPoint(story.player.transform.position)-box.center;
-                return point.z < -box.size.z*.5f+.25f;
-            }
-            return false;
+            var story=KZStoryDirector.Current;
+            if(!audience||!story||!story.player)return false;
+            var point=audience.transform.InverseTransformPoint(story.player.transform.position)-audience.center;
+            return point.z < -audience.size.z*.5f+.25f;
         }
+
+        KZInteractable FindTarget(string step)
+        {
+            KZActionKind action;
+            switch(step)
+            {
+                case "p.door": return KZMainlineTheatre.Entrance;
+                case "p.phone": action=KZActionKind.Phone;break;
+                case "p.seat": case "c1.echo": action=KZActionKind.Seat07;break;
+                case "p.register": action=KZActionKind.Register;break;
+                case "p.program": action=KZActionKind.Program;break;
+                case "c1.ritual": action=KZActionKind.Ritual;break;
+                case "c1.photo": action=KZActionKind.OldPhoto;break;
+                case "c1.ticket": action=KZActionKind.Ticket;break;
+                case "c1.record": action=KZActionKind.WorkRecord;break;
+                case "c1.relic": action=KZActionKind.RelicDecision;break;
+                case "c1.backstage": action=KZActionKind.BackstageDoor;break;
+                default:
+                    var chapter=KZChapter02Director.Current;
+                    if(!chapter||chapter.evidence==null)return null;
+                    string id=step switch
+                    {
+                        "c2.key"=>"maintenance", "c2.open"=>"gate",
+                        "c2.portrait"=>"portrait", "c2.friend"=>"friend",
+                        "c2.drawer"=>"drawer", "c2.note"=>"hint", "c2.latch"=>"latch",
+                        "c2.cache"=>"cache", "c2.program"=>"program", "c2.thread"=>"redThread",
+                        "c2.xu"=>"xuNote", "c2.label"=>"label",
+                        "c2.east" or "c2.lock" or "c2.photo" or "c2.finish"=>"eastLock",
+                        _=>null
+                    };
+                    if(id==null)return null;
+                    foreach(var item in chapter.evidence)
+                        if(item&&item.evidenceId==id)return item.GetComponent<KZInteractable>();
+                    return null;
+            }
+            foreach(var root in gameObject.scene.GetRootGameObjects())
+            foreach(var item in root.GetComponentsInChildren<KZInteractable>(true))
+                if(item.action==action)return item;
+            return null;
+        }
+
+        public bool TryGuide(out Vector3 viewport,out bool inventory)
+        {
+            viewport=default;
+            inventory=false;
+            if(!exploring||Opacity<=0||string.IsNullOrEmpty(Text))return false;
+            var session=KZGameSession.Instance;
+            var story=KZStoryDirector.Current;
+            var chapter=KZChapter02Director.Current;
+            var player=story?story.player:chapter?chapter.player:null;
+            if(!session||!player)return false;
+            if(!guideCamera)guideCamera=player.GetComponentInChildren<Camera>();
+            if(!guideCamera||!guideCamera.isActiveAndEnabled)return false;
+
+            string step=Timer.Step.Id;
+            if(step=="p.phone"&&!session.HasFlag(KZFlags.Door))step="p.door";
+            inventory=step=="c2.compartment"||step=="c2.voucher"||step=="c2.letter"||
+                (step=="c2.note"&&session.FindItem("c2.hint")!=null)||
+                (step=="c2.xu"&&session.FindItem("c2.xuNote")!=null);
+            if(inventory)return true;
+
+            Vector3 point;
+            if(step=="p.foyer"||step=="p.return")
+            {
+                if(!audience)return false;
+                // Cross the same threshold used by the story trigger in either direction.
+                float z=-audience.size.z*.5f+(step=="p.foyer"?-1.5f:1.5f);
+                point=audience.transform.TransformPoint(audience.center+Vector3.forward*z);
+            }
+            else if(step=="p.approach")
+            {
+                if(!approach)return false;
+                point=approach.bounds.center;
+            }
+            else if(step=="c1.align")
+            {
+                var puzzle=story?story.photoAlignment:null;
+                if(!puzzle||!puzzle.referenceView)return false;
+                point=puzzle.referenceView.position;
+                if(Vector3.Distance(guideCamera.transform.position,point)<=puzzle.maxViewDistance)
+                    point=guideCamera.transform.position+puzzle.referenceView.forward*5;
+            }
+            else
+            {
+                if(targetStep!=step){targetStep=step;target=FindTarget(step);}
+                if(!target||!target.isActiveAndEnabled)return false;
+                var box=target.interactionCollider;
+                if(!box)box=target.GetComponent<Collider>();
+                point=box&&box.enabled&&box.gameObject.activeInHierarchy?box.bounds.center:target.transform.position;
+            }
+            viewport=guideCamera.WorldToViewportPoint(point);
+            return true;
+        }
+
         void Update()
         {
             RefreshPhone();
@@ -120,7 +225,7 @@ namespace KongZuo
             if(foyer&&session.HasFlag(KZFlags.Phone)&&session.HasFlag(KZFlags.Seat)&&session.HasFlag(KZFlags.Register))
                 story.AudienceExited();
             var step=KZExplorationHintRules.Resolve(gameObject.scene.name,session.HasFlag,foyer);
-            bool exploring=Application.isFocused&&Time.timeScale>0&&Cursor.lockState==CursorLockMode.Locked&&
+            exploring=Application.isFocused&&Time.timeScale>0&&Cursor.lockState==CursorLockMode.Locked&&
                 !KZHud.IsModal&&!KZInventoryUI.IsOpen&&!KZHandInteraction.BlocksWorld&&
                 !KZHandInteraction.InputBlockedThisFrame&&!KZPhotoAlignmentPuzzle.IsAnyActive&&
                 !(story&&story.IsBusy)&&!(chapter&&(chapter.IsBusy||chapter.EndingVisible));
