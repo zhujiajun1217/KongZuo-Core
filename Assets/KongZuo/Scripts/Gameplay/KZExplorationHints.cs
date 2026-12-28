@@ -33,7 +33,7 @@ namespace KongZuo
             {
                 if(!has(KZFlags.Worksheet))return default;
                 if(!has(KZFlags.Phone))return H("p.phone",15,has(KZFlags.Door)?"接听前厅办公室里响起的电话。":"推开正门，接听前厅办公室里响起的电话。");
-                if(!has(KZFlags.Seat))return H("p.seat",90,"到观众厅探索第一排七号座位。");
+                if(!has(KZFlags.Seat))return H("p.seat",0,"到观众厅探索第一排七号座位。");
                 if(!has(KZFlags.Register))return H("p.register",60,"去售票口核对1992年的座位登记表。");
                 if(!has(KZFlags.AnomalyStarted))
                     return has(KZFlags.AudienceLeft)||inFoyer
@@ -45,12 +45,13 @@ namespace KongZuo
             }
             if(scene==KZSceneNames.ChapterOne)
             {
-                if(!has(KZFlags.Ritual))return H("c1.ritual",120,"到前厅查看《留座戏》宣传册。");
-                if(!has(KZFlags.Photo))return H("c1.photo",20,"查看前厅的旧照片，留意照片正反面。");
-                if(!has(KZFlags.Ticket))return H("c1.ticket",30,"到售票口查看同一晚留下的旧票根。");
+                if(!has(KZFlags.PhotoAligned) && !has(KZFlags.Ritual))return H("c1.ritual",120,"到前厅查看《留座戏》宣传册。");
+                if(!has(KZFlags.PhotoAligned) && !has(KZFlags.Photo))return H("c1.photo",20,"查看前厅的旧照片，留意照片正反面。");
+                if(!has(KZFlags.PhotoAligned) && !has(KZFlags.Ticket))return H("c1.ticket",30,"到售票口查看同一晚留下的旧票根。");
+                if(!has(KZFlags.StagePhoto) && !has(KZFlags.PhotoAligned))return H("c1.stagephoto",20,"查看前厅长桌上的观众厅照片。");
                 if(!has(KZFlags.PhotoAligned))return H("c1.align",30,"回到观众厅，按 F 将旧照片与舞台对位。");
-                if(!has(KZFlags.WorkRecord))return H("c1.record",30,"查看前厅的场务物品记录，和旧照片核对。");
-                if(!has(KZFlags.RelicIdentified))return H("c1.relic",30,"查看七号座遗物推理记录，核对照片与场务记录。");
+                if(!has(KZFlags.WorkRecord))return H("c1.record",0,"查看前厅的场务物品记录，和旧照片核对。");
+                if(!has(KZFlags.RelicIdentified))return H("c1.relic",0,"查看七号座遗物推理记录，核对照片与场务记录。");
                 if(!has(KZFlags.EchoFinished))return H("c1.echo",30,"回到第一排七座，再次查看椅面。");
                 return H("c1.backstage",30,"沿舞台侧边通路到左侧木梯，查看后台工作门。");
             }
@@ -63,6 +64,7 @@ namespace KongZuo
             {
                 if(!has(KZChapter02Flags.Drawer))return H("c2.drawer",60,"查看化妆台右侧抽屉。");
                 if(!has(KZChapter02Flags.Side("hint",true))&&!has(KZChapter02Flags.Cache))return H("c2.note",20,"查看抽屉便签的背面，留意镜背的说明。");
+                if(!has(KZChapter02Flags.Mirror) && !has(KZChapter02Flags.Latch))return H("c2.mirror",45,"先调查化妆台上的破镜。");
                 if(!has(KZChapter02Flags.Latch))return H("c2.latch",45,"检查镜子右侧的铜扣。");
                 if(!has(KZChapter02Flags.Cache))return H("c2.cache",20,"铜扣已拨开，拉开镜后的木质背板。");
                 return H("c2.program",20,"查看镜后滑匣里的旧节目册。");
@@ -135,6 +137,7 @@ namespace KongZuo
                 case "p.program": action=KZActionKind.Program;break;
                 case "c1.ritual": action=KZActionKind.Ritual;break;
                 case "c1.photo": action=KZActionKind.OldPhoto;break;
+                case "c1.stagephoto": return KZStoryDirector.Current?.StagePhotoInteraction;
                 case "c1.ticket": action=KZActionKind.Ticket;break;
                 case "c1.record": action=KZActionKind.WorkRecord;break;
                 case "c1.relic": action=KZActionKind.RelicDecision;break;
@@ -146,12 +149,13 @@ namespace KongZuo
                     {
                         "c2.key"=>"maintenance", "c2.open"=>"gate",
                         "c2.portrait"=>"portrait", "c2.friend"=>"friend",
-                        "c2.drawer"=>"drawer", "c2.note"=>"hint", "c2.latch"=>"latch",
+                        "c2.drawer"=>"drawer", "c2.note"=>"hint", "c2.mirror"=>"mirror", "c2.latch"=>"latch",
                         "c2.cache"=>"cache", "c2.program"=>"program", "c2.thread"=>"redThread",
                         "c2.xu"=>"xuNote", "c2.label"=>"label",
                         "c2.east" or "c2.lock" or "c2.photo" or "c2.finish"=>"eastLock",
                         _=>null
                     };
+                    if(id=="mirror")return chapter.MirrorInteraction;
                     if(id==null)return null;
                     foreach(var item in chapter.evidence)
                         if(item&&item.evidenceId==id)return item.GetComponent<KZInteractable>();
@@ -161,6 +165,51 @@ namespace KongZuo
             foreach(var item in root.GetComponentsInChildren<KZInteractable>(true))
                 if(item.action==action)return item;
             return null;
+        }
+
+        // Waypoints follow the office exit and the central auditorium aisle.
+        int seatWaypoint;
+        readonly Vector3[] deskRoute = new Vector3[4];
+        static readonly Vector3[] seatRoute =
+        {
+            new(-6.5f, 0f, -15.4f),
+            new(-5.1f, 0f, -13.1f),
+            new(0f, 0f, -11f),
+            new(0f, 0f, -3f),
+            new(0f, 0f, 2.4f)
+        };
+
+        internal bool TryGroundRoute(out Vector3[] route, out int first, out Camera camera)
+        {
+            route = seatRoute;
+            first = 0;
+            camera = guideCamera;
+            if (!exploring || !guideCamera) return false;
+            string step = Timer.Step.Id;
+            if (step is "c1.record" or "c1.relic")
+            {
+                if (targetStep != step) { targetStep = step; target = FindTarget(step); }
+                if (!target) return false;
+                var eye = guideCamera.transform.position;
+                var desk = target.transform.position;
+                deskRoute[0] = new Vector3(0f, 0f, -3f);
+                deskRoute[1] = new Vector3(0f, 0f, -11f);
+                deskRoute[2] = new Vector3(desk.x, 0f, -13f);
+                deskRoute[3] = new Vector3(desk.x, 0f, desk.z + .65f);
+                first = eye.z > -2.2f ? 0 : eye.z > -10.3f ? 1 : eye.z > -12.4f ? 2 : 3;
+                route = deskRoute;
+                return true;
+            }
+            if (step != "p.seat") return false;
+            var position = guideCamera.transform.position;
+            if (position.x > -4.7f || position.z > -12.4f) seatWaypoint = Mathf.Max(seatWaypoint, 2);
+            if (position.z > -7f) seatWaypoint = Mathf.Max(seatWaypoint, 3);
+            if (position.z > -2f) seatWaypoint = 4;
+            while (seatWaypoint < seatRoute.Length - 1 &&
+                   Vector2.Distance(new Vector2(position.x, position.z), new Vector2(seatRoute[seatWaypoint].x, seatRoute[seatWaypoint].z)) < .95f)
+                seatWaypoint++;
+            first = seatWaypoint;
+            return true;
         }
 
         public bool TryGuide(out Vector3 viewport,out bool inventory)
@@ -184,7 +233,9 @@ namespace KongZuo
             if(inventory)return true;
 
             Vector3 point;
-            if(step=="p.foyer"||step=="p.return")
+            if(TryGroundRoute(out var route, out int first, out _))
+                point = route[first] + Vector3.up * .2f;
+            else if(step=="p.foyer"||step=="p.return")
             {
                 if(!audience)return false;
                 // Cross the same threshold used by the story trigger in either direction.

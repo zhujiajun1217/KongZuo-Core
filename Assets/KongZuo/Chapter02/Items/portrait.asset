@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: portrait
   m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
   id: c2.portrait
-  title: "\u6C88\u82B8\u5267\u7167"
+  title: "\u65e7\u7167\u7247"
   category: 1
   grip: 2
   disposition: 0
