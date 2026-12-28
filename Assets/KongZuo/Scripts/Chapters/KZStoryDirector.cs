@@ -522,7 +522,7 @@ namespace KongZuo
             SetEchoEnvironment(true);
             RenderSettings.fog = false;
             if (echoKey != null) echoKey.SetActive(false);
-            crowdHeads = KZAudienceFit.Build(crowdHeads);
+            crowdHeads = KZAudienceFit.BuildEchoAudience(crowdHeads);
             if (performer && echoRoute != null && echoRoute.Length >= 7 && echoRoute[0] && echoRoute[1] && echoRoute[6])
             {
                 echoActress.position = echoRoute[0].position;
