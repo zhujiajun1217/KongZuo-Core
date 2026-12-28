@@ -104,6 +104,13 @@ namespace KongZuo
                 if (KZInput.ConsumeInteract()) KZHud.Say(6);
                 return;
             }
+            var checklist = KZMainlineTheatre.Checklist;
+            if (target == null && !tooFar && checklist != null && checklist.TryFocus(viewCamera, hit, out var surveyItem))
+            {
+                KZHud.SetHint("[E] 清点 · " + KZAssetChecklist.Name(surveyItem));
+                if (KZInput.ConsumeInteract()) checklist.Complete(surveyItem);
+                return;
+            }
             if (target == null && !tooFar && hit.distance <= 2f && IsOrdinaryAudienceSeat(hit.collider))
             {
                 KZHud.SetHint("[E] 查看座位");

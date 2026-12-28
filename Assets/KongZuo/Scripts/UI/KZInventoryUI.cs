@@ -4,11 +4,11 @@ using UnityEngine;
 namespace KongZuo
 {
     [DefaultExecutionOrder(-120)]
-    public sealed class KZInventoryUI : MonoBehaviour
+    public sealed partial class KZInventoryUI : MonoBehaviour
     {
         const float Width = 1672, Height = 941;
         const int PageSize = 6;
-        static readonly string[] Filters = { "全部", "证物", "道具" };
+        static readonly string[] Filters = { "全部", "证物", "道具", "资产清点" };
         static readonly Color Line = new Color(.52f, .36f, .25f, .42f);
         readonly List<KZInventoryRecord> items = new List<KZInventoryRecord>();
 
@@ -35,6 +35,8 @@ namespace KongZuo
             IsOpen = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            if (category == SurveyTab && KZMainlineTheatre.Checklist == null) category = 0;
+            surveyMessage = "";
             RefreshItems();
             SelectFirstOnPage();
         }
@@ -146,12 +148,19 @@ namespace KongZuo
 
                 GUI.Label(new Rect(63, 36, 400, 97), "背包", title);
                 DrawTabs();
-                for (int i = 0; i < PageSize; i++) DrawCard(i);
-                DrawDetails();
-                DrawPages();
+                if (category == SurveyTab && KZMainlineTheatre.Checklist is { } checklist)
+                {
+                    DrawSurvey(checklist);
+                }
+                else
+                {
+                    for (int i = 0; i < PageSize; i++) DrawCard(i);
+                    DrawDetails();
+                    DrawPages();
 
-                GUI.enabled = oldEnabled && Selected != null;
-                DrawControl(77, "左键双击", "检视", 118);
+                    GUI.enabled = oldEnabled && Selected != null;
+                    DrawControl(77, "左键双击", "检视", 118);
+                }
                 GUI.enabled = oldEnabled;
                 if (DrawControl(1480, "Esc", "返回", 57)) Close();
             }
@@ -169,11 +178,13 @@ namespace KongZuo
             Fill(new Rect(74, 211, 893, 1), Line);
             for (int i = 0; i < Filters.Length; i++)
             {
-                var rect = new Rect(74 + i * 184, 148, 118, 61);
+                if (i == SurveyTab && KZMainlineTheatre.Checklist == null) continue;
+                var rect = new Rect(74 + i * 184, 148, i == SurveyTab ? 188 : 118, 61);
                 GUI.Label(rect, Filters[i], tab);
                 if (category == i) Fill(new Rect(rect.x, 210, rect.width, 5), KZUiTheme.Red);
                 if (!GUI.Button(rect, GUIContent.none, GUIStyle.none) || category == i) continue;
                 category = i;
+                surveyMessage = "";
                 page = 0;
                 RefreshItems();
                 SelectFirstOnPage();
