@@ -11,10 +11,18 @@ namespace KongZuo
         public string chapterName = "调查记录";
         private static KZHud current;
         private static string hint = "";
+        private string explorationSubtitle = "";
+        private float explorationSubtitleUntil;
         public static string LastReadBody { get; private set; } = "";
         public static bool HasReadingPage => current!=null&&current.pageTitle!=null;
         public static bool Busy => IsModal;
         public static bool IsHeldReading => KZHandInteraction.Current!=null&&KZHandInteraction.Current.IsInspecting;
+        internal static void ShowExplorationSubtitle(string text)
+        {
+            if (current == null || string.IsNullOrWhiteSpace(text)) return;
+            current.explorationSubtitle = text;
+            current.explorationSubtitleUntil = Time.unscaledTime + 3f;
+        }
         public static void CancelHeldReading()
         {
             if(current==null||!current.heldReading)return;
@@ -49,7 +57,7 @@ namespace KongZuo
 
         public static bool IsModal => KZPauseMenu.BlocksInput || HasOtherModal;
         internal static bool HasOtherModal => ChapterModal || KZTitleTransition.IsPlaying || (current != null &&
-            (current.pageTitle != null || current.journalOpen || current.relicOpen ||
+            (current.PhonePlaying || current.pageTitle != null || current.journalOpen || current.relicOpen ||
              current.closing || current.visibility > 0f || Time.frameCount <= current.blockThroughFrame));
 
         private void Awake()
@@ -59,10 +67,17 @@ namespace KongZuo
             reducedMotion = PlayerPrefs.GetInt("KongZuo.UI.ReducedMotion", 0) == 1;
             textSize = Mathf.Clamp(PlayerPrefs.GetInt("KongZuo.UI.TextSize", 19), 17, 25);
         }
-        private void OnDisable() { RestoreCursor(); }
+        private void OnDisable()
+        {
+            CancelPhoneCall();
+            StopStoryLines();
+            RestoreCursor();
+        }
         private void OnDestroy()
         {
             RestoreCursor();
+            if (detailIcon != null) Destroy(detailIcon);
+            if (detailHighlight != null) Destroy(detailHighlight);
             if (fire != null) Destroy(fire);
             if (current == this) { current = null; hint = ""; }
         }
@@ -118,6 +133,8 @@ namespace KongZuo
             string safeBody = body ?? "";
             LastReadBody=safeBody;
             current.heldReading=IsHeldReading;
+            current.detailUntil = 0;
+            if (IsHeldReading && KZHandInteraction.Current.SceneInspection) current.toastUntil = 0;
             current.journalOpen = current.relicOpen = false;
             current.pageEvidence = null;
             current.pageTitle = safeTitle;
@@ -190,8 +207,19 @@ namespace KongZuo
 
         private void Update()
         {
-            if (KZPauseMenu.BlocksInput) return;
+            if (KZPauseMenu.BlocksInput)
+            {
+                PauseStoryVoice();
+                return;
+            }
+            if (PhonePlaying)
+            {
+                UpdatePhoneCall();
+                return;
+            }
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f);
+            if (DetailSubtitleVisible && CanShowStoryLine) detailUntil += Time.unscaledDeltaTime;
+            UpdateStoryLine(Time.unscaledDeltaTime);
             contentAge += dt;
             bool active = pageTitle != null || journalOpen || relicOpen;
             float duration = reducedMotion ? .10f : (closing ? .22f : .38f);

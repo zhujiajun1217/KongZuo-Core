@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: friend
   m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZItemDefinition
   id: c2.friend
-  title: "\u6C88\u82B8\u987E\u5170\u751F\u6D3B\u5408\u7167"
+  title: "\u4e24\u4f4d\u6f14\u5458\u7684\u5408\u7167"
   category: 1
   grip: 2
   disposition: 0

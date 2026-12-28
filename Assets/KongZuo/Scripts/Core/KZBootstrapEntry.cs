@@ -348,17 +348,9 @@ namespace KongZuo
             if (session.OpeningPending)
             {
                 while (sceneLoad.progress < .9f) yield return null;
-                var curtain = Box("Opening fade", menu.parent, Color.clear, Rect.zero);
-                curtain.anchorMin = Vector2.zero;
-                curtain.anchorMax = Vector2.one;
-                curtain.offsetMin = curtain.offsetMax = Vector2.zero;
-                var shade = curtain.GetComponent<Image>();
-                for (float t = 0f; t < 1f;)
-                {
-                    t += Mathf.Min(.05f, Time.unscaledDeltaTime) / .45f;
-                    shade.color = new Color(0, 0, 0, Mathf.SmoothStep(0, 1, t));
-                    yield return null;
-                }
+                var movie = KZOpeningMovie.Create(menu.parent, font);
+                yield return movie.Play();
+                session.ConsumeOpening();
                 sceneLoad.allowSceneActivation = true;
             }
             if(menuListener!=null)menuListener.enabled=false;

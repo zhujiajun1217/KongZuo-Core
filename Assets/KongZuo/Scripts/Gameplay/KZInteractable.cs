@@ -6,7 +6,7 @@ namespace KongZuo
     {
         Worksheet, FrontDoor, Phone, Seat07, Register, Program,
         Ritual, OldPhoto, Ticket, SeatRecord, BackstageDoor, Poster,
-        WorkRecord, RelicDecision, ChapterTwo
+        WorkRecord, RelicDecision, ChapterTwo, StagePhoto
     }
 
     [DisallowMultipleComponent]
@@ -35,7 +35,7 @@ namespace KongZuo
             var pickup=GetComponent<KZPickupItem>();
             if (pickup != null && pickup.keepInteractionAfterCollection && pickup.IsCollected)
             {
-                KZHandInteraction.Current?.InspectSaved(KZGameSession.EnsureExists().FindItem(pickup.definition.id));
+                KZHandInteraction.Current?.InspectAtSource(KZGameSession.EnsureExists().FindItem(pickup.definition.id));
                 return;
             }
             if(pickup!=null&&pickup.CanPickup&&KZHandInteraction.Current!=null)

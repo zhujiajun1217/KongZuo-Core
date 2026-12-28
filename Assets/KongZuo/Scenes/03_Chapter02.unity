@@ -24841,6 +24841,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3092169581448238808, guid: 5df42f0035be8b445ab3a77ed0062661, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6547926633020855678, guid: 5df42f0035be8b445ab3a77ed0062661, type: 3}
     - {fileID: 397797420942282389, guid: 5df42f0035be8b445ab3a77ed0062661, type: 3}
@@ -36096,7 +36100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZInteractable
   action: 14
-  displayName: "\u6C88\u82B8\u65E7\u5267\u7167"
+  displayName: "\u65e7\u7167\u7247"
   body: 
   interactionDistance: 1.5
   interactionCollider: {fileID: 1461170553}
@@ -38220,7 +38224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KongZuo.KZInteractable
   action: 14
-  displayName: "\u6C88\u82B8\u4E0E\u987E\u5170\u751F\u6D3B\u5408\u7167"
+  displayName: "\u4e24\u4f4d\u6f14\u5458\u7684\u5408\u7167"
   body: 
   interactionDistance: 1.5
   interactionCollider: {fileID: 1563412791}
