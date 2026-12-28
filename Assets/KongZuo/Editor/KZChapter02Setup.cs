@@ -434,19 +434,20 @@ public static class KZChapter02Setup
         data.argument=new[]{
             Beat("1992 · 临时演出","[旧红线轻颤，2004年的环境声音渐远]",3,KZChapter02Motion.Cut),
             Beat("","沈芸整理布包。",5,KZChapter02Motion.Pack),
-            Beat("许承山","你不能现在走。",5,KZChapter02Motion.Enter),
-            Beat("沈芸","你不是说会和我一起吗？",3,KZChapter02Motion.Pack),
-            Beat("许承山","我知道。可外面还有人，再等一会儿。",4,KZChapter02Motion.Approach),
-            Beat("沈芸","你是不是也觉得，我不该走？",6,KZChapter02Motion.Pack),
-            Beat("许承山","我不是那个意思。",2,KZChapter02Motion.GrabWrist),
-            Beat("沈芸","那就放开。你不能替我决定。",4,KZChapter02Motion.PullAway),
+            Beat("许承山","你不能现在走。",5,KZChapter02Motion.Enter,"Xu_01_CannotLeave.wav"),
+            Beat("沈芸","我知道。",1.1f,KZChapter02Motion.HoldPose,"Shen_01_IKnow.mp3"),
+            Beat("沈芸","你不是说会和我一起吗？",3,KZChapter02Motion.Pack,"Shen_02_Together.mp3"),
+            Beat("许承山","我知道。可外面还有人，再等一会儿。",4,KZChapter02Motion.Approach,"Xu_02_Wait.wav"),
+            Beat("沈芸","你是不是也觉得，我不该走？",6,KZChapter02Motion.Pack,"Shen_03_ShouldNotGo.mp3"),
+            Beat("许承山","我不是那个意思。",2,KZChapter02Motion.GrabWrist,"Xu_03_NotWhatIMeant.wav"),
+            Beat("沈芸","那就放开！你不能替我决定。",4,KZChapter02Motion.PullAway,"Shen_04_LetGo.mp3"),
             Beat("","许承山挡在门口，残响在后续行为显现前中断。",4,KZChapter02Motion.BlockDoor),
-            Beat("林砚","他说‘不能现在走’……是说不许离开小镇，还是还有别的事？",5,KZChapter02Motion.Cut)
+            Beat("林砚","“不能现在走”，是指不能离开小镇，还是别的事？",5,KZChapter02Motion.Cut,"Assets/KongZuo/Audio/Resources/KZVoice/31.mp3")
         };
         data.eastDoor=new[]{
             Beat("1992 · 约20:15","烟气和混乱声中，沈芸由通廊西侧冲向东门。",6,KZChapter02Motion.RunToDoor),
-            Beat("沈芸","开门！",5,KZChapter02Motion.TurnLatch),
-            Beat("沈芸","有人吗？开门啊！",7,KZChapter02Motion.Knock),
+            Beat("沈芸","开门！",5,KZChapter02Motion.TurnLatch,"Shen_05_OpenDoor.mp3"),
+            Beat("沈芸","有人吗？开门啊！",7,KZChapter02Motion.Knock,"Shen_06_Anyone.mp3"),
             Beat("1992 · 临时演出","门没有打开。残响在此中断。",4,KZChapter02Motion.Cut),
             Beat("","残响突然中断。",2,KZChapter02Motion.Cut)
         };
@@ -454,7 +455,8 @@ public static class KZChapter02Setup
     }
     static KZChapter02Document Doc(string id,string title,string location,string front,string flag,string back="",bool requireBack=false) =>
         new KZChapter02Document{id=id,title=title,location=location,front=front,back=back,requiresBack=requireBack,flag=flag};
-    static KZChapter02Beat Beat(string speaker,string text,float seconds,KZChapter02Motion motion) =>
-        new KZChapter02Beat{speaker=speaker,subtitle=text,seconds=seconds,motion=motion};
+    static KZChapter02Beat Beat(string speaker,string text,float seconds,KZChapter02Motion motion,string recording=null) =>
+        new KZChapter02Beat{speaker=speaker,subtitle=text,seconds=seconds,motion=motion,
+            audio=recording==null?null:AssetDatabase.LoadAssetAtPath<AudioClip>(recording.StartsWith("Assets/") ? recording : Folder+"/Voice/"+recording)};
 }
 #endif

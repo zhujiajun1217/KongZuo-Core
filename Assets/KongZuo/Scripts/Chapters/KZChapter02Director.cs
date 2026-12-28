@@ -21,6 +21,7 @@ namespace KongZuo
         [SerializeField] private Transform[] realityScenery;
         public AudioSource echoAudio;
         public ParticleSystem smoke;
+        KZEastDoorFire eastFire;
         public KZChapter02Evidence eastLock;
         public KZInteractable MirrorInteraction { get; private set; }
         KZInteractable mirrorLatch;
@@ -55,6 +56,7 @@ namespace KongZuo
         Coroutine sequence;
         bool busy, replay, echoRunning, eastEcho, endingScheduled;
         bool gateClosedForEcho;
+        AudioSource echoVoice;
         bool echoTheatreActive, fogBeforeEcho;
         Color ambientBeforeEcho;
         readonly List<Renderer> hiddenRealityRenderers = new();
@@ -229,7 +231,7 @@ namespace KongZuo
         IEnumerator OpenProgramCompartment()
         {
             compartmentPlaying = true;
-            KZHud.Say(27);
+            KZHud.PlayInspectionLine(27);
             while (KZHud.IsStoryLinePending(27)) yield return null;
             compartmentPlaying = false;
             Mark(KZChapter02Flags.Compartment);
@@ -353,8 +355,11 @@ namespace KongZuo
                 }
                 else
                 {
-                    KZHud.ShowPage("门锁与划痕 · 2004","门锁和门把手旁留有旧划痕。那段记忆中，她曾从里面尝试开门。\n\n现有证据没有说明谁锁了门，也没有说明她最终去了哪里。\n\n关闭检视后，对准真实门锁按 F，用清点相机记录。",()=>{Mark(KZChapter02Flags.Lock);if(Has(KZChapter02Flags.Photo))ShowConclusion();});
-                    if (!Has(KZChapter02Flags.Photo)) KZHud.Say(Has(KZChapter02Flags.Lock) ? 43 : 39);
+                    session.RecordReadFile("门锁与划痕 · 2004",
+                        "门锁和门把手旁留有旧划痕。那段记忆中，她曾从里面尝试开门。\n\n现有证据没有说明谁锁了门，也没有说明她最终去了哪里。");
+                    Mark(KZChapter02Flags.Lock);
+                    if (Has(KZChapter02Flags.Photo)) ShowConclusion();
+                    else KZHud.Say(43);
                 }
                 return;
             }
@@ -458,10 +463,17 @@ namespace KongZuo
                 RestoreGatePose();
                 yield return HoldEchoBlackout();
                 EnterEchoTheatre();
-                actors.Prepare(east);echoLight.transform.position=actors.transform.position+Vector3.up*2;
+                actors.Prepare(east, eastLock ? eastLock.transform : null);
+                echoLight.transform.position=actors.transform.position+Vector3.up*2;
                 echoLight.enabled=true;
+                if (east)
+                {
+                    // Older chapter scenes still contain the single-puff placeholder.
+                    if (smoke) smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    eastFire = new KZEastDoorFire(echoCamera, actors.eastOrigin, eastLock ? eastLock.transform : null);
+                }
                 yield return FadeEcho(0f);
-                if(east&&smoke!=null)smoke.Play();if(echoAudio!=null)echoAudio.Play();
+                if (echoAudio) echoAudio.Play();
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {
                     // Empty and date-labelled beats are staging directions. Keep their time, sound and motion.
@@ -473,27 +485,44 @@ namespace KongZuo
                     }
                     Subtitle = spoken ? beat.subtitle?.Trim() ?? "" : "";
                     if (Subtitle.Length > 0) Transcript += Subtitle + "\n";
-                    actors.BeginBeat(beat.motion, beat.audio == null || echoAudio == null);
-                    if(beat.audio!=null&&echoAudio!=null)echoAudio.PlayOneShot(beat.audio);
-                    bool reflection = !east && beat.speaker == "林砚";
+                    bool reflection = !east && beat.speaker == "林砚" && !replay;
+                    actors.BeginBeat(beat.motion, !beat.audio || reflection);
                     float duration = Mathf.Max(.1f, beat.seconds);
-                    if (reflection && !replay)
+                    if (reflection)
                     {
                         KZHud.Say(31);
                         Subtitle = "";
                         while (KZHud.HasPendingStoryLine) yield return null;
                         continue;
                     }
-                    for (float t = 0; t < duration;)
+                    bool voiced = spoken && beat.audio;
+                    if (voiced) PlayEchoVoice(beat.audio);
+                    else if (beat.audio && echoAudio) echoAudio.PlayOneShot(beat.audio);
+                    for (float t = 0f; Paused || t < duration || (voiced && echoVoice.isPlaying);)
                     {
                         if (!Paused)
                         {
-                            t += Time.deltaTime;
-                            if (east) EastFireTime += Time.deltaTime;
-                            actors.Animate(beat.motion, Mathf.Clamp01(t / duration), duration);
+                            if (Subtitle.Length > 0 &&
+                                ((voiced && !echoVoice.isPlaying) || KZInput.ConsumeInteract()))
+                            {
+                                Subtitle = "";
+                                if (voiced) StopEchoVoice();
+                            }
+                            if (t < duration)
+                            {
+                                t += Time.deltaTime;
+                                actors.Animate(beat.motion, Mathf.Clamp01(t / duration), duration);
+                            }
+                            if (east)
+                            {
+                                EastFireTime += Time.deltaTime;
+                                eastFire?.Sample(EastFireTime);
+                            }
                         }
                         yield return null;
                     }
+                    Subtitle = "";
+                    if (voiced) StopEchoVoice();
                 }
                 yield return FadeEcho(1f);
                 RestoreEchoView();
@@ -579,18 +608,45 @@ namespace KongZuo
 
         void RestoreEchoView()
         {
+            eastFire?.Dispose();
+            eastFire = null;
             EastFireTime = 0f;
             RestoreEchoTheatre();
             gateClosedForEcho = false;
             if (session != null) RestoreGatePose();
             echoViewActive=false;
             if(actors!=null)actors.Hide();if(echoLight!=null)echoLight.enabled=false;
-            if(echoAudio!=null)echoAudio.Stop();if(smoke!=null)smoke.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            if(echoAudio!=null)echoAudio.Stop();
             Subtitle = "";
+        }
+
+        void PlayEchoVoice(AudioClip clip)
+        {
+            if (!echoVoice)
+            {
+                echoVoice = gameObject.AddComponent<AudioSource>();
+                echoVoice.playOnAwake = false;
+                echoVoice.spatialBlend = 0f;
+                if (echoAudio)
+                {
+                    echoVoice.volume = echoAudio.volume;
+                    echoVoice.outputAudioMixerGroup = echoAudio.outputAudioMixerGroup;
+                }
+            }
+            echoVoice.clip = clip;
+            echoVoice.Play();
+        }
+
+        void StopEchoVoice()
+        {
+            if (!echoVoice) return;
+            echoVoice.Stop();
+            echoVoice.clip = null;
         }
 
         void CleanupEcho()
         {
+            StopEchoVoice();
             EchoBlackout = 0f;
             RestoreEchoView();
             if(player!=null)player.EndObservation();
@@ -600,7 +656,13 @@ namespace KongZuo
             Subtitle="";busy=echoRunning=Paused=SkipConfirmation=false;sequence=null;idleSeconds=0;
         }
         public void TogglePause(){if(!IsEcho)return;Paused=!Paused;SkipConfirmation=false;SetPauseAudio();}
-        void SetPauseAudio(){if(echoAudio!=null){if(Paused)echoAudio.Pause();else echoAudio.UnPause();}if(smoke!=null){if(Paused)smoke.Pause();else if(eastEcho && echoTheatreActive && EastFireTime > 0f)smoke.Play();}Cursor.lockState=Paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=Paused;}
+        void SetPauseAudio(){
+            if (echoVoice && echoVoice.clip)
+            {
+                if (Paused) echoVoice.Pause();
+                else echoVoice.UnPause();
+            }
+            if(echoAudio!=null){if(Paused)echoAudio.Pause();else echoAudio.UnPause();}if(smoke!=null){if(Paused)smoke.Pause();else if(eastEcho && echoTheatreActive && EastFireTime > 0f)smoke.Play();}Cursor.lockState=Paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=Paused;}
         public void RequestSkip(){if(!IsEcho)return;Paused=SkipConfirmation=true;SetPauseAudio();}
         public void ConfirmSkip()
         {
@@ -663,15 +725,36 @@ namespace KongZuo
             if (saved)
             {
                 KZAudioFeedback.PlayCue(KZSoundCue.Paper);
-                KZHud.Say(44, 45);
                 ShowConclusion();
             }
         }
         void ShowConclusion()
         {
             if(!progress.CanFinish||Has(KZChapter02Flags.Done)||endingScheduled)return;
-            endingScheduled=true;KZHud.ShowPage("结案笔记 · 尚未结案","已确认：女子是沈芸。她购买了临槐到江州23:40的离镇凭证，但是否登车仍未知。许承山纸条约十一点后门会合、一同去车站。周明生铜钥匙与旧戏箱有用途关联。\n\n约20:15，她从通廊内侧尝试打开东门，当时门没有打开。门锁与旧划痕已拍照记录。\n\n未解：门为什么没有打开？她最终去了哪里？现有材料没有揭示锁门者或起火原因。",()=>
-            {endingScheduled=false;if(!progress.CanFinish)return;Mark(KZChapter02Flags.Done);EndingVisible=true;player.SetFreezeWalking(true);});
+            endingScheduled = true;
+            busy = true;
+            player.SetFreezeWalking(true);
+            sequence = StartCoroutine(PlayConclusion());
+        }
+
+        IEnumerator PlayConclusion()
+        {
+            KZHud.Say(44, 45);
+            yield return null;
+            while (KZHud.IsStoryLinePending(44) || KZHud.IsStoryLinePending(45))
+                yield return null;
+
+            sequence = null;
+            endingScheduled = false;
+            busy = false;
+            if (!progress.CanFinish)
+            {
+                player.SetFreezeWalking(false);
+                yield break;
+            }
+            session.RecordReadFile("结案笔记 · 尚未结案","已确认：女子是沈芸。她购买了临槐到江州23:40的离镇凭证，但是否登车仍未知。许承山纸条约十一点后门会合、一同去车站。周明生铜钥匙与旧戏箱有用途关联。\n\n约20:15，她从通廊内侧尝试打开东门，当时门没有打开。门锁与旧划痕已拍照记录。\n\n未解：门为什么没有打开？她最终去了哪里？现有材料没有揭示锁门者或起火原因。");
+            Mark(KZChapter02Flags.Done);
+            EndingVisible = true;
         }
         public void SetHypothesis(int value)
         {
@@ -701,7 +784,7 @@ namespace KongZuo
         void OnDisable()
         {
             KZHandInteraction.InspectionActionRequested-=InspectionAction;if(session!=null)session.FlagAdded-=Progressed;
-            Interrupt();KZHud.CaptureHidden=false;EndingVisible=false;if(player!=null)player.SetFreezeWalking(false);if(Current==this)Current=null;
+            Interrupt();endingScheduled=false;KZHud.CaptureHidden=false;EndingVisible=false;if(player!=null)player.SetFreezeWalking(false);if(Current==this)Current=null;
         }
     }
 }

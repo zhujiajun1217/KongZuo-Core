@@ -8,19 +8,23 @@ namespace KongZuo
     {
         public Transform shen, xu, shenWrist, xuHand, bag;
         public Transform argumentOrigin, eastOrigin;
-        public const string ArgumentRevision = "6.3-Pair-349";
+        public const string ArgumentRevision = "Pair-Wrist-576";
         Vector3 fromShen;
         bool atDoor;
         KZArgument63 stage;
         string argumentError;
-        KZShenYun eastPerformer;
-        Vector3 eastStart, eastStop;
-        Quaternion eastFacing;
-        bool useMotionSounds;
+        GameObject eastPerformer;
+        AnimationClip eastTake;
+        Material eastSkin, eastSilk, eastBinding;
+        const float EastScale = 1.23f;
+        bool useMotionSounds, finalCut;
         int lastStep;
         float lastSample;
-        const float EastTakeSeconds = 2.52f;
-        const float EastRepeatAt = 3.24f;
+        KZChapter02Motion previousMotion;
+        static readonly float[] Footfalls = { 1.18f, 1.48f, 1.78f, 2.08f, 2.38f, 2.72f, 3.04f };
+        static readonly float[] LatchTurns = { 7.65f, 9.35f };
+        static readonly float[] DoorHits = { 11.45f, 11.90f, 12.30f, 14.92f, 15.56f };
+
         void CloseArgument()
         {
             var old=stage;
@@ -30,7 +34,7 @@ namespace KongZuo
         void Report(System.Exception problem)
         {
             CloseArgument();
-            argumentError="[空座 6.3] 争执无法播放。"+problem.Message;
+            argumentError="[空座 · 双人抓腕] 争执无法播放。"+problem.Message;
             Debug.LogError(argumentError+"\n"+problem,this);
         }
         void OnDisable() { CloseArgument(); }
@@ -47,12 +51,12 @@ namespace KongZuo
                 GUI.Box(new Rect(12,12,Mathf.Min(860,Screen.width-24),62),argumentError);
         }
 #endif
-        public void Prepare(bool east)
+        public void Prepare(bool east, Transform latch = null)
         {
             CloseArgument();
             argumentError=null;
             atDoor=east;
-            if (eastPerformer) eastPerformer.gameObject.SetActive(false);
+            if (eastPerformer) eastPerformer.SetActive(false);
             var origin=east ? eastOrigin : argumentOrigin;
             transform.SetPositionAndRotation(origin.position,origin.rotation);
             gameObject.SetActive(true);
@@ -72,112 +76,151 @@ namespace KongZuo
             }
             shen.localPosition=new Vector3(-3,0,0);
             if(shenWrist) shenWrist.localPosition=new Vector3(.32f,1.05f,0);
-            PrepareEastPerformer();
+            PrepareEastPerformer(latch);
         }
 
-        void PrepareEastPerformer()
+        void PrepareEastPerformer(Transform latch)
         {
-            // Use the chapter's actual (mirrored) east-door anchor, not the
-            // rehearsal's old hard-coded +X door coordinates.
-            Vector3 towardsDoor = Vector3.ProjectOnPlane(eastOrigin.right, Vector3.up).normalized;
-            eastFacing = Quaternion.LookRotation(towardsDoor, Vector3.up);
-            // The current scene anchor is 0.15 m inside the lock interaction point.
-            // Transfer the rehearsal's timber contact distance and side offset.
-            Vector3 panel = eastOrigin.TransformPoint(.235f, 0f, .11f);
-            eastStop = panel - towardsDoor * KZShenYun.DoorDistance;
-            eastStart = eastOrigin.TransformPoint(-3f, 0f, 0f);
             if (!eastPerformer)
             {
-                var actor = new GameObject("沈芸_正式演出_东门");
-                actor.SetActive(false);
-                actor.transform.SetParent(transform, false);
-                var candidate = actor.AddComponent<KZShenYun>();
-                bool prepared = false;
-                try { prepared = candidate.Prepare(); }
-                catch (System.Exception ex) { Debug.LogException(ex, this); }
-                if (!prepared)
+                const string path = "KZCast61/EastShenYun";
+                var model = Resources.Load<GameObject>(path);
+                var fabric = Resources.Load<Texture2D>("QingHua");
+                eastTake = System.Array.Find(Resources.LoadAll<AnimationClip>(path),
+                    clip => !clip.name.StartsWith("__preview__") && Mathf.Abs(clip.length - 24f) < .05f);
+                if (!model || !fabric || !eastTake)
                 {
-                    Destroy(actor);
-                    Debug.LogWarning("[空座] 东门沈芸正式模型未能加载，保留原有演出占位。", this);
+                    Debug.LogError("[空座] 东门缺少连袖旗袍沈芸、青花贴图或 24 秒动作。", this);
                     return;
                 }
-                eastPerformer = candidate;
+
+                eastPerformer = Instantiate(model, transform, false);
+                eastPerformer.name = "沈芸_东门_连袖青花旗袍";
+                if (eastPerformer.TryGetComponent(out Animator animator)) animator.enabled = false;
+                KZCastFit61.Dress(eastPerformer);
+                ApplyEastFabric(fabric);
             }
-            eastPerformer.transform.SetPositionAndRotation(eastStart, eastFacing);
-            eastPerformer.gameObject.SetActive(true);
+
+            // The clip includes all strides and the braking step. Align its locked hand
+            // to the scene's actual iron bolt, leaving the model at its authored scale.
+            eastPerformer.SetActive(true);
+            eastTake.SampleAnimation(eastPerformer, 0f);
+            Transform rig = eastPerformer.transform;
+            rig.localScale = Vector3.one * EastScale;
+            Transform origin = KZCastFit61.Bone(rig, "EastOrigin");
+            Transform front = KZCastFit61.Bone(rig, "EastForward");
+            Vector3 forward = Vector3.ProjectOnPlane(eastOrigin.right, Vector3.up).normalized;
+            rig.rotation = Quaternion.LookRotation(forward) *
+                Quaternion.Inverse(Quaternion.LookRotation(front.position - origin.position)) * rig.rotation;
+            Vector3 bolt = latch ? latch.position : eastOrigin.TransformPoint(.15f, 1.31f, 0f);
+            // The new take travels 2.2742 model units, then reaches .36 to the latch.
+            Vector3 standingOrigin = bolt - EastScale *
+                (forward * (2.2742f + .36f) + Vector3.Cross(Vector3.up, forward) * .115f);
+            standingOrigin.y = eastOrigin.position.y;
+            rig.position += standingOrigin - origin.position;
             shen.gameObject.SetActive(false);
-            Debug.Log("[空座] 第二章东门已接入正式沈芸与 EastKnock 动作。", this);
+            previousMotion = KZChapter02Motion.RunToDoor;
+            lastSample = 0f;
         }
 
-        void AnimateEast(KZChapter02Motion motion, float t, float duration)
+        // The continuous arms and calves have no UVs for the old skin normal atlas.
+        // Use local materials so the first chapter and the argument keep their own settings.
+        static Material EastMaterial(Material source, Texture texture, Color tint, float smoothness)
         {
-            float elapsed = Mathf.Clamp01(t) * duration;
-            switch (motion)
+            var mat = new Material(source);
+            mat.SetTexture("_BaseMap", texture);
+            mat.SetColor("_BaseColor", tint);
+            mat.SetFloat("_Smoothness", smoothness);
+            mat.SetFloat("_Cull", 0f);
+            mat.DisableKeyword("_NORMALMAP");
+            return mat;
+        }
+
+        void ApplyEastFabric(Texture2D fabric)
+        {
+            foreach (Renderer part in eastPerformer.GetComponentsInChildren<Renderer>(true))
             {
-                case KZChapter02Motion.RunToDoor:
-                    // No new run clip: reuse the existing Walk cycle, matched to distance.
-                    // Retain the original six-second story beat and existing observation view.
-                    float distance = Vector3.Distance(eastStart, eastStop);
-                    float travel = Mathf.Min(Mathf.Max(.1f, distance / 1.61f), duration);
-                    float delay = Mathf.Min(1.2f, Mathf.Max(0f, duration - travel));
-                    float progress = Mathf.Clamp01((elapsed - delay) / travel);
-                    if (useMotionSounds)
-                        KZAudioFeedback.ActorStep(progress * distance * 2f / KZShenYun.Stride, ref lastStep);
-                    eastPerformer.transform.SetPositionAndRotation(
-                        Vector3.Lerp(eastStart, eastStop, progress), eastFacing);
-                    if (progress > 0f && progress < 1f)
-                        eastPerformer.Pose("Walk", progress * distance * .5f / KZShenYun.Stride);
-                    else
-                        eastPerformer.Pose("Idle", elapsed);
-                    break;
-                case KZChapter02Motion.TurnLatch:
-                    // The delivered FBX has no separate latch-turn animation.
-                    // Keep the original beat; use the existing knocking take's lead-in
-                    // before its first impact, rather than inventing a new take.
-                    eastPerformer.transform.SetPositionAndRotation(eastStop, eastFacing);
-                    float leadIn = Mathf.Max(0f, (KZShenYun.DoorHits[0] - 1f) / 60f);
-                    if (useMotionSounds && lastSample < leadIn && elapsed >= leadIn)
-                        KZAudioFeedback.PlayCue(KZSoundCue.Latch);
-                    lastSample = elapsed;
-                    eastPerformer.Pose("EastKnock", Mathf.Min(elapsed, leadIn));
-                    break;
-                case KZChapter02Motion.Knock:
-                    eastPerformer.transform.SetPositionAndRotation(eastStop, eastFacing);
-                    // As in the rehearsal: a 2.52-second take and a .72-second rest.
-                    // The existing 7-second beat can fit two complete passes.
-                    float sampleTime = elapsed;
-                    if (duration >= EastRepeatAt + EastTakeSeconds && elapsed >= EastRepeatAt)
-                        sampleTime -= EastRepeatAt;
-                    if (sampleTime < lastSample) lastSample = 0f;
-                    if (useMotionSounds)
+                Material[] slots = part.sharedMaterials;
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    if (!slots[i]) continue;
+                    switch (slots[i].name)
                     {
-                        foreach (int frame in KZShenYun.DoorHits)
-                        {
-                            if (lastSample < frame / 60f && sampleTime >= frame / 60f)
-                            {
-                                KZAudioFeedback.PlayCue(KZSoundCue.Knock);
-                                break;
-                            }
-                        }
+                        case "QipaoPrint":
+                            if (!eastSilk) eastSilk = EastMaterial(slots[i], fabric, Color.white, .22f);
+                            slots[i] = eastSilk;
+                            break;
+                        case "Skin_legs":
+                            if (!eastSkin) eastSkin = EastMaterial(slots[i], Texture2D.whiteTexture,
+                                new Color(.91f, .70f, .60f), .19f);
+                            slots[i] = eastSkin;
+                            break;
+                        case "IndigoBinding":
+                            if (!eastBinding) eastBinding = EastMaterial(slots[i], Texture2D.whiteTexture,
+                                new Color(.08f, .13f, .41f), .22f);
+                            slots[i] = eastBinding;
+                            break;
                     }
-                    lastSample = sampleTime;
-                    eastPerformer.Pose("EastKnock", Mathf.Min(sampleTime, EastTakeSeconds));
-                    break;
-                case KZChapter02Motion.Cut:
-                    // Keep the final pose until the director's original cleanup hides the echo.
-                    eastPerformer.Pose("EastKnock", EastTakeSeconds);
-                    break;
+                }
+                part.sharedMaterials = slots;
             }
+        }
+
+        void OnDestroy()
+        {
+            if (eastSkin) Destroy(eastSkin);
+            if (eastSilk) Destroy(eastSilk);
+            if (eastBinding) Destroy(eastBinding);
+        }
+
+        void AnimateEast(KZChapter02Motion motion, float progress)
+        {
+            // The two consecutive Cut beats share one continuous six-second reaction.
+            float sample = motion switch
+            {
+                KZChapter02Motion.RunToDoor => 6f * progress,
+                KZChapter02Motion.TurnLatch => 6f + 5f * progress,
+                KZChapter02Motion.Knock => 11f + 7f * progress,
+                _ => finalCut ? 22f + 2f * progress : 18f + 4f * progress
+            };
+            eastTake.SampleAnimation(eastPerformer, sample);
+            if (useMotionSounds)
+            {
+                if (motion == KZChapter02Motion.RunToDoor)
+                {
+                    foreach (float time in Footfalls)
+                        if (lastSample < time && sample >= time)
+                            KZAudioFeedback.ActorStep(lastStep + 1, ref lastStep);
+                }
+                else if (motion == KZChapter02Motion.TurnLatch)
+                    PlayContacts(LatchTurns, KZSoundCue.Latch, sample);
+                else if (motion == KZChapter02Motion.Knock)
+                    PlayContacts(DoorHits, KZSoundCue.Knock, sample);
+            }
+            lastSample = sample;
+        }
+
+        void PlayContacts(float[] times, KZSoundCue cue, float sample)
+        {
+            foreach (float time in times)
+                if (lastSample < time && sample >= time) KZAudioFeedback.PlayCue(cue);
         }
 
         public void BeginBeat(KZChapter02Motion motion, bool useMotionSounds = true)
         {
             this.useMotionSounds = useMotionSounds;
-            lastSample = 0f;
-            lastStep = 0;
-            if(!atDoor) { stage?.Begin(motion); return; }
-            fromShen=shen.localPosition;
+            if (!atDoor) { stage?.Begin(motion); return; }
+            fromShen = shen.localPosition;
+            finalCut = previousMotion == KZChapter02Motion.Cut && motion == previousMotion;
+            previousMotion = motion;
+            if (motion == KZChapter02Motion.RunToDoor)
+            {
+                lastStep = 0;
+                lastSample = 0f;
+            }
         }
+
+
         public void Animate(KZChapter02Motion motion,float t,float duration=1f)
         {
             if(!atDoor)
@@ -186,9 +229,9 @@ namespace KongZuo
                 catch(System.Exception e) { Report(e); }
                 return;
             }
-            if(eastPerformer && eastPerformer.gameObject.activeSelf)
+            if(eastPerformer && eastPerformer.activeSelf)
             {
-                AnimateEast(motion,t,Mathf.Max(.1f,duration));
+                AnimateEast(motion, Mathf.Clamp01(t));
                 return;
             }
             float u=Mathf.SmoothStep(0,1,t);
@@ -205,7 +248,7 @@ namespace KongZuo
         public void Hide()
         {
             CloseArgument();
-            if(eastPerformer) eastPerformer.gameObject.SetActive(false);
+            if(eastPerformer) eastPerformer.SetActive(false);
             gameObject.SetActive(false);
         }
     }

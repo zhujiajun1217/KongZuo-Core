@@ -6,13 +6,13 @@ namespace KongZuo
     public sealed partial class KZHud
     {
         // Each entry corresponds to one voice clip, in conversation order.
-        private static readonly (string text, float seconds)[] PhoneLines =
+        private static readonly (string text, float seconds, string resource)[] PhoneLines =
         {
-            ("到了？", 1.4f),
-            ("刚到。", 1.5f),
-            ("值钱的早搬走了，剩下的照表登记。后台烧过，木头也朽了，别乱钻。", 7.5f),
-            ("档案也登记？", 1.8f),
-            ("登记数量就行。十二年前那些东西……没什么整理价值。", 6.3f)
+            ("到了？", 1.4f, "He_01_Arrived"),
+            ("刚到。", 1.5f, "Lin_02_Arrived"),
+            ("值钱的早搬走了，剩下的照表登记。后台烧过，木头也朽了，别乱钻。", 7.5f, "He_03_Inventory"),
+            ("档案也登记？", 1.8f, "Lin_04_Archive"),
+            ("登记数量就行。十二年前那些东西……没什么整理价值。", 6.3f, "He_05_Quantities")
         };
 
         [Header("序章电话配音（按台词顺序）")]
@@ -58,14 +58,11 @@ namespace KongZuo
             }
 
             phoneLineAge = 0f;
-            AudioClip voice = phoneVoices != null && phoneLineIndex < phoneVoices.Length
-                ? phoneVoices[phoneLineIndex] : null;
-            if (!voice)
-            {
-                int recording = phoneLineIndex switch { 2 => 40, 4 => 41, _ => 0 };
-                if (recording != 0) voice = LoadVoice(recording);
-            }
-            phoneLineDuration = voice ? Mathf.Max(1f, voice.length + .25f) : PhoneLines[phoneLineIndex].seconds;
+            var line = PhoneLines[phoneLineIndex];
+            AudioClip voice = Resources.Load<AudioClip>("KZPhoneVoices/" + line.resource);
+            if (!voice && phoneVoices != null && phoneLineIndex < phoneVoices.Length)
+                voice = phoneVoices[phoneLineIndex];
+            phoneLineDuration = voice ? voice.length : line.seconds;
             if (!voice) return;
 
             if (!phoneVoiceSource)
@@ -93,7 +90,9 @@ namespace KongZuo
                 return;
             }
             phoneLineAge += Time.unscaledDeltaTime;
-            if (KZInput.ConsumeInteract() || phoneLineAge >= phoneLineDuration)
+            bool lineFinished = phoneVoiceSource && phoneVoiceSource.clip
+                ? !phoneVoiceSource.isPlaying : phoneLineAge >= phoneLineDuration;
+            if (KZInput.ConsumeInteract() || lineFinished)
                 AdvancePhoneLine();
         }
 
@@ -131,7 +130,9 @@ namespace KongZuo
                 if (CanShowStoryLine) DrawStoryLine(width, height);
                 return;
             }
-            float alpha = Mathf.Clamp01(Mathf.Min(phoneLineAge / .12f, (phoneLineDuration - phoneLineAge) / .22f));
+            bool voiced = phoneVoiceSource && phoneVoiceSource.clip;
+            if (voiced && !phoneVoiceSource.isPlaying) return;
+            float alpha = voiced ? 1f : Mathf.Clamp01(Mathf.Min(phoneLineAge / .12f, (phoneLineDuration - phoneLineAge) / .22f));
             DrawSubtitle(new Rect(width * .07f, height - 126f, width * .86f, 68f),
                 PhoneLines[phoneLineIndex].text, alpha);
         }

@@ -20,7 +20,7 @@ public static class KZHandsPlayTests
     static int stage;
     static StringBuilder report;
     static KZHandInteraction driver;
-    static KZPickupItem borrowed,photo,ticket;
+    static KZPickupItem borrowed,photo,ticket,stagePhoto;
     static KZFirstPersonPlayer player;
     static KZGameSession session;
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
@@ -44,6 +44,11 @@ public static class KZHandsPlayTests
         EditorSceneManager.OpenScene(KZSceneNames.ChapterOnePath);EditorApplication.isPlaying=true;
     }
     public static void CommandLine(){SessionState.SetBool(Key+"Batch",true);Run();}
+    public static void PhotoCommandLine()
+    {
+        SessionState.SetBool(Key+"Photos",true);
+        CommandLine();
+    }
     static void Changed(PlayModeStateChange state)
     {
         if(!SessionState.GetBool(Key,false))return;
@@ -58,7 +63,7 @@ public static class KZHandsPlayTests
             EditorApplication.update-=Tick;
             if(SessionState.GetBool(Key+"HadSave",false))PlayerPrefs.SetString(SaveKey,SessionState.GetString(Key+"Save",""));
             else PlayerPrefs.DeleteKey(SaveKey);
-            PlayerPrefs.Save();SessionState.SetBool(Key,false);
+            PlayerPrefs.Save();SessionState.SetBool(Key,false);SessionState.SetBool(Key+"Photos",false);
             string old=SessionState.GetString(Key+"Scene","");if(!string.IsNullOrWhiteSpace(old)&&File.Exists(old))EditorSceneManager.OpenScene(old);
             if(batch)EditorApplication.Exit(SessionState.GetBool(Key+"Pass",false)?0:1);
         }
@@ -109,6 +114,11 @@ public static class KZHandsPlayTests
                     if(KZHud.IsModal)return;
                     var pickups=Object.FindObjectsByType<KZPickupItem>(FindObjectsInactive.Include,FindObjectsSortMode.None);
                     photo=pickups.First(p=>p.interaction.action==KZActionKind.OldPhoto);
+                    stagePhoto=pickups.Single(p=>p.interaction && p.interaction.action==KZActionKind.StagePhoto);
+                    if(SessionState.GetBool(Key+"Photos",false))
+                    {
+                        Near(photo);photo.interaction.Interact();stage=91;break;
+                    }
                     ticket=pickups.First(p=>p.interaction.action==KZActionKind.Ticket);
                     borrowed=pickups.First(p=>p.interaction.action==KZActionKind.SeatRecord);
                     Check(photo.definition.disposition==KZItemDisposition.Collect&&borrowed.definition.disposition==KZItemDisposition.ReturnToScene,"per-item collection policy");
@@ -188,9 +198,39 @@ public static class KZHandsPlayTests
                     if(driver.State!=KZHandState.Idle||KZHud.IsModal||KZHandInteraction.InputBlockedThisFrame)return;
                     Check(session.FindItem("tool.maintenance-key")!=null,"functional key collection persists without chapter-specific manager");
                     Object.Destroy(demoKey.gameObject);
+                    Near(stagePhoto);stagePhoto.interaction.Interact();stage=93;break;
+                case 91:
+                    if(!driver.IsInspecting)return;
+                    Close();stage=92;break;
+                case 92:
+                    if(driver.State!=KZHandState.Idle||KZHud.IsModal||KZHandInteraction.InputBlockedThisFrame)return;
+                    Check(session.FindItem(photo.definition.id)!=null,"first photo stows in backpack");
+                    Near(stagePhoto);stagePhoto.interaction.Interact();stage=93;break;
+                case 93:
+                    if(!driver.IsInspecting)return;
+                    Close();stage=94;break;
+                case 94:
+                    if(driver.State!=KZHandState.Idle||KZHud.IsModal||KZHandInteraction.InputBlockedThisFrame)return;
+                    var second=session.FindItem(stagePhoto.definition.id);
+                    Check(second!=null && session.FindItem(photo.definition.id)!=null && photo.definition.id!=second.id,
+                        "both mainline photos have distinct inventory entries");
+                    Check(session.HasFlag(KZFlags.Photo) && session.HasFlag(KZFlags.StagePhoto),"both photo callbacks complete");
+                    Check(!stagePhoto.interaction.enabled && stagePhoto.Visuals.All(r=>!r.enabled),"second photo leaves the table");
+                    Check(driver.InspectSaved(second),"stage photo reopens from catalog");
+                    stage=95;break;
+                case 95:
+                    if(!driver.IsInspecting)return;
+                    Check(driver.HeldModel && driver.ActiveDefinition==stagePhoto.definition,"backpack displays correct photo model");
+                    Close();stage=96;break;
+                case 96:
+                    if(driver.State!=KZHandState.Idle||KZHud.IsModal||KZHandInteraction.InputBlockedThisFrame)return;
+                    if(SessionState.GetBool(Key+"Photos",false))
+                    {
+                        report.AppendLine("PHOTO_PLAYMODE_PASS");Finish(true);break;
+                    }
                     puzzle=Object.FindFirstObjectByType<KZPhotoAlignmentPuzzle>();
                     photoPosition=driver.view.transform.position;photoRotation=driver.view.transform.rotation;
-                    puzzle.ToggleAlignment();
+                    if(!puzzle.IsActive)puzzle.ToggleAlignment();
                     Check(puzzle.IsActive&&!KZHandInteraction.BlocksWorld,"photo alignment keeps free movement");
                     Check(Vector3.Distance(driver.view.transform.position,photoPosition)<.00001f&&Quaternion.Angle(driver.view.transform.rotation,photoRotation)<.001f,"starting alignment never teleports body or camera");
                     player.TeleportView(puzzle.referenceView.position,puzzle.referenceView.rotation);stage=9;break;

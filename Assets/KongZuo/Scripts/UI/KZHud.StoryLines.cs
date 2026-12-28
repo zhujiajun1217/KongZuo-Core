@@ -9,46 +9,46 @@ namespace KongZuo
         static readonly Dictionary<int, string> storyLines = new()
         {
             [1] = "这些名字都严重受潮，看不清了......",
-            [2] = "这一行被人反复描过，唯独七号空着",
-            [3] = "座面上都是灰。去售票处核对一下。",
-            [4] = "这并没有什么特殊的",
+            [2] = "这行被人反复描过，唯独七号空着。",
+            [3] = "其他座面布满灰尘，唯独这里看上去干净一些。也许可以去售票处照旧记录核对。",
+            [4] = "这里好像没有什么特别的。",
             [5] = "那是谁？",
             [6] = "靠近一点，我才能拿到",
             [7] = "再多收集一点线索吧",
             [8] = "凭空出现的节目单...怎么可能会有这种事？",
             [9] = "这里究竟发生过什么?",
-            [10] = "九二年7月17日的留作戏...或许我得再去前厅看看",
+            [10] = "九二年七月十七日的留座戏……或许我得再去前厅看看。",
             [11] = "“七号座未售”？可为什么她会坐在七号座上 ...",
             [12] = "“中央座位不可坐人”，看来她违反了这条规则",
             [13] = "“活人占座，死人带走”，她坐的是死人的位置？",
             [14] = "周明生，留座戏就是为他开的",
             [15] = "这张照片是在观众厅拍的...这个红色的包是...",
             [16] = "要是能找到当时拍照的位置，应该就能看清那东西放在哪儿了",
-            [17] = "拿照片去比对一下位置吧",
+            [17] = "拿照片去对比一下位置吧。",
             [18] = "从结果来看，这张照片也指向一排七座",
             [19] = "他遗落的东西是...",
-            [20] = "也许我要回七号座再看看",
-            [21] = "我到底为什么会看到这些...算了，后台那里还有东西要清点，去看看吧",
-            [22] = "去后台清点。",
-            [23] = "门上锁了。",
+            [20] = "也许我要回到七号座再看看。",
+            [21] = "我到底为什么会看到这些……唉，算了。",
+            [22] = "后台那里还有东西要清点吧，去看看吧。",
+            [23] = "门上锁了，先去找钥匙吧。",
             [24] = "这个人 ...跟刚刚看到的人长得好像",
             [25] = "又是她",
-            [26] = "这面镜子和另一面不一样。",
-            [27] = "这里面好像夹着什么... 拿出来看看",
+            [26] = "这面镜子好像跟其他的不一样。",
+            [27] = "这里面好像夹着什么……拿出来看看。",
             [28] = "这应该也是她的东西，真是无处不在",
             [29] = "买了当晚的车票，她要离开临槐镇？",
             [30] = "这封信没写完，应该是写给与她合照的那名女子的",
-            [31] = "他说‘不能现在走’……是说不许离开小镇，还是还有别的事？",
-            [32] = "信里提到的承山……",
-            [33] = "得找找他的线索。",
+            [31] = "“不能现在走”，是指不能离开小镇，还是别的事？",
+            [32] = "嗯，那个男人应该是信里提到的承山。",
+            [33] = "去找找有关他的线索吧。",
             [34] = "许承山，他是当年的木工复核",
             [35] = "什么声音？！",
             [36] = "门锁为什么突然动了",
-            [37] = "那晚的门为什么是锁住的，她后面又去了哪？",
-            [38] = "看来，那个女人是沈芸没错了，12年前的失踪者",
-            [39] = "我得把这门锁拍下来。沈芸的失踪，或许另有蹊跷，我得找出这一切的答案",
-            [40] = "这是许承山写给她的信，芸...当年失踪的女演员也叫这个名字",
-            [41] = "他跟她约好一起去车站，可为什么又去阻拦她？",
+            [37] = "那一晚的门为什么是锁住的？她后面又去到哪儿？",
+            [38] = "看来，那个女人是沈芸没错了。十二年前的失踪者。",
+            [39] = "我得把这门锁拍下来。",
+            [40] = "芸……当年失踪的女演员也叫这名字。",
+            [41] = "他还跟她约好一起去车站，可为什么又去阻拦她？",
             [43] = "我得把这门锁拍下来。",
             [44] = "沈芸的失踪，或许另有蹊跷。",
             [45] = "我得找出这一切的答案。",
@@ -129,6 +129,16 @@ namespace KongZuo
             current.explorationSubtitleUntil = 0;
         }
 
+        internal static void PlayInspectionLine(int number, params int[] next)
+        {
+            if (!current || !storyLines.ContainsKey(number)) return;
+
+            current.StopStoryLines();
+            current.explorationSubtitleUntil = 0;
+            Say(number, next);
+            if (current.CanShowStoryLine && current.storyVoice) current.StartStoryVoice();
+        }
+
         internal static bool IsStoryLinePending(int number) =>
             current && (current.storyLine == number || current.followingLines.Contains(number));
 
@@ -147,13 +157,26 @@ namespace KongZuo
             followingLines.Clear();
         }
 
-        bool CanShowStoryLine => storyLine != 0 && Application.isFocused && !CaptureHidden && !KZTitleTransition.IsPlaying &&
+        bool CanShowStoryLine => storyLine != 0 && phoneLineIndex < 0 && Application.isFocused && !CaptureHidden && !KZTitleTransition.IsPlaying &&
             !KZPauseMenu.BlocksInput && !(KZChapter02Director.Current && KZChapter02Director.Current.Paused) && !KZInventoryUI.IsOpen && !journalOpen &&
             (!KZHandInteraction.BlocksWorld || (heldReading && IsHeldReading) || (storyLine == 18 && KZPhotoAlignmentPuzzle.IsAnyActive)) &&
             (!KZChapter02Director.Current || KZChapter02Director.Current.EchoBlackout <= 0f) &&
             (!KZStoryDirector.Current || KZStoryDirector.Current.AuditoriumDarkness <= 0f);
 
-        float LineDuration => storyVoice ? Mathf.Max(1.3f, storyVoice.length + .28f) : Mathf.Max(2.6f, storyLines[storyLine].Length * .155f);
+        float ReadingDuration => Mathf.Max(2.6f, storyLines[storyLine].Length * .155f);
+
+        // Share the same E press with the world interactor and HUD, regardless of their update order.
+        internal static bool TrySkipStoryLine()
+        {
+            if (!current || current.ShowStowHint || !current.CanShowStoryLine || !KZInput.ConsumeInteract()) return false;
+            current.AdvanceStoryLine();
+            return true;
+        }
+
+        void AdvanceStoryLine()
+        {
+            SetStoryLine(followingLines.Count == 0 ? 0 : followingLines.Dequeue());
+        }
 
         void UpdateStoryLine(float dt)
         {
@@ -162,32 +185,40 @@ namespace KongZuo
                 PauseStoryVoice();
                 return;
             }
-            if (storyVoice && !voiceStarted)
-            {
-                if (!storyVoiceSource)
-                {
-                    storyVoiceSource = gameObject.AddComponent<AudioSource>();
-                    storyVoiceSource.playOnAwake = false;
-                    storyVoiceSource.spatialBlend = 0f;
-                    storyVoiceSource.priority = 32;
-                }
-                storyVoiceSource.clip = storyVoice;
-                storyVoiceSource.Play();
-                voiceStarted = true;
-            }
+            if (TrySkipStoryLine()) return;
+            if (storyVoice && !voiceStarted) StartStoryVoice();
             else if (voicePaused)
             {
                 storyVoiceSource.UnPause();
                 voicePaused = false;
             }
+            if (storyVoice)
+            {
+                if (!storyVoiceSource.isPlaying) AdvanceStoryLine();
+                return;
+            }
             lineAge += dt;
-            if (lineAge >= LineDuration)
-                SetStoryLine(followingLines.Count == 0 ? 0 : followingLines.Dequeue());
+            if (lineAge >= ReadingDuration) AdvanceStoryLine();
+        }
+
+        void StartStoryVoice()
+        {
+            if (!storyVoiceSource)
+            {
+                storyVoiceSource = gameObject.AddComponent<AudioSource>();
+                storyVoiceSource.playOnAwake = false;
+                storyVoiceSource.spatialBlend = 0f;
+                storyVoiceSource.priority = 32;
+            }
+            storyVoiceSource.clip = storyVoice;
+            storyVoiceSource.Play();
+            voiceStarted = true;
         }
 
         void DrawStoryLine(float w, float h)
         {
-            float fade = Mathf.Clamp01(Mathf.Min(lineAge / .14f, (LineDuration - lineAge) / .32f));
+            if (storyVoice && (!voiceStarted || !storyVoiceSource.isPlaying)) return;
+            float fade = storyVoice ? 1f : Mathf.Clamp01(Mathf.Min(lineAge / .14f, (ReadingDuration - lineAge) / .32f));
             // Use the margin beneath the archive so choices, text and the close button stay clear.
             float bottom = visibility > 0 && !IsHeldReading ? 87f : 122f;
             DrawSubtitle(new Rect(w * .06f, h - bottom, w * .88f, 60f), storyLines[storyLine], fade);

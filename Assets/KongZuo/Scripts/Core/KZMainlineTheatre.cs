@@ -155,6 +155,11 @@ namespace KongZuo
                 pickup.interaction = interaction;
                 pickup.visualRoot = photo;
             }
+            if (photo.TryGetComponent(out KZPickupItem collected) && collected.IsCollected)
+            {
+                collected.ApplyCollected();
+                return interaction;
+            }
             interaction.enabled = true;
             interaction.interactionCollider.enabled = true;
             interaction.RefreshCollisionPolicy();

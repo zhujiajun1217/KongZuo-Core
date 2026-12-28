@@ -140,42 +140,47 @@ MonoBehaviour:
     subtitle: "\u4F60\u4E0D\u80FD\u73B0\u5728\u8D70\u3002"
     seconds: 5
     motion: 1
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: b436386361f540b0a52d5780a5274fee, type: 3}
+  - speaker: "\u6c88\u82b8"
+    subtitle: "\u6211\u77e5\u9053\u3002"
+    seconds: 1.1
+    motion: 10
+    audio: {fileID: 8300000, guid: e74e260cf0c34168a39731e32bb31d01, type: 3}
   - speaker: "\u6C88\u82B8"
     subtitle: "\u4F60\u4E0D\u662F\u8BF4\u4F1A\u548C\u6211\u4E00\u8D77\u5417\uFF1F"
     seconds: 3
     motion: 0
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: 23b205e944194e8890545706b45fe960, type: 3}
   - speaker: "\u8BB8\u627F\u5C71"
     subtitle: "\u6211\u77E5\u9053\u3002\u53EF\u5916\u9762\u8FD8\u6709\u4EBA\uFF0C\u518D\u7B49\u4E00\u4F1A\u513F\u3002"
     seconds: 4
     motion: 2
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: d35d74d3a4be48028871532514f82db5, type: 3}
   - speaker: "\u6C88\u82B8"
     subtitle: "\u4F60\u662F\u4E0D\u662F\u4E5F\u89C9\u5F97\uFF0C\u6211\u4E0D\u8BE5\u8D70\uFF1F"
     seconds: 6
     motion: 0
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: 3a8a0ea20495425ab4cb83db50e11505, type: 3}
   - speaker: "\u8BB8\u627F\u5C71"
     subtitle: "\u6211\u4E0D\u662F\u90A3\u4E2A\u610F\u601D\u3002"
     seconds: 2
     motion: 3
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: 790531659c3240d492cb91b8ea3e4515, type: 3}
   - speaker: "\u6C88\u82B8"
-    subtitle: "\u90A3\u5C31\u653E\u5F00\u3002\u4F60\u4E0D\u80FD\u66FF\u6211\u51B3\u5B9A\u3002"
+    subtitle: "\u90a3\u5c31\u653e\u5f00\uff01\u4f60\u4e0d\u80fd\u66ff\u6211\u51b3\u5b9a\u3002"
     seconds: 4
     motion: 4
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: 7adf9f7b19f64ae2acc16bd48ed7aa3b, type: 3}
   - speaker: 
     subtitle: "\u8BB8\u627F\u5C71\u6321\u5728\u95E8\u53E3\uFF0C\u6B8B\u54CD\u5728\u540E\u7EED\u884C\u4E3A\u663E\u73B0\u524D\u4E2D\u65AD\u3002"
     seconds: 4
     motion: 5
     audio: {fileID: 0}
   - speaker: "\u6797\u781A"
-    subtitle: "\u4ED6\u8BF4\u2018\u4E0D\u80FD\u73B0\u5728\u8D70\u2019\u2026\u2026\u662F\u8BF4\u4E0D\u8BB8\u79BB\u5F00\u5C0F\u9547\uFF0C\u8FD8\u662F\u8FD8\u6709\u522B\u7684\u4E8B\uFF1F"
+    subtitle: "\u201c\u4e0d\u80fd\u73b0\u5728\u8d70\u201d\uff0c\u662f\u6307\u4e0d\u80fd\u79bb\u5f00\u5c0f\u9547\uff0c\u8fd8\u662f\u522b\u7684\u4e8b\uff1f"
     seconds: 5
     motion: 9
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: eb88c02cd54b4180ac83bade3796710d, type: 3}
   eastDoor:
   - speaker: "1992 \xB7 \u7EA620:15"
     subtitle: "\u70DF\u6C14\u548C\u6DF7\u4E71\u58F0\u4E2D\uFF0C\u6C88\u82B8\u7531\u901A\u5ECA\u897F\u4FA7\u51B2\u5411\u4E1C\u95E8\u3002"
@@ -186,12 +191,12 @@ MonoBehaviour:
     subtitle: "\u5F00\u95E8\uFF01"
     seconds: 5
     motion: 7
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: f1bc00ac543e4cd9926c3cf0e679e2d0, type: 3}
   - speaker: "\u6C88\u82B8"
     subtitle: "\u6709\u4EBA\u5417\uFF1F\u5F00\u95E8\u554A\uFF01"
     seconds: 7
     motion: 8
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: 99b83481bd93437c9e430f2aaf3b701d, type: 3}
   - speaker: "1992 \xB7 \u4E34\u65F6\u6F14\u51FA"
     subtitle: "\u95E8\u6CA1\u6709\u6253\u5F00\u3002\u6B8B\u54CD\u5728\u6B64\u4E2D\u65AD\u3002"
     seconds: 4
