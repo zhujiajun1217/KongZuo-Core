@@ -135,8 +135,6 @@ namespace KongZuo
             }
             GUI.color = previous;
             if (CanShowStoryLine) return;
-            if (held.SceneInspection && held.HasReverse && !DetailSubtitleVisible)
-                DrawSubtitle(new Rect(0, height - 57, width, 40), "F  翻面", alpha * .86f);
             if (DetailSubtitleVisible)
             {
                 float fade = Mathf.Clamp01((detailUntil - Time.unscaledTime) / .32f);

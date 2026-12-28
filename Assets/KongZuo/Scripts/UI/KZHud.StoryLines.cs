@@ -151,6 +151,12 @@ namespace KongZuo
             current.toastUntil = current.explorationSubtitleUntil = 0;
         }
 
+        void EndInspectionSpeech()
+        {
+            detailUntil = 0f;
+            StopStoryLines();
+        }
+
         void StopStoryLines()
         {
             SetStoryLine(0);
@@ -168,7 +174,7 @@ namespace KongZuo
         // Share the same E press with the world interactor and HUD, regardless of their update order.
         internal static bool TrySkipStoryLine()
         {
-            if (!current || current.ShowStowHint || !current.CanShowStoryLine || !KZInput.ConsumeInteract()) return false;
+            if (!current || current.heldReading || !current.CanShowStoryLine || !KZInput.ConsumeInteract()) return false;
             current.AdvanceStoryLine();
             return true;
         }

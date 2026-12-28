@@ -181,11 +181,11 @@ namespace KongZuo
                     return;
                 }
                 var held = heldReading && IsHeldReading ? KZHandInteraction.Current : null;
-                if (ShowStowHint && !KZPauseMenu.BlocksInput)
-                    DrawSubtitle(new Rect(w - 188f, h - 57f, 156f, 40f), "E  收起", Ease(visibility));
                 if (held != null && held.SceneInspection)
                 {
                     DrawInspectionDetails(held, w, h, scale);
+                    if (!closing && !KZPauseMenu.BlocksInput)
+                        DrawSubtitle(new Rect(0, h - 57f, w, 40f), "F 翻面  ·  E / Esc 收起", Ease(visibility));
                     if (CanShowStoryLine) DrawStoryLine(w, h);
                     return;
                 }
@@ -238,7 +238,7 @@ namespace KongZuo
                     if(renderDocument) DrawDocument(area);
                     else if(renderRelic) DrawRelic(area);
                     else DrawJournal(area);
-                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · F 翻面 · R 复位"+(ShowStowHint?"":" · E / Esc 收起"):"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
+                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · F 翻面 · R 复位 · E / Esc 收起":"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
                     if(!holding&&Button(new Rect(area.xMax-254,area.yMax-58,108,30),textSize>=23?"标准字号":"大字阅读"))
                     {textSize=textSize>=23?19:24;PlayerPrefs.SetInt("KongZuo.UI.TextSize",textSize);}
                     if(!holding&&Button(new Rect(area.xMax-136,area.yMax-58,104,30),reducedMotion?"弱动效":"标准动效"))
@@ -310,14 +310,15 @@ namespace KongZuo
             var item=IsHeldReading?KZHandInteraction.Current.ActiveDefinition:null;
             string displayed=item!=null && !KZHandInteraction.Current.PresentingWorksheet ? item.frontText : renderedBody;
             if(item!=null&&KZHandInteraction.Current.ShowingBack&&!string.IsNullOrWhiteSpace(item.backText))displayed=item.backText;
-            Texture2D image=item==null?null:KZHandInteraction.Current.ShowingBack?item.backImage:item.frontImage;
+            bool showBackImage = item != null && KZHandInteraction.Current.ShowingBack && item.backImage;
+            Texture2D image = item == null ? null : showBackImage ? item.backImage : item.frontImage;
             float imageHeight=image!=null?Mathf.Min(180,area.height*.25f):0;
             if(image!=null)
             {
                 var imageRect=new Rect(area.x+38,area.y+205,area.width-76,imageHeight);
                 if(item.imageIsAtlas)
                 {
-                    Rect uv=KZHandInteraction.Current.ShowingBack?item.backUV:item.frontUV;
+                    Rect uv = showBackImage ? item.backUV : item.frontUV;
                     Vector2 size=new Vector2(image.width*uv.width,image.height*uv.height);
                     if(size.x>0&&size.y>0)
                     {

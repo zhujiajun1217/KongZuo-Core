@@ -199,7 +199,11 @@ namespace KongZuo
                             StartCoroutine(PlayEcho());
                         else if (Has(KZFlags.EchoFinished))
                             KZHud.ShowToast("一排七座已经空了，戏楼又回到2004年。");
-                        else KZHud.ShowPage(item.DisplayName, item.body);
+                        else
+                        {
+                            session.RecordReadFile(item.DisplayName, item.body);
+                            KZHud.Say(10);
+                        }
                     }
                     else if (Has(KZFlags.AnomalyResolved) && !Has(KZFlags.Program))
                     {
@@ -210,13 +214,9 @@ namespace KongZuo
                     else
                     {
                         KZAudioFeedback.PlayCue(KZSoundCue.BumpWood);
-                        if (!Has(KZFlags.Seat))
-                        {
-                            KZHud.Say(3);
-                            session.RecordReadFile(item.DisplayName, item.body);
-                            Mark(KZFlags.Seat);
-                        }
-                        else KZHud.ShowPage(item.DisplayName, item.body);
+                        KZHud.Say(3);
+                        session.RecordReadFile(item.DisplayName, item.body);
+                        Mark(KZFlags.Seat);
                     }
                     break;
                 case KZActionKind.Register:

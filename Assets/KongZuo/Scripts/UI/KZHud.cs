@@ -26,13 +26,12 @@ namespace KongZuo
         public static void CancelHeldReading()
         {
             if(current==null||!current.heldReading)return;
+            current.EndInspectionSpeech();
             current.heldReading=false;current.pageTitle=null;current.pageClosed=null;current.afterClose=null;
             current.closing=false;current.visibility=0;current.renderDocument=false;current.blockThroughFrame=Time.frameCount+1;
             current.RestoreCursor();
         }
         bool heldReading;
-        private bool ShowStowHint => heldReading && pageTitle != null && !closing && IsHeldReading &&
-            !KZHandInteraction.Current.PresentingWorksheet && KZHandInteraction.Current.StowsOnClose;
 
         private string toast = "", pageTitle;
         private Action pageClosed, relicSolved, afterClose;
@@ -172,6 +171,7 @@ namespace KongZuo
         private void ClosePage()
         {
             if (closing) return;
+            if (heldReading) EndInspectionSpeech();
             var callback = pageClosed;
             pageClosed = null; pageTitle = null;
             BeginClose(callback);
