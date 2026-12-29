@@ -85,6 +85,7 @@ public static class KZChapter02Tests
         KZChapter02Debug.SetFreshProgress();EditorSceneManager.OpenScene(KZSceneNames.ChapterTwoPath);EditorApplication.isPlaying=true;
     }
     public static void CommandLine(){SessionState.SetBool(Key+"Batch",true);Run();}
+    static bool observedFireBed;
     static readonly System.Collections.Generic.HashSet<AudioClip> observedVoices = new();
     static bool ExitTest => SessionState.GetBool(Key+"Exit",false);
     static string ReportName => SessionState.GetBool(Key+"Lining",false) ? "program-lining-playtest.txt" : ExitTest ? "chapter-exit-playtest.txt" : SessionState.GetBool(Key+"Voices",false) ? "echo-voice-playtests.txt" : "b2-playtests.txt";
@@ -194,6 +195,7 @@ public static class KZChapter02Tests
             if (SessionState.GetBool(Key+"Voices",false))
             {
                 observedVoices.Clear();
+                observedFireBed=false;
                 stage=700;
                 deadline=next+120;
             }
@@ -467,6 +469,14 @@ public static class KZChapter02Tests
                     var beats=stage==701?d.data.argument:d.data.eastDoor;
                     if(d.IsEcho)
                     {
+                        var bed=d.GetComponents<AudioSource>().FirstOrDefault(a=>a.clip && a.clip.name=="EastDoorFireBed");
+                        if(stage==702 && !observedFireBed && bed && bed.isPlaying && bed.volume>0f)
+                        {
+                            Check(bed.loop && bed.clip.length>29f,"trimmed fire ambience plays during east-door replay");
+                            d.TogglePause();Check(!bed.isPlaying,"fire pauses with the performance");
+                            d.TogglePause();Check(bed.isPlaying,"fire resumes with the performance");
+                            observedFireBed=true;
+                        }
                         foreach(var voice in d.GetComponents<AudioSource>())
                             if(voice.clip && voice.isPlaying && beats.Any(b=>b.audio==voice.clip && b.subtitle==d.Subtitle))
                                 observedVoices.Add(voice.clip);
@@ -480,7 +490,11 @@ public static class KZChapter02Tests
                         Check(d.IsEcho,"east door replay starts");
                         stage=702;
                     }
-                    else {passed=true;Finish();}
+                    else {
+                        Check(observedFireBed && !d.GetComponents<AudioSource>().Any(a=>a.clip && a.clip.name=="EastDoorFireBed" && a.isPlaying),
+                            "fire stops when returning from east-door replay");
+                        passed=true;Finish();
+                    }
                     break;
                 case 0:
                     PureRules();

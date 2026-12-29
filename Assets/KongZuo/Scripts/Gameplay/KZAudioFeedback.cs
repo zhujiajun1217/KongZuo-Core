@@ -20,7 +20,9 @@ namespace KongZuo
         BumpWood,
         BumpMetal,
         BumpSolid,
-        Knock
+        Knock,
+        EastDoorPalm,
+        ApparitionHeartbeat
     }
 
     // Mainline clips are shared by all three scenes. Keep authored ambience and puzzle cues.

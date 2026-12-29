@@ -389,6 +389,7 @@ namespace KongZuo
                 Mark(resolving ? KZFlags.AnomalyResolved : KZFlags.AnomalyStarted);
                 RefreshAnomaly();
                 yield return new WaitForSecondsRealtime(steady ? .22f : BlackoutSeconds);
+                if (!resolving) KZAudioFeedback.PlayCue(KZSoundCue.ApparitionHeartbeat);
                 yield return FadeAuditorium(PowerReturn);
             }
             finally

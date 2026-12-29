@@ -124,6 +124,27 @@ namespace KongZuo
             return point.z < -audience.size.z*.5f+.25f;
         }
 
+        bool ShowEntranceGuide(string step, KZFirstPersonPlayer player, KZGameSession session)
+        {
+            if (!audience || !player) return false;
+            // A completed first visit stays complete even when the player steps back out.
+            if (step != "p.return" && session.HasFlag(KZFlags.AudienceVisited)) return false;
+            var entrance = audience.transform.TransformPoint(audience.center + Vector3.back * (audience.size.z * .5f));
+            var inward = audience.transform.forward;
+            var capsule = player.GetComponent<CharacterController>();
+            var position = player.transform.position;
+            if (capsule && capsule.enabled)
+            {
+                var bounds = capsule.bounds;
+                position = bounds.center;
+                // The audience trigger fires when the leading edge of the player crosses the plane.
+                float radius = Mathf.Abs(inward.x)*bounds.extents.x + Mathf.Abs(inward.y)*bounds.extents.y +
+                    Mathf.Abs(inward.z)*bounds.extents.z;
+                return Vector3.Dot(position - entrance, inward) + radius < 0f;
+            }
+            return Vector3.Dot(position - entrance, inward) < 0f;
+        }
+
         KZInteractable FindTarget(string step)
         {
             KZActionKind action;
@@ -217,7 +238,7 @@ namespace KongZuo
                 point = route[first] + Vector3.up * .2f;
             else if (step is "p.seat" or "p.approach" or "p.program" or "p.return")
             {
-                if (!audience || !InFoyer()) return false;
+                if (!ShowEntranceGuide(step, player, session)) return false;
                 var threshold = audience.center + Vector3.back * (audience.size.z * .5f + .35f);
                 point = audience.transform.TransformPoint(threshold);
             }
