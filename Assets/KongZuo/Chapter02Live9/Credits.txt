@@ -1,0 +1,19 @@
+The original male model:
+Standing Man — zhuoyi0904
+https://sketchfab.com/3d-models/standing-man-8401da7cb2564fc08681836cbeff39bc
+License: Creative Commons Attribution (CC BY); https://creativecommons.org/licenses/by/4.0/
+Adaptations for KongZuo: skeletal fitting and skinning to the existing original cast rig, four facial blendshapes, URP materials, gaze and gestural timing.
+Original theatre game, original pair animation and female model are supplied by the project team.
+Please keep the original asset attribution with any release of this adaptation.
+
+Animation: current supplied packing pose, original pair performance retargeted to current models, new planted gait, wrist contact, recoil and 30 fps timing. Original voice files mixed in original order; voice animation is expressive, not full phoneme matching.
+
+V7 | Backstage, 60 fps. Her stance stays fixed on the breakaway. She closes the zip, turns, rises and waits until his line ends. Hand to chest, two-handed appeal, wrist catch and breakaway. Five slower steps back to the doorway. Original dialogue packed.
+
+V8 | 60 fps. Planted breakaway. Lift on the intake, accelerate on the final word. Moving shoulder and wrist contact.
+
+V8 | 60 fps. Planted breakaway. Lift on the intake, accelerate on the final word. Moving shoulder and wrist contact.
+
+V9 | Paired heels with a 15 degree turnout per foot, adaptive cap sleeves. Preserved original timing, prop tracks, performance and dialogue.
+
+Chapter 02 V9 Unity integration. Retained original lines and timing. Local hand, wrist and zipper contact corrections.

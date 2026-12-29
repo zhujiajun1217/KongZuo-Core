@@ -8,7 +8,8 @@ namespace KongZuo
     {
         public Transform shen, xu, shenWrist, xuHand, bag;
         public Transform argumentOrigin, eastOrigin;
-        public const string ArgumentRevision = "Pair-Wrist-576";
+        public const string ArgumentRevision = "Pair-Live9-1770";
+        internal KZArgumentLive9 LiveArgument { get; private set; }
         Vector3 fromShen;
         bool atDoor;
         KZArgument63 stage;
@@ -27,6 +28,9 @@ namespace KongZuo
 
         void CloseArgument()
         {
+            var live = LiveArgument;
+            LiveArgument = null;
+            live?.Dispose();
             var old=stage;
             stage=null;
             old?.Dispose();
@@ -40,6 +44,12 @@ namespace KongZuo
         void OnDisable() { CloseArgument(); }
         void LateUpdate()
         {
+            if (LiveArgument != null)
+            {
+                try { LiveArgument.Frame(); }
+                catch (System.Exception e) { Report(e); }
+                return;
+            }
             if (stage==null) return;
             try { stage.Frame(); }
             catch(System.Exception e) { Report(e); }
@@ -66,6 +76,17 @@ namespace KongZuo
             if(shen) shen.gameObject.SetActive(east);
             if(!east)
             {
+                try
+                {
+                    LiveArgument = new KZArgumentLive9(this);
+                    LiveArgument.Load();
+                    return;
+                }
+                catch (System.Exception e)
+                {
+                    CloseArgument();
+                    Debug.LogWarning("[空座 V9] 加载失败，使用原 Pair 演出。请检查导入包。 " + e, this);
+                }
                 try
                 {
                     stage=new KZArgument63(this);
