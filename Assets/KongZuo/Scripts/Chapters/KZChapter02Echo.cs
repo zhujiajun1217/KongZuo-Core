@@ -184,7 +184,9 @@ namespace KongZuo
                 _ => finalCut ? 22f + 2f * progress : 18f + 4f * progress
             };
             eastTake.SampleAnimation(eastPerformer, sample);
-            if (useMotionSounds)
+            if (motion == KZChapter02Motion.Knock)
+                PlayContacts(DoorHits, KZSoundCue.EastDoorPalm, sample);
+            else if (useMotionSounds)
             {
                 if (motion == KZChapter02Motion.RunToDoor)
                 {
@@ -194,8 +196,6 @@ namespace KongZuo
                 }
                 else if (motion == KZChapter02Motion.TurnLatch)
                     PlayContacts(LatchTurns, KZSoundCue.Latch, sample);
-                else if (motion == KZChapter02Motion.Knock)
-                    PlayContacts(DoorHits, KZSoundCue.Knock, sample);
             }
             lastSample = sample;
         }
@@ -242,7 +242,11 @@ namespace KongZuo
                 case KZChapter02Motion.TurnLatch:
                     shenWrist.localPosition = new Vector3(.4f, 1.05f, Mathf.Sin(t * Mathf.PI * 4) * .05f); break;
                 case KZChapter02Motion.Knock:
-                    shenWrist.localPosition = new Vector3(.4f, 1.35f, Mathf.Sin(t * Mathf.PI * 8) * .09f); break;
+                    shenWrist.localPosition = new Vector3(.4f, 1.35f, Mathf.Sin(t * Mathf.PI * 8) * .09f);
+                    float sample = 11f + 7f * t;
+                    PlayContacts(DoorHits, KZSoundCue.EastDoorPalm, sample);
+                    lastSample = sample;
+                    break;
             }
         }
         public void Hide()

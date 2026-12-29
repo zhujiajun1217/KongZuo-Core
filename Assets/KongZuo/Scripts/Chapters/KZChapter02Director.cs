@@ -22,6 +22,7 @@ namespace KongZuo
         public AudioSource echoAudio;
         public ParticleSystem smoke;
         KZEastDoorFire eastFire;
+        AudioSource eastFireBed;
         public KZChapter02Evidence eastLock;
         public KZInteractable MirrorInteraction { get; private set; }
         KZInteractable mirrorLatch;
@@ -461,6 +462,7 @@ namespace KongZuo
                 {
                     // Older chapter scenes still contain the single-puff placeholder.
                     if (smoke) smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    StartFireBed();
                     eastFire = new KZEastDoorFire(echoCamera, actors.eastOrigin, eastLock ? eastLock.transform : null);
                 }
                 yield return FadeEcho(0f);
@@ -592,6 +594,8 @@ namespace KongZuo
                 {
                     t += Time.unscaledDeltaTime / .32f;
                     EchoBlackout = Mathf.SmoothStep(start, target, t);
+                    if (eastFireBed && eastFireBed.isPlaying)
+                        eastFireBed.volume = (echoAudio ? echoAudio.volume : 1f) * .48f * (1f - EchoBlackout);
                 }
                 yield return null;
             }
@@ -599,6 +603,7 @@ namespace KongZuo
 
         void RestoreEchoView()
         {
+            if (eastFireBed) eastFireBed.Stop();
             eastFire?.Dispose();
             eastFire = null;
             EastFireTime = 0f;
@@ -609,6 +614,21 @@ namespace KongZuo
             if(actors!=null)actors.Hide();if(echoLight!=null)echoLight.enabled=false;
             if(echoAudio!=null)echoAudio.Stop();
             Subtitle = "";
+        }
+
+        void StartFireBed()
+        {
+            if (!eastFireBed)
+            {
+                eastFireBed = gameObject.AddComponent<AudioSource>();
+                eastFireBed.playOnAwake = false;
+                eastFireBed.loop = true;
+                eastFireBed.spatialBlend = 0f;
+                if (echoAudio) eastFireBed.outputAudioMixerGroup = echoAudio.outputAudioMixerGroup;
+                eastFireBed.clip = Resources.Load<AudioClip>("KZMainlineSfx/EastDoorFireBed");
+            }
+            eastFireBed.volume = 0f;
+            eastFireBed.Play();
         }
 
         void PlayEchoVoice(AudioClip clip)
@@ -648,6 +668,11 @@ namespace KongZuo
         }
         public void TogglePause(){if(!IsEcho)return;Paused=!Paused;SkipConfirmation=false;SetPauseAudio();}
         void SetPauseAudio(){
+            if (eastFireBed)
+            {
+                if (Paused) eastFireBed.Pause();
+                else eastFireBed.UnPause();
+            }
             if (echoVoice && echoVoice.clip)
             {
                 if (Paused) echoVoice.Pause();

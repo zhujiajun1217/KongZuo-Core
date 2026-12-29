@@ -133,6 +133,16 @@ public static class KZExplorationHintTests
   f.Add(KZChapter02Flags.Done);Check(string.IsNullOrEmpty(KZExplorationHintRules.Resolve(KZSceneNames.ChapterTwo,f.Contains).Id),"finished chapter stops hints");
  }
  [InitializeOnLoadMethod] static void Register(){EditorApplication.playModeStateChanged-=Changed;EditorApplication.playModeStateChanged+=Changed;}
+ public static void DoorGuideCommandLine()
+ {
+  Directory.CreateDirectory("Logs");
+  KZProgressGuard.Begin("door-guide");
+  SessionState.SetBool(Key+".Door",true);
+  SessionState.SetBool(Key,true);
+  KZChapter02Debug.SetFreshProgress();
+  EditorSceneManager.OpenScene(KZSceneNames.ProloguePath,OpenSceneMode.Single);
+  EditorApplication.isPlaying=true;
+ }
  public static void Run()
  {
   Directory.CreateDirectory("Logs");log=new StringBuilder();Rules();
@@ -157,6 +167,34 @@ public static class KZExplorationHintTests
   if(EditorApplication.timeSinceStartup<next)return;next=EditorApplication.timeSinceStartup+.12;
   try
   {
+   if(SessionState.GetBool(Key+".Door",false))
+   {
+    var guide=KZExplorationHints.Current;
+    var player=KZStoryDirector.Current.player;
+    var game=KZGameSession.EnsureExists();
+    var box=(BoxCollider)typeof(KZExplorationHints).GetField("audience",Private).GetValue(guide);
+    var plane=box.transform.TransformPoint(box.center+Vector3.back*box.size.z*.5f);
+    var controller=player.GetComponent<CharacterController>();
+    void Move(float distance)
+    {
+     var pos=plane+box.transform.forward*distance;
+     pos.y=player.transform.position.y;
+     player.transform.position=pos;
+     Physics.SyncTransforms();
+    }
+    bool Visible(string step)=>(bool)typeof(KZExplorationHints).GetMethod("ShowEntranceGuide",Private)
+      .Invoke(guide,new object[]{step,player,game});
+    game.RemoveFlag(KZFlags.AudienceVisited);
+    Move(-2);Check(Visible("p.seat"),"outside: first entrance is marked");
+    Move(-controller.bounds.extents.z*.5f);Check(!Visible("p.seat"),"first step inside: marker disappears even before trigger callback");
+    KZStoryDirector.Current.AudienceEntered();
+    Move(-2);Check(!Visible("p.seat"),"stepping back outside does not re-arm completed entrance guide");
+    Check(Visible("p.return"),"later return objective has its own entrance marker");
+    Move(.2f);Check(!Visible("p.return"),"return marker disappears at entrance too");
+    SessionState.SetBool(Key+".Door",false);
+    SessionState.SetBool(Key+".Pass",true);
+    EditorApplication.update-=Tick;EditorApplication.isPlaying=false;return;
+   }
    if(EditorApplication.timeSinceStartup>deadline)throw new TimeoutException("phase="+phase);
    switch(phase)
    {
