@@ -466,9 +466,35 @@ namespace KongZuo
                     eastFire = new KZEastDoorFire(echoCamera, actors.eastOrigin, eastLock ? eastLock.transform : null);
                 }
                 yield return FadeEcho(0f);
-                if (echoAudio) echoAudio.Play();
+                var live = east ? null : actors.LiveArgument;
+                if (live != null)
+                    while (Paused || KZHud.HasPendingStoryLine) yield return null;
+                if (echoAudio) echoAudio.Play(); // 1992 底噪
+                if (live != null)
+                {
+                    live.Play();
+                    int shown = -1;
+                    while (actors.LiveArgument == live && !live.Finished)
+                    {
+                        if (!Paused)
+                        {
+                            live.Tick();
+                            int cue = live.CaptionIndex;
+                            if (cue != shown)
+                            {
+                                shown = cue;
+                                Subtitle = live.Caption;
+                                if (Subtitle.Length > 0) Transcript += Subtitle + "\n";
+                            }
+                        }
+                        yield return null;
+                    }
+                    Subtitle = "";
+                }
                 foreach(var beat in east?data.eastDoor:data.argument)
                 {
+                    // V9 already played the entire conversation. Preserve the original reflection.
+                    if (live != null && beat.speaker != "林砚") continue;
                     // Empty and date-labelled beats are staging directions. Keep their time, sound and motion.
                     bool spoken = beat.speaker is "沈芸" or "许承山" or "林砚";
                     if (spoken && KZHud.HasPendingStoryLine)
@@ -667,7 +693,8 @@ namespace KongZuo
             Subtitle="";busy=echoRunning=Paused=SkipConfirmation=false;sequence=null;idleSeconds=0;
         }
         public void TogglePause(){if(!IsEcho)return;Paused=!Paused;SkipConfirmation=false;SetPauseAudio();}
-        void SetPauseAudio(){
+        void SetPauseAudio()
+        {
             if (eastFireBed)
             {
                 if (Paused) eastFireBed.Pause();
@@ -678,7 +705,16 @@ namespace KongZuo
                 if (Paused) echoVoice.Pause();
                 else echoVoice.UnPause();
             }
-            if(echoAudio!=null){if(Paused)echoAudio.Pause();else echoAudio.UnPause();}if(smoke!=null){if(Paused)smoke.Pause();else if(eastEcho && echoTheatreActive && EastFireTime > 0f)smoke.Play();}Cursor.lockState=Paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=Paused;}
+            if (echoAudio) { if (Paused) echoAudio.Pause(); else echoAudio.UnPause(); }
+            if (actors) actors.LiveArgument?.SetPaused(Paused);
+            if (smoke != null)
+            {
+                if (Paused) smoke.Pause();
+                else if (eastEcho && echoTheatreActive && EastFireTime > 0f) smoke.Play();
+            }
+            Cursor.lockState = Paused ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = Paused;
+        }
         public void RequestSkip(){if(!IsEcho)return;Paused=SkipConfirmation=true;SetPauseAudio();}
         public void ConfirmSkip()
         {
