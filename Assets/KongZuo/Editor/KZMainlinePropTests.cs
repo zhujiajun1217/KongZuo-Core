@@ -147,7 +147,7 @@ public static class KZMainlinePropTests
             while (EditorApplication.timeSinceStartup < end && Vector3.Dot(Hand.HeldModel.transform.forward,Hand.view.transform.forward)>-.99f) yield return null;
             Check(Hand.ShowingBack && Vector3.Dot(Hand.HeldModel.transform.forward,Hand.view.transform.forward)<-.98f, id + " turn over, forward dot " + Vector3.Dot(Hand.HeldModel.transform.forward,Hand.view.transform.forward));
             if (id == "c2.voucher") Capture("voucher-back");
-            if (id == "c2.program" && bag) Hand.PerformInspectionAction();
+            if (id == "c2.program" && bag) { KZChapter02Tests.ClickProgramDetail(Hand); Hand.PerformInspectionAction(); }
         }
         Close();
         // The program's close callback changes scenes and opens the chapter intro.

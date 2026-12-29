@@ -33,7 +33,7 @@ namespace KongZuo
             {
                 if(!has(KZFlags.Worksheet))return default;
                 if(!has(KZFlags.Phone))return H("p.phone",15,has(KZFlags.Door)?"接听前厅办公室里响起的电话。":"推开正门，接听前厅办公室里响起的电话。");
-                if(!has(KZFlags.Seat))return H("p.seat",0,"到观众厅探索第一排七号座位。");
+                if(!has(KZFlags.Seat))return H("p.seat",0,"到观众厅探索");
                 if(!has(KZFlags.Register))return H("p.register",60,"去售票口核对1992年的座位登记表。");
                 if(!has(KZFlags.AnomalyStarted))
                     return has(KZFlags.AudienceLeft)||inFoyer
@@ -100,7 +100,7 @@ namespace KongZuo
             bool ring=story&&story.isPrologue&&session&&session.HasFlag(KZFlags.Worksheet)&&!session.HasFlag(KZFlags.Phone)&&!phonePickedUp;
             KZAudioFeedback.SetPhoneRinging(ring);
         }
-        BoxCollider audience, approach;
+        BoxCollider audience;
         Camera guideCamera;
         KZInteractable target;
         string targetStep;
@@ -113,7 +113,6 @@ namespace KongZuo
             foreach(var trigger in root.GetComponentsInChildren<KZStoryTrigger>(true))
             {
                 if(trigger.zone==KZZone.Audience)audience=trigger.GetComponent<BoxCollider>();
-                if(trigger.zone==KZZone.ApproachSeat)approach=trigger.GetComponent<BoxCollider>();
             }
         }
 
@@ -132,7 +131,7 @@ namespace KongZuo
             {
                 case "p.door": return KZMainlineTheatre.Entrance;
                 case "p.phone": action=KZActionKind.Phone;break;
-                case "p.seat": case "c1.echo": action=KZActionKind.Seat07;break;
+                case "c1.echo": action=KZActionKind.Seat07;break;
                 case "p.register": action=KZActionKind.Register;break;
                 case "p.program": action=KZActionKind.Program;break;
                 case "c1.ritual": action=KZActionKind.Ritual;break;
@@ -167,21 +166,11 @@ namespace KongZuo
             return null;
         }
 
-        // Waypoints follow the office exit and the central auditorium aisle.
-        int seatWaypoint;
         readonly Vector3[] deskRoute = new Vector3[4];
-        static readonly Vector3[] seatRoute =
-        {
-            new(-6.5f, 0f, -15.4f),
-            new(-5.1f, 0f, -13.1f),
-            new(0f, 0f, -11f),
-            new(0f, 0f, -3f),
-            new(0f, 0f, 2.4f)
-        };
 
         internal bool TryGroundRoute(out Vector3[] route, out int first, out Camera camera)
         {
-            route = seatRoute;
+            route = null;
             first = 0;
             camera = guideCamera;
             if (!exploring || !guideCamera) return false;
@@ -200,16 +189,7 @@ namespace KongZuo
                 route = deskRoute;
                 return true;
             }
-            if (step != "p.seat") return false;
-            var position = guideCamera.transform.position;
-            if (position.x > -4.7f || position.z > -12.4f) seatWaypoint = Mathf.Max(seatWaypoint, 2);
-            if (position.z > -7f) seatWaypoint = Mathf.Max(seatWaypoint, 3);
-            if (position.z > -2f) seatWaypoint = 4;
-            while (seatWaypoint < seatRoute.Length - 1 &&
-                   Vector2.Distance(new Vector2(position.x, position.z), new Vector2(seatRoute[seatWaypoint].x, seatRoute[seatWaypoint].z)) < .95f)
-                seatWaypoint++;
-            first = seatWaypoint;
-            return true;
+            return false;
         }
 
         public bool TryGuide(out Vector3 viewport,out bool inventory)
@@ -235,17 +215,18 @@ namespace KongZuo
             Vector3 point;
             if(TryGroundRoute(out var route, out int first, out _))
                 point = route[first] + Vector3.up * .2f;
-            else if(step=="p.foyer"||step=="p.return")
+            else if (step is "p.seat" or "p.approach" or "p.program" or "p.return")
+            {
+                if (!audience || !InFoyer()) return false;
+                var threshold = audience.center + Vector3.back * (audience.size.z * .5f + .35f);
+                point = audience.transform.TransformPoint(threshold);
+            }
+            else if(step=="p.foyer")
             {
                 if(!audience)return false;
                 // Cross the same threshold used by the story trigger in either direction.
-                float z=-audience.size.z*.5f+(step=="p.foyer"?-1.5f:1.5f);
+                float z=-audience.size.z*.5f-1.5f;
                 point=audience.transform.TransformPoint(audience.center+Vector3.forward*z);
-            }
-            else if(step=="p.approach")
-            {
-                if(!approach)return false;
-                point=approach.bounds.center;
             }
             else if(step=="c1.align")
             {

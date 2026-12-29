@@ -26,7 +26,7 @@ namespace KongZuo
         public KZInteractable MirrorInteraction { get; private set; }
         KZInteractable mirrorLatch;
         Collider mirrorCollider;
-        bool compartmentPlaying, mirrorPlaying;
+        bool mirrorPlaying;
         public KZChapter02Evidence[] evidence;
         internal const string DefaultPhotoFile = "Chapter02-east-lock.png";
         public string photoFile = DefaultPhotoFile;
@@ -224,16 +224,7 @@ namespace KongZuo
         {
             var held=KZHandInteraction.Current;
             if(action!="c2.program.compartment"||held==null||held.ActiveDefinition==null||held.ActiveDefinition.id!="c2.program"||!held.ShowingBack)return;
-            if (Has(KZChapter02Flags.Compartment) || compartmentPlaying) return;
-            StartCoroutine(OpenProgramCompartment());
-        }
-
-        IEnumerator OpenProgramCompartment()
-        {
-            compartmentPlaying = true;
-            KZHud.PlayInspectionLine(27);
-            while (KZHud.IsStoryLinePending(27)) yield return null;
-            compartmentPlaying = false;
+            if (!Has(KZHud.ProgramLiningExamined) || Has(KZChapter02Flags.Compartment)) return;
             Mark(KZChapter02Flags.Compartment);
             AddDocument("voucher");
             AddDocument("letter");
@@ -301,7 +292,7 @@ namespace KongZuo
             if(!Has(KZChapter02Flags.Key))return "从舞台上走到右侧通道，木梯顶部的维修工具箱里有2004年临时维修钥匙。";
             if(!Has(KZChapter02Flags.Open))return "用维修钥匙打开侧台到后台的普通工作门。";
             if(!Has(KZChapter02Flags.Program))return "化妆间已有主化妆台：右抽屉便签可翻面。墙镜右边铜扣向右拨，再打开小背板取出节目册；便签不是硬性前提。";
-            if(!Has(KZChapter02Flags.Compartment))return "长按 B，取出旧节目册，F 翻至封底，点击封底上的放大镜。";
+            if(!Has(KZChapter02Flags.Compartment))return "长按 B，取出旧节目册，F 翻至封底，先点击封底放大镜，再向左上拖开翘起的内衬。";
             if(!Has(KZChapter02Flags.Voucher)||!Has(KZChapter02Flags.Letter))return "背包分别取出购票凭证、未寄信；打开即记录正面内容，看完直接收纳即可。";
             if(!Has(KZChapter02Flags.Argument))return "主动检查化妆台桌角旧红线。背面路费账不是残响硬性条件。";
             if(!Has(KZChapter02Flags.Identity)||!Has(KZChapter02Flags.Friend))return "化妆间镜旁的旧剧照与生活合照，翻面确认姓名；打开检视和翻面都会自动记录。";

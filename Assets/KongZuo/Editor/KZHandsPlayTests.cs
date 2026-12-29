@@ -226,7 +226,7 @@ public static class KZHandsPlayTests
                     if(driver.State!=KZHandState.Idle||KZHud.IsModal||KZHandInteraction.InputBlockedThisFrame)return;
                     if(SessionState.GetBool(Key+"Photos",false))
                     {
-                        report.AppendLine("PHOTO_PLAYMODE_PASS");Finish(true);break;
+                        SceneManager.LoadScene(KZSceneNames.Prologue);stage=97;break;
                     }
                     puzzle=Object.FindFirstObjectByType<KZPhotoAlignmentPuzzle>();
                     photoPosition=driver.view.transform.position;photoRotation=driver.view.transform.rotation;
@@ -234,6 +234,11 @@ public static class KZHandsPlayTests
                     Check(puzzle.IsActive&&!KZHandInteraction.BlocksWorld,"photo alignment keeps free movement");
                     Check(Vector3.Distance(driver.view.transform.position,photoPosition)<.00001f&&Quaternion.Angle(driver.view.transform.rotation,photoRotation)<.001f,"starting alignment never teleports body or camera");
                     player.TeleportView(puzzle.referenceView.position,puzzle.referenceView.rotation);stage=9;break;
+                case 97:
+                    var theatre=GameObject.Find("KZ_MainlineTheatre");
+                    var tablePhoto=theatre.transform.Find("Reality2004/1992留座戏现场照");
+                    Check(tablePhoto && !tablePhoto.gameObject.activeSelf,"prologue hides the table photo on the shared theatre");
+                    report.AppendLine("PHOTO_PLAYMODE_PASS");Finish(true);break;
                 case 9:
                     if(!session.HasFlag(KZFlags.PhotoAligned))return;
                     Check(!puzzle.IsActive&&driver.State==KZHandState.Idle,"real-time hold confirms photo and releases hand pose");
