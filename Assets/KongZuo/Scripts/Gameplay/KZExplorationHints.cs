@@ -238,7 +238,7 @@ namespace KongZuo
                 point = route[first] + Vector3.up * .2f;
             else if (step is "p.seat" or "p.approach" or "p.program" or "p.return")
             {
-                if (!ShowEntranceGuide(step, player, session)) return false;
+                if (!audience || !InFoyer()) return false;
                 var threshold = audience.center + Vector3.back * (audience.size.z * .5f + .35f);
                 point = audience.transform.TransformPoint(threshold);
             }

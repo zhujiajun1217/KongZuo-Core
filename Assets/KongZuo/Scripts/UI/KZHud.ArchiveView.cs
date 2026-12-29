@@ -187,14 +187,11 @@ namespace KongZuo
                     return;
                 }
                 var held = heldReading && IsHeldReading ? KZHandInteraction.Current : null;
-                if (held && !closing && !KZPauseMenu.BlocksInput)
-                    DrawSubtitle(new Rect(32f, h - 57f, 156f, 40f), "F  翻面", Ease(visibility));
-                if (ShowStowHint && !KZPauseMenu.BlocksInput)
-                    DrawSubtitle(new Rect(w - 188f, h - 57f, 156f, 40f), "E  收起", Ease(visibility));
                 if (held != null && held.SceneInspection)
                 {
                     DrawInspectionDetails(held, w, h, scale);
                     if (CanShowStoryLine) DrawStoryLine(w, h);
+                    DrawInspectionControls(w, h);
                     return;
                 }
                 bool speaking = CanShowStoryLine;
@@ -247,7 +244,7 @@ namespace KongZuo
                     if(renderDocument) DrawDocument(area);
                     else if(renderRelic) DrawRelic(area);
                     else DrawJournal(area);
-                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · R 复位"+(ShowStowHint?"":" · E / Esc 收起"):"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
+                    GUI.Label(new Rect(area.x+34,area.yMax-48,rw-50,25),holding?"右键拖动检视 · R 复位":"滚轮翻阅 · E / Esc 收起"+(!renderDocument&&!renderRelic?" · Tab 返回现场":""),smallStyle);
                     if(!holding&&Button(new Rect(area.xMax-254,area.yMax-58,108,30),textSize>=23?"标准字号":"大字阅读"))
                     {textSize=textSize>=23?19:24;PlayerPrefs.SetInt("KongZuo.UI.TextSize",textSize);}
                     if(!holding&&Button(new Rect(area.xMax-136,area.yMax-58,104,30),reducedMotion?"弱动效":"标准动效"))
@@ -269,9 +266,16 @@ namespace KongZuo
                     Fill(new Rect(r.x,r.y,3,r.height),Red);
                     GUI.Label(new Rect(r.x+18,r.y+8,r.width-36,r.height-10),toast,sectionStyle);
                 }
+                if (held) DrawInspectionControls(w, h);
             }
             finally {GUI.matrix=previous;GUI.color=color;GUI.enabled=enabled;}
         }
+        private void DrawInspectionControls(float width, float height)
+        {
+            if (closing || pageTitle == null || KZPauseMenu.BlocksInput) return;
+            DrawSubtitle(new Rect(0f, height - 46f, width, 36f), "F 翻面  ·  E / Esc 退出", Ease(visibility));
+        }
+
         private bool DrawSurveyGuide(float w, float h)
         {
             var checklist = KZMainlineTheatre.Checklist;
