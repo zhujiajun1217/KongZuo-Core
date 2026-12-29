@@ -18,6 +18,8 @@ SubShader{
  half4 _BaseColor;
  half _Strength,_Shine,_Glow,_Mode;
  CBUFFER_END
+ // x: 2004 weather active, y: lightning strength, z: strike direction
+ float4 _KZStorm;
  ENDHLSL
  Pass{
  Tags{"LightMode"="UniversalForwardOnly"}
@@ -106,7 +108,18 @@ SubShader{
  return rgb*(.72+.28*smoothstep(0,1.1,a.y));
  }
  half4 frag(F i):SV_Target{
- if(_Mode==4)return half4(SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb*half3(1.08,.96,.91),1);
+ if(_Mode==4){
+   half3 sky=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb*half3(1.08,.96,.91);
+   if(_KZStorm.x>0){
+     float3 ray=normalize(TransformObjectToWorld(i.pos)-GetCameraPositionWS());
+     float3 strike=normalize(float3(_KZStorm.z,.82,-1));
+     half glow=pow(saturate(dot(ray,strike)),12);
+     half gray=dot(sky,half3(.21,.72,.07));
+     sky=lerp(sky,gray.xxx,.7)*half3(.32,.41,.53);
+     sky+=_KZStorm.y*(.08+glow*.74)*half3(.62,.79,1)*(.4+gray);
+   }
+   return half4(sky,1);
+ }
  half3 view=normalize(TransformWorldToObjectDir(GetCameraPositionWS()-TransformObjectToWorld(i.pos),false));
  half3 n=normalize(i.n);half3 t=normalize(i.t.xyz);half3 b=cross(n,t)*i.t.w;
  half3 bump=UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap,sampler_BumpMap,i.uv),_Strength);

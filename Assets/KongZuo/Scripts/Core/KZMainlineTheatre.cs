@@ -125,6 +125,9 @@ namespace KongZuo
                 Entrance.transform.Find("RightLeaf").localRotation = Quaternion.Euler(0, 90, 0);
             }
             Object.DontDestroyOnLoad(Instance);
+            var weather = new GameObject("KZ_Weather2004");
+            weather.transform.SetParent(Instance.transform, false);
+            weather.AddComponent<KZWeather>();
             SceneManager.sceneLoaded -= ReleaseOutsideMainline;
             SceneManager.sceneLoaded += ReleaseOutsideMainline;
             if (scene.name == KZSceneNames.ChapterTwo) UseChapterTwoLayout(Instance);
